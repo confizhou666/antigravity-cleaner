@@ -96,8 +96,8 @@ public static class ThemeManager
         if (slot != null)
             return slot;
 
-        var inkBrush = GetThemeBrush(isDark ? "Hairline" : "Ink", isDark);
-        var bgLineBrush = new SolidColorBrush(GetThemeColor(isDark ? "Ink" : "Bg", isDark)) { Opacity = isDark ? 0.10 : 0.20 };
+        var fill = new SolidColorBrush(isDark ? Color.FromRgb(0x14, 0x14, 0x17) : Color.FromRgb(0xEB, 0xE9, 0xE4));
+        var bgLineBrush = new SolidColorBrush(isDark ? Color.FromRgb(0x1E, 0x1E, 0x24) : Color.FromRgb(0xDF, 0xDC, 0xD5));
         bgLineBrush.Freeze();
 
         // Tile side s = 6 * sqrt(2) gives exact 6px perpendicular spacing between 45-degree lines
@@ -107,7 +107,7 @@ public static class ThemeManager
         rectGeom.Freeze();
 
         var group = new DrawingGroup();
-        group.Children.Add(new GeometryDrawing(inkBrush, null, rectGeom));
+        group.Children.Add(new GeometryDrawing(fill, null, rectGeom));
 
         var pen = new Pen(bgLineBrush, 1.0);
         pen.Freeze();

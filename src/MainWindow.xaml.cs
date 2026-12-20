@@ -241,6 +241,23 @@ public partial class MainWindow : Window
         });
     }
 
+    private void ProfileHover(object sender, MouseEventArgs e)
+    {
+        var button = (RadioButton)sender;
+        if (button.IsChecked == true) return;
+        var from = button.ReadLocalValue(ForegroundProperty) is SolidColorBrush current
+            ? current.Color : ThemeManager.GetThemeColor(button.IsMouseOver ? "Ink2" : "Ink", ThemeManager.IsDark);
+        var to = ThemeManager.GetThemeColor(button.IsMouseOver ? "Ink" : "Ink2", ThemeManager.IsDark);
+        var brush = new SolidColorBrush(to);
+        button.Foreground = brush;
+        var fade = new ColorAnimation(from, to, TimeSpan.FromMilliseconds(120));
+        fade.Completed += (_, _) =>
+        {
+            if (ReferenceEquals(button.Foreground, brush)) button.ClearValue(ForegroundProperty);
+        };
+        brush.BeginAnimation(SolidColorBrush.ColorProperty, fade);
+    }
+
     private async void Profile_Click(object sender, RoutedEventArgs e)
         => await SwitchProfileAsync(sender == CliProfile ? _cliEngine : _desktopEngine);
 
@@ -311,6 +328,7 @@ public partial class MainWindow : Window
         _lastScan = null;
         _liveProcesses.Clear();
         _wasAntigravityRunning = null;
+        ProcessLockDot.SetResourceReference(Shape.FillProperty, "Ink3");
         ProcessLockText.Text = Format("CheckingClient", ClientName);
         ProcessLockPill.ToolTip = ObserveLabel.ToolTip = null;
         ObserveLabel.Text = "";
@@ -506,8 +524,8 @@ public partial class MainWindow : Window
         bool running = procs.Count > 0;
         if (running)
         {
-            ProcessLockDot.Fill = (Brush)FindResource("Ink");
-            ProcessLockText.Foreground = (Brush)FindResource("Ink");
+            ProcessLockDot.SetResourceReference(Shape.FillProperty, "Accent");
+            ProcessLockText.SetResourceReference(TextBlock.ForegroundProperty, "Ink");
             ProcessLockText.Text = Format("Running", ClientName, procs.Count);
 
             var sb = new StringBuilder();
@@ -520,8 +538,8 @@ public partial class MainWindow : Window
         }
         else
         {
-            ProcessLockDot.Fill = (Brush)FindResource("Ink3");
-            ProcessLockText.Foreground = (Brush)FindResource("Ink2");
+            ProcessLockDot.SetResourceReference(Shape.FillProperty, "StatusOk");
+            ProcessLockText.SetResourceReference(TextBlock.ForegroundProperty, "Ink2");
             ProcessLockText.Text = Format("Stopped", ClientName);
             ProcessLockPill.ToolTip = Format("StoppedTip", ClientName);
         }
@@ -1181,7 +1199,15 @@ public partial class MainWindow : Window
             if (!anyNewPin) break;
         }
 
-        var accentBrush = (Brush)FindResource("Accent");
+        var accentBrush = (LinearGradientBrush)FindResource("AccentBtnBg");
+        var secondary = accentBrush.Clone();
+        foreach (var stop in secondary.GradientStops)
+        {
+            var c = stop.Color;
+            stop.Color = Color.FromRgb((byte)(c.R * 0.94), (byte)(c.G * 0.94), (byte)(c.B * 0.94));
+        }
+        secondary.Freeze();
+        bool firstSelected = true;
         var inkOutlineBrush = ThemeManager.CreateInkOutlineBrush(isDark);
         var vaultHatchBrush = ThemeManager.CreateVaultHatchBrush(isDark);
 
@@ -1238,14 +1264,17 @@ public partial class MainWindow : Window
             if (seg.IsVault)
             {
                 bgLayer.Background = vaultHatchBrush;
-                bgLayer.BorderThickness = new Thickness(0);
+                bgLayer.BorderBrush = (Brush)FindResource("RailBorder");
+                bgLayer.BorderThickness = new Thickness(1);
                 var vaultContent = BuildVaultBlockContent(seg, blockPxWidth);
                 if (vaultContent != null) contentHost.Children.Add(vaultContent);
             }
             else if (seg.IsSelected)
             {
-                bgLayer.Background = accentBrush;
-                bgLayer.BorderThickness = new Thickness(0);
+                bgLayer.Background = firstSelected ? accentBrush : secondary;
+                firstSelected = false;
+                bgLayer.BorderBrush = (Brush)FindResource("TopSpecular");
+                bgLayer.BorderThickness = new Thickness(0, 1, 0, 0);
                 var catContent = BuildCategoryBlockContent(seg, blockPxWidth, isSelected: true);
                 if (catContent != null) contentHost.Children.Add(catContent);
             }
@@ -1334,7 +1363,7 @@ public partial class MainWindow : Window
     {
         if (visual.Segment.IsVault)
         {
-            visual.FocusOverlay.BorderBrush = isHovered ? (Brush)FindResource("Bg") : Brushes.Transparent;
+            visual.FocusOverlay.BorderBrush = isHovered ? (Brush)FindResource("Ink") : Brushes.Transparent;
             visual.FocusOverlay.BorderThickness = isHovered ? new Thickness(1.5) : new Thickness(0);
             return;
         }
@@ -1397,6 +1426,7 @@ public partial class MainWindow : Window
     /// </summary>
     private UIElement? BuildCategoryBlockContent(AnatomySegment seg, double blockPxWidth, bool isSelected)
     {
+        if (blockPxWidth < 44) return null;
         var fg = (Brush)FindResource(isSelected ? "OnAccent" : "Ink2");
         double borderDeduct = isSelected ? 0.0 : 2.0;
         double maxTextW = blockPxWidth - 20.0 - borderDeduct; // 12 left + 8 right
@@ -1475,7 +1505,7 @@ public partial class MainWindow : Window
             CleanupCategory.OptInGlobalScratch => Get("Global"),
             _ => $"+{seg.MergedRows.Count}"
         };
-        if (IsEnglish && MeasureMicroTextWidth(label) + 4 > blockPxWidth - borderDeduct) return null;
+        if (MeasureMicroTextWidth(label) + 4 > blockPxWidth - borderDeduct) return null;
         return new TextBlock
         {
             Text = label, FontSize = 11, Foreground = fg,
@@ -1486,7 +1516,7 @@ public partial class MainWindow : Window
 
     private UIElement? BuildVaultBlockContent(AnatomySegment seg, double blockPxWidth)
     {
-        var bg = (Brush)FindResource(ThemeManager.IsDark ? "Ink" : "Bg");
+        var bg = (Brush)FindResource("Ink");
         var lockGeom = (Geometry)FindResource("Icon.Lock");
 
         System.Windows.Shapes.Path MakeLock() => new()
@@ -3063,4 +3093,17 @@ public partial class MainWindow : Window
 
     private sealed record AnatomyBlockVisual(Border Block, Border BgLayer, Border FocusOverlay, AnatomySegment Segment,
         double PlannedX, double PlannedWidth);
+}
+
+public sealed class MissingNoticeConverter : System.Windows.Data.IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is not string notice) return "";
+        var parts = notice.Split(" · ", 2);
+        return parameter is "Action" ? parts.ElementAtOrDefault(1) ?? "" : parts[0];
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
 }

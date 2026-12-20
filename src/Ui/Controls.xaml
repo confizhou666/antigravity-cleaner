@@ -331,6 +331,7 @@
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
                         <ContentPresenter/>
+                        <Border Height="1" VerticalAlignment="Bottom" Background="{DynamicResource HairlineSubtle}" Opacity="0.65" IsHitTestVisible="False"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
@@ -359,6 +360,46 @@
         </Setter>
     </Style>
 
+    <Style x:Key="TitleProfileRadio" TargetType="RadioButton">
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink2}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Thumb" Background="Transparent" BorderThickness="1" CornerRadius="4">
+                        <Grid>
+                            <Border x:Name="Shine" Height="1" Margin="3,0" VerticalAlignment="Top"/>
+                            <StackPanel Orientation="Horizontal" Margin="7,0" HorizontalAlignment="Center">
+                                <Ellipse x:Name="Signal" Width="5" Height="5" Fill="{DynamicResource Accent}" Margin="0,0,5,0" Opacity="0"/>
+                                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Style="{DynamicResource LucideIcon}"
+                                      Width="12" Height="12" StrokeThickness="1.2" Margin="0,0,5,0" Stroke="{TemplateBinding Foreground}"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource RailThumbBg}"/>
+                            <Setter TargetName="Thumb" Property="BorderBrush" Value="{DynamicResource RailThumbBorder}"/>
+                            <Setter TargetName="Shine" Property="Background" Value="{DynamicResource TopSpecular}"/>
+                            <Setter TargetName="Signal" Property="Opacity" Value="1"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.65"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- ==================== 40px TITLE BAR CAPTION BUTTONS (MONOCHROME, ZERO RED) ==================== -->
     <Style x:Key="TitleBarButton" TargetType="Button">
         <Setter Property="Width" Value="40"/>
@@ -372,6 +413,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"/>
                         <Border x:Name="HoverBg" Background="{DynamicResource Hover}" Opacity="0" IsHitTestVisible="False"/>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid>
@@ -497,9 +539,10 @@
 
     <!-- ==================== PRIMARY CTA BUTTON (DESIGN.md §6: Accent + OnAccent, Height 40, 4px) ==================== -->
     <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource Accent}"/>
+        <Setter Property="Background" Value="{DynamicResource AccentBtnBg}"/>
         <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBtnBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Height" Value="40"/>
         <Setter Property="Padding" Value="20,0"/>
         <Setter Property="FontSize" Value="12.5"/>
@@ -513,7 +556,8 @@
                     <Grid SnapsToDevicePixels="True">
                         <Border x:Name="Bd"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="4"/>
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"/>
+                        <Border Height="1" Margin="4,1,4,0" VerticalAlignment="Top" Background="{DynamicResource TopSpecular}"/>
                         <Border x:Name="StateOverlay"
                                 Background="{DynamicResource Ink}"
                                 CornerRadius="4"
@@ -602,6 +646,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"/>
                         <Border x:Name="HoverBg"
                                 Background="{DynamicResource Hover}"
                                 CornerRadius="4"
@@ -847,10 +892,15 @@
                                    Text="{TemplateBinding Tag}"
                                    Foreground="{DynamicResource Ink3}"
                                    FontSize="{TemplateBinding FontSize}"
-                                   Margin="22,0,20,1"
+                                   Margin="22,0,52,1" HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
                                    IsHitTestVisible="False"
                                    Visibility="Collapsed"/>
+                        <Border x:Name="Keycap" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"
+                                Background="{DynamicResource TagBg}" BorderBrush="{DynamicResource TagBorder}" BorderThickness="1"
+                                CornerRadius="3" Padding="4,1" Visibility="Collapsed">
+                            <TextBlock Text="Ctrl+F" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource Ink2}"/>
+                        </Border>
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="Center"/>
@@ -866,6 +916,13 @@
                                 IsHitTestVisible="False"/>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Text" Value=""/>
+                                <Condition Property="IsKeyboardFocusWithin" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Keycap" Property="Visibility" Value="Visible"/>
+                        </MultiTrigger>
                         <Trigger Property="Text" Value="">
                             <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
                         </Trigger>

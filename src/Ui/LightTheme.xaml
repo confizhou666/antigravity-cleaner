@@ -13,4 +13,41 @@
     <SolidColorBrush x:Key="Accent" Color="#FF5A1F" po:Freeze="True"/>
     <SolidColorBrush x:Key="OnAccent" Color="#0A0A0A" po:Freeze="True"/>
     <SolidColorBrush x:Key="Scrim" Color="#660A0A0A" po:Freeze="True"/>
+
+    <LinearGradientBrush x:Key="WindowBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#F8F7F5" Offset="0"/>
+        <GradientStop Color="#F3F2EF" Offset="0.3"/>
+        <GradientStop Color="#EFECE8" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="WindowAmbientGlow" Center="0.18,0.0" GradientOrigin="0.18,0.0" po:Freeze="True">
+        <GradientStop Color="#0AFF5A1F" Offset="0"/>
+        <GradientStop Color="Transparent" Offset="1"/>
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="TitleBarBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#F1EFEA" Offset="0"/>
+        <GradientStop Color="#EAE7E0" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="FooterBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#F1EFEA" Offset="0"/>
+        <GradientStop Color="#EAE7E0" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="HairlineSubtle" Color="#E0DDD6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RailBg" Color="#E8E6E0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RailBorder" Color="#D5D2CA" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="RailThumbBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#F8F7F5" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="RailThumbBorder" Color="#D4D1C8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TopSpecular" Color="#E6FFFFFF" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="AccentBtnBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#FF6E3B" Offset="0"/>
+        <GradientStop Color="#F54E16" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentBtnBorder" Color="#E04510" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentSoftBg" Color="#14FF5A1F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentSoftBorder" Color="#52FF5A1F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TagBg" Color="#FAF9F7" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TagBorder" Color="#D8D5CD" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StatusOk" Color="#10B981" po:Freeze="True"/>
 </ResourceDictionary>
