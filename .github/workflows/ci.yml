@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows (WPF + CLI · 620 tests)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build Core (net10.0)
+        run: dotnet build src/Core/AntigravityCleaner.Core.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false
+
+      - name: Publish Windows x64 and build test suites
+        run: |
+          dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contained false -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/app
+          dotnet build tests/Pressure.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/pressure
+          dotnet build tests/FaultSuite/FaultSuite.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/fault
+          dotnet build tests/WinIntegration/WinIntegration.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/winint
+          dotnet build tests/PerfBench/PerfBench.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/perf
+
+      - name: Run Windows verification suites (serial)
+        run: |
+          $ver = (& .\out\app\AntigravityCleaner.exe --version | Out-String).Trim()
+          Write-Host "Version: $ver"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          & .\out\app\AntigravityCleaner.exe --self-test | Out-Host
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          & .\out\pressure\Pressure.exe | Out-Host
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          & .\out\fault\FaultSuite.exe | Out-Host
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          & .\out\winint\WinIntegration.exe --only d1,d2,d4 --real-recycle-bin --strict-known-defects | Out-Host
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate packaging manifest and privacy gate
+        run: python -B tools/package.py --check-only
+
+  linux:
+    name: Linux (x64 + arm64 CLI · 171 tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build Core (net10.0)
+        run: dotnet build src/Core/AntigravityCleaner.Core.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false
+
+      - name: Publish Linux x64 and arm64 single-file CLIs
+        run: |
+          dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/linux-x64
+          dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-arm64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/linux-arm64
+
+      - name: Run native Linux self-test and CLI smoke checks
+        run: |
+          set -euo pipefail
+          chmod +x out/linux-x64/antigravity-cleaner
+          WORK=$(mktemp -d /tmp/agc-ci-XXXXXX)
+          trap 'rm -rf "$WORK"' EXIT
+          mkdir -p "$WORK/home" "$WORK/cfg" "$WORK/data"
+          export HOME="$WORK/home"
+          export XDG_CONFIG_HOME="$WORK/cfg"
+          export XDG_DATA_HOME="$WORK/data"
+          ./out/linux-x64/antigravity-cleaner --version
+          ./out/linux-x64/antigravity-cleaner --self-test
+          ./out/linux-x64/antigravity-cleaner --profile cli --dry-run --json > /dev/null
+          ./out/linux-x64/antigravity-cleaner --audit > /dev/null

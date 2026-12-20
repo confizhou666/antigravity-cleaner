@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a bug, false protection, or unexpected cleanup behavior
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. **Never attach your real `~/.gemini/` files, `logs/`, `backups/`, `keep_ids.txt`, or unredacted session UUIDs.**
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Linux (x64)
+        - Linux (arm64)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Target Client Profile
+      options:
+        - Antigravity Desktop (default)
+        - AGY CLI (--profile cli)
+        - Both Desktop and AGY CLI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Antigravity Cleaner Version
+      description: Output of `AntigravityCleaner.exe --version` or `./antigravity-cleaner --version`
+      placeholder: "e.g. AntigravityCleaner 3.8.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce (redacted)
+      description: Include CLI flags or UI actions. Redact usernames, paths, and conversation IDs.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirm this report contains NO local logs, backups, keep_ids.txt, private paths, or real conversation UUIDs.
+          required: true

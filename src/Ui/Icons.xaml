@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ==================== TYPOGRAPHY ==================== -->
+    <!-- Native Windows typography (Segoe UI Variable on Win11, Segoe UI on Win10, paired with Microsoft YaHei UI for CJK). -->
+    <FontFamily x:Key="UiFont">Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+
+    <!-- ==================== LUCIDE ICON STYLES ==================== -->
+    <!-- Lucide v1.91.0 (ISC + Feather MIT), 24x24 viewBox anchored via M0,0 M24,24 so Stretch=Uniform preserves authentic optical proportions. -->
+    <Style x:Key="LucideIcon" TargetType="Path">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}, FallbackValue=#FF0A0A0A, TargetNullValue=#FF0A0A0A}" />
+    </Style>
+
+    <Style x:Key="LucideIcon14" TargetType="Path" BasedOn="{StaticResource LucideIcon}">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="14" />
+    </Style>
+
+    <!-- ==================== LUCIDE ICON GEOMETRIES (24x24) ==================== -->
+    <StreamGeometry x:Key="Icon.Lock">M0,0 M24,24 M5,11 H19 A2,2 0 0 1 21,13 V20 A2,2 0 0 1 19,22 H5 A2,2 0 0 1 3,20 V13 A2,2 0 0 1 5,11 Z M7,11 V7 a5,5 0 0 1 10,0 v4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.LockOpen">M0,0 M24,24 M5,11 H19 A2,2 0 0 1 21,13 V20 A2,2 0 0 1 19,22 H5 A2,2 0 0 1 3,20 V13 A2,2 0 0 1 5,11 Z M7,11 V7 a5,5 0 0 1 9.9,-1</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Sun">M0,0 M24,24 M8,12 A4,4 0 1 1 16,12 A4,4 0 1 1 8,12 Z M12,2 v2 M12,20 v2 M4.93,4.93 l1.41,1.41 M17.66,17.66 l1.41,1.41 M2,12 h2 M20,12 h2 M6.34,17.66 l-1.41,1.41 M19.07,4.93 l-1.41,1.41</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Moon">M0,0 M24,24 M20.985,12.486 a9,9 0 1 1 -9.473,-9.472 c.405,-.022 .617,.46 .402,.803 a6,6 0 0 0 8.268,8.268 c.344,-.215 .825,-.004 .803,.401</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Minus">M0,0 M24,24 M5,12 h14</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Square">M0,0 M24,24 M5,3 H19 A2,2 0 0 1 21,5 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 V5 A2,2 0 0 1 5,3 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Copy">M0,0 M24,24 M10,8 H20 A2,2 0 0 1 22,10 V20 A2,2 0 0 1 20,22 H10 A2,2 0 0 1 8,20 V10 A2,2 0 0 1 10,8 Z M4,16 c-1.1,0 -2,-.9 -2,-2 V4 c0,-1.1 .9,-2 2,-2 h10 c1.1,0 2,.9 2,2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.X">M0,0 M24,24 M18,6 L6,18 M6,6 l12,12</StreamGeometry>
+    <StreamGeometry x:Key="Icon.RotateCw">M0,0 M24,24 M21,12 a9,9 0 1 1 -9,-9 c2.52,0 4.93,1 6.74,2.74 L21,8 M21,3 v5 h-5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.FolderOpen">M0,0 M24,24 M6,14 l1.5,-2.9 A2,2 0 0 1 9.24,10 H20 a2,2 0 0 1 1.94,2.5 l-1.54,6 a2,2 0 0 1 -1.95,1.5 H4 a2,2 0 0 1 -2,-2 V5 a2,2 0 0 1 2,-2 h3.9 a2,2 0 0 1 1.69,.9 l.81,1.2 a2,2 0 0 0 1.67,.9 H18 a2,2 0 0 1 2,2 v2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Search">M0,0 M24,24 M21,21 l-4.34,-4.34 M3,11 A8,8 0 1 1 19,11 A8,8 0 1 1 3,11 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ChevronRight">M0,0 M24,24 M9,18 l6,-6 l-6,-6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ChevronDown">M0,0 M24,24 M6,9 l6,6 l6,-6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.CalendarClock">M0,0 M24,24 M16,2 v3 M17,15.5 v1.7 l1,.625 M21,8.936 V5 a2,2 0 0 0 -2,-2 H5 a2,2 0 0 0 -2,2 v14 a2,2 0 0 0 2,2 h3.935 M3,9 h9.873 M8,2 v3 M12,17 A5,5 0 1 1 22,17 A5,5 0 1 1 12,17 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Check">M0,0 M24,24 M20,6 L9,17 l-5,-5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Plus">M0,0 M24,24 M5,12 h14 M12,5 v14</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Trash2">M0,0 M24,24 M10,11 v6 M14,11 v6 M19,6 v14 a2,2 0 0 1 -2,2 H7 a2,2 0 0 1 -2,-2 V6 M3,6 h18 M8,6 V4 a2,2 0 0 1 2,-2 h4 a2,2 0 0 1 2,2 v2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ArchiveRestore">M0,0 M24,24 M12,13 v8 M20,8 v11 a2,2 0 0 1 -2,2 h-2 M4,8 v11 a2,2 0 0 0 2,2 h2 M9,16 l3,-3 l3,3 M3,3 H21 A1,1 0 0 1 22,4 V7 A1,1 0 0 1 21,8 H3 A1,1 0 0 1 2,7 V4 A1,1 0 0 1 3,3 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ShieldCheck">M0,0 M24,24 M20,13 c0,5 -3.5,7.5 -7.66,8.95 a1,1 0 0 1 -.67,-.01 C7.5,20.5 4,18 4,13 V6 a1,1 0 0 1 1,-1 c2,0 4.5,-1.2 6.24,-2.72 a1.17,1.17 0 0 1 1.52,0 C14.51,3.81 17,5 19,5 a1,1 0 0 1 1,1 Z M9,12 l2,2 l4,-4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Info">M0,0 M24,24 M2,12 A10,10 0 1 1 22,12 A10,10 0 1 1 2,12 Z M12,16 v-4 M12,8 h.01</StreamGeometry>
+    <StreamGeometry x:Key="Icon.TriangleAlert">M0,0 M24,24 M21.73,18 l-8,-14 a2,2 0 0 0 -3.48,0 l-8,14 A2,2 0 0 0 4,21 h16 a2,2 0 0 0 1.73,-3 M12,9 v4 M12,17 h.01</StreamGeometry>
+    <StreamGeometry x:Key="Icon.FileText">M0,0 M24,24 M6,22 a2,2 0 0 1 -2,-2 V4 a2,2 0 0 1 2,-2 h8 a2.4,2.4 0 0 1 1.704,.706 l3.588,3.588 A2.4,2.4 0 0 1 20,8 v12 a2,2 0 0 1 -2,2 Z M14,2 v5 a1,1 0 0 0 1,1 h5 M10,9 H8 M16,13 H8 M16,17 H8</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Plug">M0,0 M24,24 M12,22 v-5 M15,8 V2 M17,8 a1,1 0 0 1 1,1 v4 a4,4 0 0 1 -4,4 h-4 a4,4 0 0 1 -4,-4 V9 a1,1 0 0 1 1,-1 Z M9,8 V2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ClipboardCopy">M0,0 M24,24 M15,11 l-3,3 l3,3 M16,4 h2 a2,2 0 0 1 2,2 v4 M20,14 h-8 M8,4 H6 a2,2 0 0 0 -2,2 v14 a2,2 0 0 0 2,2 h12 a2,2 0 0 0 2,-2 v-2 M9,2 H15 A1,1 0 0 1 16,3 V5 A1,1 0 0 1 15,6 H9 A1,1 0 0 1 8,5 V3 A1,1 0 0 1 9,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Sparkles">M0,0 M24,24 M11.017,2.814 a1,1 0 0 1 1.966,0 l1.051,5.558 a2,2 0 0 0 1.594,1.594 l5.558,1.051 a1,1 0 0 1 0,1.966 l-5.558,1.051 a2,2 0 0 0 -1.594,1.594 l-1.051,5.558 a1,1 0 0 1 -1.966,0 l-1.051,-5.558 a2,2 0 0 0 -1.594,-1.594 l-5.558,-1.051 a1,1 0 0 1 0,-1.966 l5.558,-1.051 a2,2 0 0 0 1.594,-1.594 Z M20,2 v4 M22,4 h-4 M2,20 A2,2 0 1 1 6,20 A2,2 0 1 1 2,20 Z</StreamGeometry>
+
+</ResourceDictionary>

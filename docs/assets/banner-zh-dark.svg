@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="276" viewBox="0 0 1200 276" role="img" aria-label="Antigravity Cleaner — Google Antigravity 桌面版与 AGY CLI 本地安全清理工具">
+  <defs>
+    <pattern id="keep-hatch-zh-dark" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#151515"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#252525" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="275" rx="6" fill="#0E0E0E" stroke="#242424" stroke-width="1"/>
+
+  <rect x="40" y="20" width="8" height="8" fill="#FF6B35"/>
+  <text x="58" y="28" fill="#A1A1A1" font-family="'Cascadia Mono', 'Microsoft YaHei UI', 'PingFang SC', monospace" font-size="11.5" letter-spacing="0.6">GOOGLE ANTIGRAVITY 桌面版  /  AGY CLI</text>
+  <text x="1160" y="28" text-anchor="end" fill="#6A6A6A" font-family="'Cascadia Mono', Consolas, monospace" font-size="11.5" letter-spacing="0.8">WINDOWS WPF + CLI  ·  LINUX X64 / ARM64  ·  MIT</text>
+  <line x1="40" y1="46" x2="1160" y2="46" stroke="#242424" stroke-width="1"/>
+
+  <text x="40" y="102" fill="#F2F2F2" font-family="'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-0.8">Antigravity Cleaner</text>
+  <text x="40" y="132" fill="#A1A1A1" font-family="'Segoe UI Variable', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15">面向 ~/.gemini 的安全本地存储清理工具 — 默认移入回收站 / FreeDesktop Trash，零后台常驻。</text>
+
+  <line x1="774" y1="72" x2="774" y2="134" stroke="#242424" stroke-width="1"/>
+  <text x="794" y="100" fill="#FF6B35" font-family="'Segoe UI Variable', 'Microsoft YaHei UI', sans-serif" font-size="25" font-weight="600">7 天</text>
+  <text x="794" y="122" fill="#6A6A6A" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11">默认闲置规则</text>
+
+  <line x1="912" y1="72" x2="912" y2="134" stroke="#242424" stroke-width="1"/>
+  <text x="932" y="100" fill="#F2F2F2" font-family="'Segoe UI Variable', 'Segoe UI', sans-serif" font-size="25" font-weight="600">791</text>
+  <text x="932" y="122" fill="#6A6A6A" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11">双端原机测试</text>
+
+  <line x1="1048" y1="72" x2="1048" y2="134" stroke="#242424" stroke-width="1"/>
+  <text x="1068" y="100" fill="#F2F2F2" font-family="'Segoe UI Variable', 'Segoe UI', sans-serif" font-size="25" font-weight="600">0</text>
+  <text x="1068" y="122" fill="#6A6A6A" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11">常驻后台托盘</text>
+
+  <rect x="40" y="164" width="216" height="58" fill="#FF6B35"/>
+  <text x="54" y="189" fill="#0A0A0A" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="600">闲置子会话</text>
+  <text x="54" y="208" fill="#0A0A0A" fill-opacity="0.80" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">已结束 · 满 7 天</text>
+
+  <rect x="258" y="164" width="146" height="58" fill="#FF6B35"/>
+  <text x="272" y="189" fill="#0A0A0A" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="600">孤儿分支</text>
+  <text x="272" y="208" fill="#0A0A0A" fill-opacity="0.80" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">原对话已移除</text>
+
+  <rect x="406" y="164" width="120" height="58" fill="#FF6B35"/>
+  <text x="420" y="189" fill="#0A0A0A" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="600">安全缓存</text>
+  <text x="420" y="208" fill="#0A0A0A" fill-opacity="0.80" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">可安全重建</text>
+
+  <rect x="528" y="164" width="96" height="58" fill="#FF6B35"/>
+  <text x="542" y="189" fill="#0A0A0A" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="600">过期日志</text>
+  <text x="542" y="208" fill="#0A0A0A" fill-opacity="0.80" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">含旧安装包</text>
+
+  <rect x="626.5" y="164.5" width="533" height="57" fill="url(#keep-hatch-zh-dark)" stroke="#2A2A2A" stroke-width="1"/>
+  <g transform="translate(644, 177) scale(0.625)" fill="none" stroke="#F2F2F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+  </g>
+  <text x="666" y="189" fill="#F2F2F2" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="600">硬保护 · 保留</text>
+  <text x="644" y="208" fill="#A1A1A1" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5">活跃会话 · Worktrees · 附件与草稿 · 置顶 / 星标 · 跨端活跃 ID</text>
+
+  <rect x="40" y="241" width="9" height="9" fill="#FF6B35"/>
+  <text x="57" y="249" fill="#A1A1A1" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">可清理 · 默认移入系统回收站 / FreeDesktop Trash</text>
+
+  <rect x="358.5" y="241.5" width="8" height="8" fill="url(#keep-hatch-zh-dark)" stroke="#3A3A3A" stroke-width="1"/>
+  <text x="375" y="249" fill="#A1A1A1" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="11.5">受保护 · 离线检测与符号链接 / 硬链接围栏</text>
+
+  <text x="1160" y="249" text-anchor="end" fill="#6A6A6A" font-family="'Cascadia Mono', Consolas, monospace" font-size="11" letter-spacing="0.6">v3.8.0 · PURE .NET 10</text>
+</svg>

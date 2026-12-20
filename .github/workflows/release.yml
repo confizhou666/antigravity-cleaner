@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build & Verify Windows x64
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Verify version matches tag
+        id: meta
+        run: |
+          $xml = [xml](Get-Content src/AntigravityCleaner.csproj)
+          $ver = ($xml.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1).Trim()
+          if (-not $ver) { throw "Missing <Version> in src/AntigravityCleaner.csproj" }
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -ne "v$ver") {
+            throw "Tag ${{ github.ref_name }} does not match csproj version v$ver"
+          }
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Run full Windows verification suite
+        run: |
+          dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contained false -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/app
+          dotnet build tests/Pressure.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/pressure
+          dotnet build tests/FaultSuite/FaultSuite.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/fault
+          dotnet build tests/WinIntegration/WinIntegration.csproj -c Release -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/winint
+          & .\out\app\AntigravityCleaner.exe --self-test | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\out\pressure\Pressure.exe | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\out\fault\FaultSuite.exe | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\out\winint\WinIntegration.exe --only d1,d2,d4 --real-recycle-bin --strict-known-defects | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Windows framework-dependent, standalone, and source archives
+        run: |
+          $ver = "${{ steps.meta.outputs.version }}"
+          python -B tools/package.py --out-dir dist
+          Remove-Item "dist/AntigravityCleaner-$ver-SHA256.txt" -Force
+
+          dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o stage-standalone
+          & .\stage-standalone\AntigravityCleaner.exe --version | Out-Host
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item docs/QUICKSTART.md stage-standalone/README.md -Force
+          Copy-Item LICENSE stage-standalone/LICENSE -Force
+          Copy-Item THIRD_PARTY_NOTICES.md stage-standalone/THIRD_PARTY_NOTICES.md -Force
+          Compress-Archive -Path stage-standalone/AntigravityCleaner.exe, stage-standalone/README.md, stage-standalone/LICENSE, stage-standalone/THIRD_PARTY_NOTICES.md -DestinationPath "dist/AntigravityCleaner-$ver-win-x64-standalone.zip" -CompressionLevel Optimal
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-assets
+          path: dist/*
+
+  build-linux:
+    name: Build & Verify Linux x64 / arm64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Read version
+        id: meta
+        run: |
+          VER=$(python3 -c "import xml.etree.ElementTree as ET; print(ET.parse('src/Cli/AntigravityCleaner.Cli.csproj').findtext('.//Version').strip())")
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Linux x64 and arm64 single-file CLIs
+        run: |
+          dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/linux-x64
+          dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-arm64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o out/linux-arm64
+
+      - name: Verify native Linux x64 self-test
+        run: |
+          set -euo pipefail
+          chmod +x out/linux-x64/antigravity-cleaner out/linux-arm64/antigravity-cleaner
+          WORK=$(mktemp -d /tmp/agc-rel-XXXXXX)
+          trap 'rm -rf "$WORK"' EXIT
+          mkdir -p "$WORK/home" "$WORK/cfg" "$WORK/data"
+          HOME="$WORK/home" XDG_CONFIG_HOME="$WORK/cfg" XDG_DATA_HOME="$WORK/data" ./out/linux-x64/antigravity-cleaner --self-test
+
+      - name: Package Linux tar.gz archives
+        run: |
+          set -euo pipefail
+          VER="${{ steps.meta.outputs.version }}"
+          mkdir -p dist
+          for ARCH in x64 arm64; do
+            STAGE="stage-$ARCH"
+            mkdir -p "$STAGE"
+            cp "out/linux-$ARCH/antigravity-cleaner" README.md LICENSE THIRD_PARTY_NOTICES.md "$STAGE/"
+            tar -czf "dist/antigravity-cleaner-$VER-linux-$ARCH.tar.gz" -C "$STAGE" antigravity-cleaner README.md LICENSE THIRD_PARTY_NOTICES.md
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-assets
+          path: dist/*
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-assets
+          merge-multiple: true
+
+      - name: Generate unified SHA256SUMS.txt
+        working-directory: all-assets
+        run: |
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            all-assets/*.zip
+            all-assets/*.tar.gz
+            all-assets/SHA256SUMS.txt

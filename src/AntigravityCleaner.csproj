@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TieredPGO>true</TieredPGO>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>AntigravityCleaner</AssemblyName>
+    <RootNamespace>AntigravityCleaner</RootNamespace>
+    <Version>3.8.0</Version>
+    <Product>Antigravity Cleaner</Product>
+    <Description>Antigravity (反重力) 原生安全垃圾清理工具</Description>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Core\**\*.cs;Cli\**\*.cs" />
+    <ProjectReference Include="Core\AntigravityCleaner.Core.csproj" />
+  </ItemGroup>
+
+</Project>

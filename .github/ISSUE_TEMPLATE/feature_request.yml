@@ -1,0 +1,32 @@
+name: Feature or Platform Request
+description: Propose an improvement, CLI option, or platform support (e.g. macOS CLI)
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What storage issue or workflow gap are you running into?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the leanest behavior or interface you have in mind.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target platform
+      options:
+        - Windows (WPF UI)
+        - Windows & Linux (Shared Core / CLI)
+        - Linux CLI
+        - macOS CLI (community contribution)
+        - Documentation / Packaging
+    validations:
+      required: true

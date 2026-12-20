@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <StartupObject>AntigravityCleaner.WinIntegrationProgram</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/*.cs;../../src/Ui/*.cs" />
+    <ApplicationDefinition Include="../../src/App.xaml" Link="App.xaml" />
+    <Page Include="../../src/MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="../../src/Ui/*.xaml" Link="Ui/%(Filename)%(Extension)" />
+    <ProjectReference Include="../../src/Core/AntigravityCleaner.Core.csproj" />
+  </ItemGroup>
+</Project>

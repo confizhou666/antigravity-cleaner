@@ -1,0 +1,125 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TieredPGO>true</TieredPGO>
+    <StartupObject>AntigravityCleaner.PerfBench.Program</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+
+    <EngineSource Condition="'$(EngineSource)'==''">$(MSBuildThisFileDirectory)../../src</EngineSource>
+    <_EngineSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(EngineSource)'))</_EngineSourceDir>
+    <_EngineCsprojPath>$(_EngineSourceDir)AntigravityCleaner.csproj</_EngineCsprojPath>
+    <_EngineVersionTag Condition="'$(ProductVersion)'=='' and Exists('$(_EngineCsprojPath)')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_EngineCsprojPath)')), '&lt;Version&gt;[^&lt;]+&lt;/Version&gt;').Value)</_EngineVersionTag>
+    <ProductVersion Condition="'$(ProductVersion)'=='' and '$(_EngineVersionTag)'!=''">$(_EngineVersionTag.Replace('&lt;Version&gt;', '').Replace('&lt;/Version&gt;', '').Trim())</ProductVersion>
+    <ProductVersion Condition="'$(ProductVersion)'==''">0.0.0</ProductVersion>
+    <Version>$(ProductVersion)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(EngineSource)/*.cs;$(EngineSource)/Perf/*.cs;$(EngineSource)/Ui/*.cs;$(EngineSource)/Recovery/*.cs;$(EngineSource)/Core/*.cs;$(EngineSource)/Core/Perf/*.cs;$(EngineSource)/Core/Recovery/*.cs" />
+    <ApplicationDefinition Include="$(EngineSource)/App.xaml" Link="App.xaml" />
+    <Page Include="$(EngineSource)/MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="$(EngineSource)/Ui/*.xaml" Link="Ui/%(Filename)%(Extension)" />
+    <Resource Include="$(EngineSource)/Ui/Fonts/*.otf" Link="Ui/Fonts/%(Filename)%(Extension)" Condition="Exists('$(EngineSource)/Ui/Fonts')" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+  <UsingTask TaskName="ComputeEngineSourceSha256"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <EngineSourceDir ParameterType="System.String" Required="true" />
+      <Sha256 ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string root = Path.GetFullPath(EngineSourceDir);
+        var files = new List<string>();
+        var dirs = new Stack<string>();
+        if (Directory.Exists(root))
+        {
+            dirs.Push(root);
+            while (dirs.Count > 0)
+            {
+                string current = dirs.Pop();
+                foreach (string sub in Directory.GetDirectories(current))
+                {
+                    string name = Path.GetFileName(sub);
+                    if (string.Equals(name, "obj", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(name, "bin", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(name, ".git", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(name, ".vs", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+                    dirs.Push(sub);
+                }
+                foreach (string file in Directory.GetFiles(current))
+                {
+                    string ext = Path.GetExtension(file);
+                    if (string.Equals(ext, ".cs", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(ext, ".xaml", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(ext, ".csproj", StringComparison.OrdinalIgnoreCase))
+                    {
+                        files.Add(file);
+                    }
+                }
+            }
+        }
+
+        string rootWithSep = root.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal)
+            ? root
+            : root + Path.DirectorySeparatorChar;
+        var entries = new List<KeyValuePair<string, string>>(files.Count);
+        foreach (string f in files)
+        {
+            string rel = f.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase)
+                ? f.Substring(rootWithSep.Length)
+                : Path.GetFileName(f);
+            rel = rel.Replace('\\', '/').ToLowerInvariant();
+            entries.Add(new KeyValuePair<string, string>(rel, f));
+        }
+        entries.Sort((a, b) => StringComparer.Ordinal.Compare(a.Key, b.Key));
+
+        using (var hasher = IncrementalHash.CreateHash(HashAlgorithmName.SHA256))
+        {
+            byte[] nl = new byte[] { (byte)'\n' };
+            byte[] sep = new byte[] { 0 };
+            foreach (var kv in entries)
+            {
+                byte[] nameBytes = Encoding.UTF8.GetBytes(kv.Key);
+                hasher.AppendData(nameBytes);
+                hasher.AppendData(nl);
+                byte[] content = File.ReadAllBytes(kv.Value);
+                hasher.AppendData(content);
+                hasher.AppendData(sep);
+            }
+            byte[] digest = hasher.GetHashAndReset();
+            var sb = new StringBuilder(digest.Length * 2);
+            for (int i = 0; i < digest.Length; i++)
+                sb.Append(digest[i].ToString("x2"));
+            Sha256 = sb.ToString();
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="EmbedEngineProvenance" BeforeTargets="GetAssemblyAttributes">
+    <ComputeEngineSourceSha256 EngineSourceDir="$(_EngineSourceDir)">
+      <Output TaskParameter="Sha256" PropertyName="_EngineSourceSha256" />
+    </ComputeEngineSourceSha256>
+    <ItemGroup>
+      <AssemblyMetadata Include="EngineSourceSha256" Value="$(_EngineSourceSha256)" />
+      <AssemblyMetadata Include="ProductVersion" Value="$(ProductVersion)" />
+    </ItemGroup>
+  </Target>
+</Project>

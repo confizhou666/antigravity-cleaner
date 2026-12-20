@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security or Data-Safety Vulnerability
+    url: https://github.com/confizhou666/antigravity-cleaner/security/advisories/new
+    about: Privately report path fence bypasses, unintended deletions, or index corruption issues.
