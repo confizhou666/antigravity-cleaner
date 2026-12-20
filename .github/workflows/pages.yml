@@ -1,0 +1,52 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/assets/**"
+      - "docs/screenshots/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble static site bundle
+        run: |
+          mkdir -p _site/assets _site/screenshots
+          cp site/index.html _site/index.html
+          cp docs/assets/logo.svg _site/assets/logo.svg
+          cp docs/assets/hero-showcase-en.png _site/assets/hero-showcase-en.png
+          cp docs/assets/hero-showcase-zh.png _site/assets/hero-showcase-zh.png
+          cp docs/screenshots/home-en-dark.png _site/screenshots/home-en-dark.png
+          cp docs/screenshots/home-en-light.png _site/screenshots/home-en-light.png
+          cp docs/screenshots/home-zh-dark.png _site/screenshots/home-zh-dark.png
+          cp docs/screenshots/home-zh-light.png _site/screenshots/home-zh-light.png
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

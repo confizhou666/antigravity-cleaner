@@ -14,7 +14,7 @@ internal static class CliRunner
         get
         {
             var v = Assembly.GetEntryAssembly()?.GetName().Version;
-            return v != null ? $"{v.Major}.{v.Minor}.{v.Build}" : "3.8.0";
+            return v != null ? $"{v.Major}.{v.Minor}.{v.Build}" : "3.9.0";
         }
     }
 

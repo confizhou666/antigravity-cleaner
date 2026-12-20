@@ -1,6 +1,6 @@
-# Antigravity Cleaner 3.8.0 独立测试与验收手册
+# Antigravity Cleaner 3.9.0 独立测试与验收手册
 
-本文档用于在**完全隔离的合成目录**中复现 Antigravity Cleaner 3.8.0 的全部安全、并发、故障注入、原生集成、中英双语 WPF 界面、Linux POSIX 与性能回归测试。
+本文档用于在**完全隔离的合成目录**中复现 Antigravity Cleaner 3.9.0 的全部安全、并发、故障注入、原生集成、中英双语 WPF 界面、Linux POSIX 与性能回归测试。
 
 > **安全边界**：所有测试套件均在随机临时合成目录中运行，严禁指向真实 `~/.gemini`、`AppData`、`LocalAppData` 或修改真实 Windows 计划任务。
 

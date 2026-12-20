@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Antigravity Cleaner 3.8.0 uses the following third-party components. The application relies on native Windows UI fonts (`Segoe UI Variable`, `Segoe UI`, `Microsoft YaHei UI`, `Cascadia Mono`, `Consolas`) and bundles no third-party font binaries. Antigravity Cleaner's own source code is licensed under the MIT License (see `LICENSE`).
+Antigravity Cleaner 3.9.0 uses the following third-party components. The application relies on native Windows UI fonts (`Segoe UI Variable`, `Segoe UI`, `Microsoft YaHei UI`, `Cascadia Mono`, `Consolas`) and bundles no third-party font binaries. Antigravity Cleaner's own source code is licensed under the MIT License (see `LICENSE`).
 
 ---
 

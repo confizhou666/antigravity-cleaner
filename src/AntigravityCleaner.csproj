@@ -11,7 +11,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <AssemblyName>AntigravityCleaner</AssemblyName>
     <RootNamespace>AntigravityCleaner</RootNamespace>
-    <Version>3.8.0</Version>
+    <Version>3.9.0</Version>
     <Product>Antigravity Cleaner</Product>
     <Description>Antigravity (反重力) 原生安全垃圾清理工具</Description>
     <PublishSingleFile>true</PublishSingleFile>
