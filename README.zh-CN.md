@@ -1,139 +1,77 @@
 <div align="center">
 
-<a href="https://confizhou666.github.io/antigravity-cleaner/">
-  <img src="docs/assets/logo.svg" width="116" height="116" alt="Antigravity Cleaner Logo">
-</a>
+<img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner 图标">
 
 <h1>Antigravity Cleaner</h1>
 
-<p><strong>面向 Google Antigravity 桌面版与 AGY CLI 的安全本地存储清理工具。</strong><br>
-默认移入系统回收站 / FreeDesktop Trash · 顶栏 <code>EN</code> / <code>中文</code> 零重扫热切换 · 零后台常驻托盘。</p>
+<p><strong>把 Google Antigravity 悄悄吃掉的磁盘空间安全地要回来，不弄坏你的对话记录。</strong></p>
+
+<p>免费开源 · 桌面版 + AGY CLI 都支持 · Windows 图形界面 / Linux 命令行 · 默认全部进回收站，随时可恢复</p>
 
 <p>
-  <a href="https://confizhou666.github.io/antigravity-cleaner/">
-    <img src="https://img.shields.io/badge/Official_Website-访问官网-FF5A1F?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=111114" alt="访问官网">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
-    <img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=for-the-badge&logo=github&color=22C55E&labelColor=111114" alt="最新版本">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20791%20项实测&labelColor=111114" alt="CI 状态">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases">
-    <img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=for-the-badge&logo=github&color=0EA5E9&labelColor=111114" alt="下载次数">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=111114" alt="MIT 开源协议">
-  </a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=flat-square&color=22C55E" alt="最新版本"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/releases"><img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=flat-square&color=0EA5E9" alt="下载次数"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT"></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> · <strong>简体中文</strong>
+  <a href="#30-秒上手"><b>30 秒试用（只读）</b></a> ·
+  <a href="#安全吗"><b>安全吗？</b></a> ·
+  <a href="https://confizhou666.github.io/antigravity-cleaner/">官网</a> ·
+  <a href="README.md">English</a>
 </p>
 
-<br>
-
-<a href="https://confizhou666.github.io/antigravity-cleaner/">
-  <img src="docs/assets/hero-showcase-zh.png" width="900" alt="Antigravity Cleaner v3.9 双墨深浅双主题界面">
-</a>
-
-<br><br>
-
-<table>
-  <tr>
-    <td align="center" width="20%"><a href="#为什么需要它"><b>01 · 解决痛点</b></a></td>
-    <td align="center" width="20%"><a href="#原位粒子消散动效"><b>02 · 消散动效</b></a></td>
-    <td align="center" width="20%"><a href="#核心能力"><b>03 · 核心能力</b></a></td>
-    <td align="center" width="20%"><a href="#下载与快速上手"><b>04 · 下载使用</b></a></td>
-    <td align="center" width="20%"><a href="#架构与自动化验证"><b>05 · 架构验证</b></a></td>
-  </tr>
-</table>
+<img src="docs/assets/hero-showcase-zh.png" width="860" alt="Antigravity Cleaner 主界面：按分类显示可回收空间，深浅两种主题">
 
 </div>
 
 ---
 
-## 为什么需要它
+## 问题在哪
 
-<table>
-<tr>
-<td width="56%">
+天天用 Google Antigravity 桌面版或 AGY CLI，`~/.gemini/` 会越来越大：
 
-重度使用 **Google Antigravity 桌面版**（`~/.gemini/antigravity`）与 **AGY CLI**（`~/.gemini/antigravity-cli`）一两周后，已结束的子会话、原对话删除后残留的孤儿分支、Electron / 浏览器缓存、旧更新安装包和过期日志会悄悄堆积到数 GB 甚至几十 GB。
+- 已经结束、再也不会打开的**子代理（subagent）对话**
+- 删掉对话后残留的**孤儿分支**
+- Chromium / Electron **缓存**和旧的**更新安装包**
+- 过期的 **CLI 日志**，以及 SQLite 数据库里的空闲页
 
-直接手工删文件夹很容易把 `conversation_summaries.db` 与 Protobuf 辅助索引（`agyhub_summaries_proto.pb` / `jetbox_summaries_proto.pb`）搞坏，或者误伤仍在使用的 `worktrees`、上传附件和另一端共享会话。
+手动删文件夹也行，但 Antigravity 用 `conversation_summaries.db` 和 Protobuf 缓存记录你的对话列表。删错一个目录，索引就会错位、对话打不开，或者把还在用的 `worktree` 一起删掉。
 
-**Antigravity Cleaner** 直接核验真实 SQLite 与 Protobuf 索引，强制离线检查与符号链接/硬链接围栏，修改前自动备份索引，并**默认将清理目标移入系统回收站 / FreeDesktop Trash**。
+**Antigravity Cleaner 读取同一份索引，判断哪些真正可以删，然后移进回收站。** 只要你不清空回收站，就没有任何东西被永久删除。
 
-</td>
-<td width="44%">
+## 30 秒上手
 
-```mermaid
-flowchart TB
-    subgraph manual["手工直删 ~/.gemini"]
-        direction TB
-        m1["盲目删除目录"] --> m2["SQLite 与 .pb 索引错位"]
-        m2 --> m3["误伤 worktrees / 跨端活跃会话"]
-    end
-    subgraph cleaner["Antigravity Cleaner"]
-        direction TB
-        c1["离线校验与双端互防"] --> c2["索引备份 + 移入回收站"]
-        c2 --> c3["单事务同步与事后复核"]
-    end
-```
+1. 从 [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) 下载 `AntigravityCleaner-<版本>-win-x64-standalone.zip`（免装 .NET）。
+2. 解压后双击 `AntigravityCleaner.exe`。**首次扫描只读**：不删文件、不装任何东西，只告诉你每一类各占多少空间。
+3. 想清理？先退出 Antigravity，点 **检查清单**，确认即可。文件全部进回收站。
 
-</td>
-</tr>
-</table>
+喜欢命令行？`AntigravityCleaner.exe --dry-run --json` 输出同样的只读预览。Linux 用法见[下载与快速上手](#下载与快速上手)。
 
----
+> [!NOTE]
+> 程序暂未做代码签名，Windows SmartScreen 可能提示“Windows 已保护你的电脑”。点 **更多信息 &rarr; 仍要运行** 即可；也可以用 `SHA256SUMS.txt` 校验压缩包，或[从源码构建](#从源码构建)。
 
-## 原位粒子消散动效
+## 安全吗
 
-核实清理成功的条目会在屏幕原像素位置解体成微粒向上消散，同时比例存储条平滑收拢至剩余受保护容量（自动尊重 Windows **减少动画** 设置）。
+| 保证 | 具体含义 |
+| --- | --- |
+| **先只读** | 扫描和预览不修改任何东西。 |
+| **默认进回收站** | 清理的文件进入 Windows 回收站或 Linux 回收站，随时可恢复；改动 SQLite 索引前自动备份。 |
+| **绝不碰你的成果** | 运行中的客户端、置顶 / 星标 / 归档的对话、非空 `worktrees`、上传的附件、`scratch`、`brain/` 下的未知文件一律保护。 |
+| **7 天缓冲期** | 只有闲置满 7 天（可调）的已结束子代理和孤儿分支会被自动清理，更新的需要你手动确认。 |
+| **不走危险捷径** | 拒绝处理符号链接、联接点和多硬链接文件，绝不退化成 `rm -rf`。 |
+| **构建可核验** | 发布包由 GitHub Actions 从本仓库公开源码编译，附 `SHA256SUMS.txt`；每次发版自动跑 791 项测试。 |
 
-<div align="center">
-  <img src="docs/assets/demo-dissolve.svg" width="880" alt="原位粒子消散动效演示">
-</div>
+详见：[安全边界](docs/SAFETY.md) · [如何恢复文件](docs/QUICKSTART.md)
 
-<p align="center">
-  <sub>前往 <a href="https://confizhou666.github.io/antigravity-cleaner/#playground">独立官网交互体验区</a>，可直接在浏览器中亲自点击体验消散效果。</sub>
-</p>
+## 功能
 
----
-
-## 核心能力
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>桌面版 + AGY CLI 单核统一</h3>
-      纯 <code>.NET 10</code> 核心同时治理 <code>~/.gemini/antigravity</code> 与 <code>~/.gemini/antigravity-cli</code>。顶栏精密轨道一键瞬切，两端互读活跃会话 ID，绝不误伤对端正在使用的会话。
-    </td>
-    <td width="33%" valign="top">
-      <h3>直觉统一的 7 天闲置规则</h3>
-      已结束子会话与原对话已删的孤儿分支，满 7 天（可调）且无工作成果即自动纳入清理与巡检；未满 7 天的近期分组留在左轨提示条，仅由你手动确认。
-    </td>
-    <td width="33%" valign="top">
-      <h3>回收站优先与链接围栏</h3>
-      默认移入 Windows 回收站或 Linux FreeDesktop Trash 1.0。阻断符号链接、NTFS 联接点与多硬链接（<code>nlink &gt; 1</code>）；Linux 跨挂载点安全拒删，绝不偷偷变 <code>rm -rf</code>。
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>劳动成果自动硬保护</h3>
-      绝不强关运行中客户端，硬保护置顶/星标/归档、非空 <code>worktrees</code>、<code>.user_uploaded</code>、<code>scratch</code>（按需）、<code>brain/</code> 下未知用户文件、<code>conversations_precompact</code> 与 <code>keep_ids.txt</code>。
-    </td>
-    <td width="33%" valign="top">
-      <h3>双墨精工界面 · 中英热切换</h3>
-      暗色阳极黑铝 + 浅色温润纸感，使用 Windows 原生字体栈（零第三方字体捆绑）。顶栏 <code>EN / 中文</code> 即点即切，无需重启、不重扫磁盘。
-    </td>
-    <td width="33%" valign="top">
-      <h3>零常驻原生定时巡检</h3>
-      可选注册 Windows 计划任务（<code>AntigravityAutoCleaner</code>）或 Linux <code>systemd --user</code> 定时器，零后台托盘、成功零弹窗，仅在真实异常或中断锁时限流提醒。
-    </td>
-  </tr>
-</table>
+- **桌面版 + AGY CLI 一个工具搞定**：顶栏一键切换，清理一端绝不误伤另一端正在用的会话。
+- **Windows 和 Linux**：Windows x64 图形界面 + 命令行，Linux x64 / arm64 单文件命令行。
+- **中文 / English**：界面语言即点即切，无需重启。
+- **可选定时清理**：使用 Windows 计划任务或 `systemd --user` 定时器；没有托盘图标、没有后台进程，只在出错时提醒。
+- **深色 / 浅色主题**，自动遵循 Windows“减少动画”设置。
 
 ---
 
@@ -151,7 +89,7 @@ flowchart TB
 ### Windows（桌面界面 + 命令行）
 
 1. 解压到任意可写目录并双击 `AntigravityCleaner.exe`（首次启动仅执行只读扫描，不删文件、不建计划任务）。
-2. 若本机安装了 AGY CLI，顶栏精密轨道可一键瞬切 **桌面版 / AGY CLI**（后台预热 + 内存快照复用）。
+2. 若本机同时装了 AGY CLI，可在顶栏切换 **桌面版 / AGY CLI**。
 3. 正常退出目标客户端，核对分类后点 **检查清单** 确认回收。
 
 ```powershell
@@ -208,7 +146,7 @@ src/
 │   ├── Perf/                 Win32 原生句柄与 Linux statx / /proc 后端
 │   ├── SafeDeleter.*.cs      Windows 回收站与 Linux FreeDesktop Trash 1.0
 │   └── SchedulerHelper.*.cs  Windows 计划任务与 Linux systemd --user
-├── AntigravityCleaner.csproj Windows x64 WPF + CLI（双墨界面，中英热切换）
+├── AntigravityCleaner.csproj Windows x64 WPF + CLI（深浅色界面，中英热切换）
 └── Cli/                      Linux x64 / arm64 独立单文件 CLI
 ```
 

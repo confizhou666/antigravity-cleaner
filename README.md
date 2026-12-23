@@ -1,139 +1,77 @@
 <div align="center">
 
-<a href="https://confizhou666.github.io/antigravity-cleaner/">
-  <img src="docs/assets/logo.svg" width="116" height="116" alt="Antigravity Cleaner Logo">
-</a>
+<img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner logo">
 
 <h1>Antigravity Cleaner</h1>
 
-<p><strong>Safe, fast local storage cleanup for Google Antigravity Desktop &amp; AGY CLI.</strong><br>
-Recycle Bin &amp; FreeDesktop Trash by default · Live <code>EN</code> / <code>中文</code> UI · Zero resident daemon.</p>
+<p><strong>Get back the disk space Google Antigravity quietly eats &mdash; without breaking your chat history.</strong></p>
+
+<p>Free &amp; open source · Desktop + AGY CLI · Windows GUI / Linux CLI · Everything goes to the Recycle Bin first</p>
 
 <p>
-  <a href="https://confizhou666.github.io/antigravity-cleaner/">
-    <img src="https://img.shields.io/badge/Official_Website-Visit_Now-FF5A1F?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=111114" alt="Official Website">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
-    <img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=for-the-badge&logo=github&color=22C55E&labelColor=111114" alt="Latest Release">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20791%20Tests&labelColor=111114" alt="CI Status">
-  </a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases">
-    <img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=for-the-badge&logo=github&color=0EA5E9&labelColor=111114" alt="Downloads">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=111114" alt="MIT License">
-  </a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=flat-square&color=22C55E" alt="Latest release"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/releases"><img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=flat-square&color=0EA5E9" alt="Downloads"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT"></a>
 </p>
 
 <p>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <a href="#try-it-in-30-seconds"><b>Try it (read-only)</b></a> ·
+  <a href="#is-it-safe"><b>Is it safe?</b></a> ·
+  <a href="https://confizhou666.github.io/antigravity-cleaner/">Website</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<br>
-
-<a href="https://confizhou666.github.io/antigravity-cleaner/">
-  <img src="docs/assets/hero-showcase-en.png" width="900" alt="Antigravity Cleaner v3.9 Dual-Ink Dark and Light Interface">
-</a>
-
-<br><br>
-
-<table>
-  <tr>
-    <td align="center" width="20%"><a href="#why-antigravity-cleaner"><b>01 · The Problem</b></a></td>
-    <td align="center" width="20%"><a href="#in-place-particle-dissolve"><b>02 · Live Effect</b></a></td>
-    <td align="center" width="20%"><a href="#built-for-real-safety"><b>03 · Capabilities</b></a></td>
-    <td align="center" width="20%"><a href="#download--quick-start"><b>04 · Download</b></a></td>
-    <td align="center" width="20%"><a href="#architecture--verification"><b>05 · Architecture</b></a></td>
-  </tr>
-</table>
+<img src="docs/assets/hero-showcase-en.png" width="860" alt="Antigravity Cleaner main window showing reclaimable space by category, in dark and light themes">
 
 </div>
 
 ---
 
-## Why Antigravity Cleaner?
+## The problem
 
-<table>
-<tr>
-<td width="56%">
+If you use Google Antigravity Desktop or the AGY CLI every day, `~/.gemini/` keeps growing:
 
-Heavy use of **Google Antigravity Desktop** (`~/.gemini/antigravity`) and **AGY CLI** (`~/.gemini/antigravity-cli`) quietly piles up gigabytes of finished subagent chats, orphaned branches from deleted chats, Chromium caches, stale updater installers, and expired CLI logs.
+- finished **subagent** conversations you will never open again
+- **orphaned branches** left behind after you delete a chat
+- Chromium / Electron **caches** and old **updater installers**
+- expired **CLI logs** and free pages inside SQLite databases
 
-Deleting folders manually breaks `conversation_summaries.db`, leaves protobuf caches (`agyhub_summaries_proto.pb` / `jetbox_summaries_proto.pb`) out of sync, or wipes active `worktrees` and cross-client sessions.
+You *could* delete folders by hand &mdash; but Antigravity tracks your chats in `conversation_summaries.db` plus protobuf caches. Delete the wrong folder and the index goes out of sync, chats break, or a `worktree` you were still using is gone.
 
-**Antigravity Cleaner** reads the real SQLite + protobuf indexes, enforces offline checks and symlink/hardlink fences, backs up indexes before edits, and sends removed files to your OS **Recycle Bin** or **FreeDesktop Trash** by default.
+**Antigravity Cleaner reads those same indexes, works out what is really safe to remove, and moves it to the Recycle Bin.** Nothing is permanently deleted unless you empty the bin yourself.
 
-</td>
-<td width="44%">
+## Try it in 30 seconds
 
-```mermaid
-flowchart TB
-    subgraph manual["Manual rm -rf ~/.gemini"]
-        direction TB
-        m1["Delete folders blindly"] --> m2["SQLite & .pb desync"]
-        m2 --> m3["Risk losing worktrees / CLI chats"]
-    end
-    subgraph cleaner["Antigravity Cleaner"]
-        direction TB
-        c1["Offline & cross-client fence"] --> c2["Index backup + Trash move"]
-        c2 --> c3["Atomic SQLite sync & audit"]
-    end
-```
+1. Download `AntigravityCleaner-<ver>-win-x64-standalone.zip` from [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) &mdash; no .NET install needed.
+2. Unzip and run `AntigravityCleaner.exe`. **The first scan is read-only**: it deletes nothing and installs nothing, it just shows how much space each category takes.
+3. Want to clean? Quit Antigravity, click **Review**, confirm. Files go to the Recycle Bin.
 
-</td>
-</tr>
-</table>
+Prefer a terminal? `AntigravityCleaner.exe --dry-run --json` prints the same read-only preview. On Linux, see [the CLI section](#linux-x64--arm64-cli).
 
----
+> [!NOTE]
+> The exe is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click **More info &rarr; Run anyway**, check the zip against `SHA256SUMS.txt`, or [build it from source](#build-from-source).
 
-## In-Place Particle Dissolve
+## Is it safe?
 
-Verified cleaned rows dissolve right at their screen coordinates into zero-gravity pixels while the proportional storage bar contracts smoothly to the exact remaining protected bytes (and honors Windows **Reduce Motion** automatically).
+| Guarantee | What it means |
+| --- | --- |
+| **Read-only first** | Scans and previews never modify anything. |
+| **Recycle Bin by default** | Cleaned files go to the Windows Recycle Bin or Linux Trash, so you can restore them. SQLite indexes are backed up before any edit. |
+| **Your work is off-limits** | Running clients, pinned / starred / archived chats, non-empty `worktrees`, uploaded files, `scratch` and unknown files in `brain/` are always protected. |
+| **7-day grace period** | Only finished subagents and orphaned branches idle for 7+ days (configurable) are cleaned automatically. Newer ones need your explicit OK. |
+| **No dangerous shortcuts** | Refuses symlinks, junctions and hard-linked files, and never falls back to `rm -rf`. |
+| **Verifiable builds** | Release binaries are built from this public source by GitHub Actions and shipped with `SHA256SUMS.txt`. 791 automated tests run on every release. |
 
-<div align="center">
-  <img src="docs/assets/demo-dissolve.svg" width="880" alt="In-place particle dissolve cleanup preview">
-</div>
+Details: [Safety boundaries](docs/SAFETY.md) · [How to restore files](docs/QUICKSTART.md)
 
-<p align="center">
-  <sub>Interactive playground available on the <a href="https://confizhou666.github.io/antigravity-cleaner/#playground">official website</a>.</sub>
-</p>
+## Features
 
----
-
-## Built for Real Safety
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>Unified Desktop + AGY CLI</h3>
-      One pure <code>.NET 10</code> core handles both <code>~/.gemini/antigravity</code> and <code>~/.gemini/antigravity-cli</code>. Instant precision rail switching in the title bar, plus cross-client active ID protection so cleaning one never breaks the other.
-    </td>
-    <td width="33%" valign="top">
-      <h3>Predictable 7-Day Rule</h3>
-      Finished subagents and whole-group orphaned branches idle for ≥ 7 days (configurable) are cleaned automatically. Recently removed groups (&lt; 7d) stay opt-in via a left-rail review prompt.
-    </td>
-    <td width="33%" valign="top">
-      <h3>Trash-First &amp; Link Fences</h3>
-      Moves targets to Windows Recycle Bin or FreeDesktop Trash 1.0 by default. Blocks symlinks, NTFS junctions, and multi-hardlink (<code>nlink &gt; 1</code>) targets; refuses cross-device Linux trash instead of falling back to <code>rm -rf</code>.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>Hard-Protected User Work</h3>
-      Never auto-deletes running clients, pinned/starred/archived chats, non-empty <code>worktrees</code>, <code>.user_uploaded</code>, <code>scratch</code> (opt-in), unknown files in <code>brain/</code>, <code>conversations_precompact</code>, or <code>keep_ids.txt</code>.
-    </td>
-    <td width="33%" valign="top">
-      <h3>Dual-Ink UI · Live EN / 中文</h3>
-      Anodized dark &amp; warm-paper light themes using native Windows typography (zero third-party font blobs). Hot-swap English / Simplified Chinese in the title bar without restarting or rescanning.
-    </td>
-    <td width="33%" valign="top">
-      <h3>Zero Resident Daemon</h3>
-      Optional auto-clean uses native OS schedulers — Windows Task Scheduler (<code>AntigravityAutoCleaner</code>) or Linux <code>systemd --user</code> timer. Zero tray RAM, zero popups on success, error-only throttled alerts.
-    </td>
-  </tr>
-</table>
+- **Desktop + AGY CLI in one tool** &mdash; switch in the title bar; cleaning one never breaks sessions the other is using.
+- **Windows and Linux** &mdash; Windows x64 GUI + CLI, Linux x64 / arm64 single-file CLI.
+- **English / 中文** &mdash; switch the UI language instantly, no restart.
+- **Optional scheduled cleanup** &mdash; uses Windows Task Scheduler or a `systemd --user` timer. No tray icon, no background process, no popups unless something goes wrong.
+- **Dark and light themes**, respects Windows *Reduce Motion*.
 
 ---
 
@@ -151,7 +89,7 @@ All release binaries are built cleanly from public source on GitHub Actions (`wi
 ### Windows (GUI + CLI)
 
 1. Unzip to any writable folder and launch `AntigravityCleaner.exe` (first scan is strictly read-only — no files deleted, no scheduled task installed).
-2. Switch between **Desktop** and **AGY CLI** in the title bar rail when both clients are installed.
+2. If both are installed, switch between **Desktop** and **AGY CLI** in the title bar.
 3. Quit the target client, review selected categories, click **Review**, and confirm.
 
 ```powershell
@@ -208,7 +146,7 @@ src/
 │   ├── Perf/                 Win32 native handles & Linux statx / /proc backends
 │   ├── SafeDeleter.*.cs      Windows Recycle Bin & Linux FreeDesktop Trash 1.0
 │   └── SchedulerHelper.*.cs  Windows Task Scheduler & Linux systemd --user
-├── AntigravityCleaner.csproj Windows x64 WPF + CLI (Dual-Ink UI, live EN/中文)
+├── AntigravityCleaner.csproj Windows x64 WPF + CLI (dark/light UI, live EN/中文)
 └── Cli/                      Linux x64 / arm64 standalone single-file CLI
 ```
 
