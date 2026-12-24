@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner logo">
+<a href="https://confizhou666.github.io/antigravity-cleaner/">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner logo">
+</a>
 
 <h1>Antigravity Cleaner</h1>
 
@@ -10,19 +12,22 @@
 
 <p>
   <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=flat-square&color=22C55E" alt="Latest release"></a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases"><img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=flat-square&color=0EA5E9" alt="Downloads"></a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI%20%C2%B7%20791%20tests" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0EA5E9?style=flat-square" alt="Windows and Linux">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p>
   <a href="#try-it-in-30-seconds"><b>Try it (read-only)</b></a> ·
   <a href="#is-it-safe"><b>Is it safe?</b></a> ·
-  <a href="https://confizhou666.github.io/antigravity-cleaner/">Website</a> ·
+  <a href="#download--cli"><b>Download</b></a> ·
+  <a href="https://confizhou666.github.io/antigravity-cleaner/">Interactive Website</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<img src="docs/assets/hero-showcase-en.png" width="860" alt="Antigravity Cleaner main window showing reclaimable space by category, in dark and light themes">
+<a href="https://confizhou666.github.io/antigravity-cleaner/">
+  <img src="docs/assets/hero-showcase-en.png" width="860" alt="Antigravity Cleaner main window showing reclaimable space by category, in dark and light themes">
+</a>
 
 </div>
 
@@ -44,40 +49,40 @@ You *could* delete folders by hand &mdash; but Antigravity tracks your chats in 
 ## Try it in 30 seconds
 
 1. Download `AntigravityCleaner-<ver>-win-x64-standalone.zip` from [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) &mdash; no .NET install needed.
-2. Unzip and run `AntigravityCleaner.exe`. **The first scan is read-only**: it deletes nothing and installs nothing, it just shows how much space each category takes.
-3. Want to clean? Quit Antigravity, click **Review**, confirm. Files go to the Recycle Bin.
+2. Unzip to any writable folder and run `AntigravityCleaner.exe`. **The first scan is read-only**: it deletes nothing and installs nothing, it just shows how much space each category takes (if both Desktop and AGY CLI are installed, switch profiles in the title bar).
+3. Want to clean? Quit Antigravity, click **Review**, and confirm. Files move to the Recycle Bin.
 
-Prefer a terminal? `AntigravityCleaner.exe --dry-run --json` prints the same read-only preview. On Linux, see [the CLI section](#linux-x64--arm64-cli).
+Prefer a terminal or Linux? Jump straight to [Download & CLI](#download--cli).
 
 > [!NOTE]
-> The exe is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click **More info &rarr; Run anyway**, check the zip against `SHA256SUMS.txt`, or [build it from source](#build-from-source).
+> The Windows executable is not code-signed yet, so SmartScreen may show "Windows protected your PC". Click **More info &rarr; Run anyway**, verify the zip against `SHA256SUMS.txt`, or [build from source](#build-from-source).
 
 ## Is it safe?
 
 | Guarantee | What it means |
 | --- | --- |
 | **Read-only first** | Scans and previews never modify anything. |
-| **Recycle Bin by default** | Cleaned files go to the Windows Recycle Bin or Linux Trash, so you can restore them. SQLite indexes are backed up before any edit. |
-| **Your work is off-limits** | Running clients, pinned / starred / archived chats, non-empty `worktrees`, uploaded files, `scratch` and unknown files in `brain/` are always protected. |
-| **7-day grace period** | Only finished subagents and orphaned branches idle for 7+ days (configurable) are cleaned automatically. Newer ones need your explicit OK. |
-| **No dangerous shortcuts** | Refuses symlinks, junctions and hard-linked files, and never falls back to `rm -rf`. |
-| **Verifiable builds** | Release binaries are built from this public source by GitHub Actions and shipped with `SHA256SUMS.txt`. 791 automated tests run on every release. |
+| **Recycle Bin by default** | Cleaned files go to the Windows Recycle Bin or Linux FreeDesktop Trash, so you can restore them. SQLite and `.pb` indexes are backed up before any edit. |
+| **Your work is off-limits** | Running clients, pinned / starred / archived chats, non-empty `worktrees`, uploaded files, `conversations_precompact`, and unknown files in `brain/` are always protected. Riskier items like `scratch` and legacy folders stay unchecked (opt-in only) and are never touched by scheduled cleanup. |
+| **7-day grace period** | Only finished subagents and whole orphaned branches idle for 7+ days (configurable) are cleaned automatically. Newer removed groups need your explicit OK. |
+| **No dangerous shortcuts** | Refuses symlinks, NTFS junctions, and multi-hardlinked files (`nlink > 1`), and never falls back to `rm -rf` on cross-device Linux trash moves. |
+| **Verifiable builds** | Release archives are compiled cleanly from this public source by GitHub Actions with `SHA256SUMS.txt` and pass 791 automated tests on every release. |
 
-Details: [Safety boundaries](docs/SAFETY.md) · [How to restore files](docs/QUICKSTART.md)
+Details: [Safety boundaries](docs/SAFETY.md) · [Quick Start & how to restore files](docs/QUICKSTART.md)
 
 ## Features
 
-- **Desktop + AGY CLI in one tool** &mdash; switch in the title bar; cleaning one never breaks sessions the other is using.
-- **Windows and Linux** &mdash; Windows x64 GUI + CLI, Linux x64 / arm64 single-file CLI.
-- **English / 中文** &mdash; switch the UI language instantly, no restart.
-- **Optional scheduled cleanup** &mdash; uses Windows Task Scheduler or a `systemd --user` timer. No tray icon, no background process, no popups unless something goes wrong.
-- **Dark and light themes**, respects Windows *Reduce Motion*.
+- **Desktop + AGY CLI in one tool** &mdash; switch profiles in the title bar; cleaning one never breaks active sessions on the other.
+- **Windows and Linux** &mdash; Windows x64 WPF GUI + CLI, Linux x64 / arm64 standalone single-file CLI.
+- **English / 中文** &mdash; switch the UI language instantly in the title bar, no restart or rescan.
+- **Optional scheduled cleanup** &mdash; native Windows Task Scheduler or rootless `systemd --user` timer. Zero tray icon, zero resident background process, alerts only on real errors.
+- **Dark & light Dual-Ink UI** &mdash; verified cleaned rows dissolve in place into rising zero-gravity pixels (try the [interactive browser preview](https://confizhou666.github.io/antigravity-cleaner/#playground)) and respect Windows *Reduce Motion*.
 
 ---
 
-## Download & Quick Start
+## Download & CLI
 
-All release binaries are built cleanly from public source on GitHub Actions (`windows-latest` & `ubuntu-latest`) and published with unified `SHA256SUMS.txt` on [**GitHub Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest).
+Grab the latest archive + unified `SHA256SUMS.txt` from [**GitHub Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest):
 
 | Platform | Release Archive | Runtime Needed |
 | --- | --- | --- |
@@ -86,11 +91,7 @@ All release binaries are built cleanly from public source on GitHub Actions (`wi
 | **Linux x64 (Single-File CLI)** | `antigravity-cleaner-<ver>-linux-x64.tar.gz` | None (self-contained binary) |
 | **Linux arm64 (Single-File CLI)** | `antigravity-cleaner-<ver>-linux-arm64.tar.gz` | None (self-contained binary) |
 
-### Windows (GUI + CLI)
-
-1. Unzip to any writable folder and launch `AntigravityCleaner.exe` (first scan is strictly read-only — no files deleted, no scheduled task installed).
-2. If both are installed, switch between **Desktop** and **AGY CLI** in the title bar.
-3. Quit the target client, review selected categories, click **Review**, and confirm.
+### Windows CLI
 
 ```powershell
 # Read-only JSON preview (Desktop or AGY CLI)
@@ -111,7 +112,7 @@ All release binaries are built cleanly from public source on GitHub Actions (`wi
 tar -xzf antigravity-cleaner-*-linux-x64.tar.gz
 chmod +x ./antigravity-cleaner
 
-# Read-only preview & Trash-first cleanup
+# Read-only preview & FreeDesktop Trash 1.0 cleanup
 ./antigravity-cleaner --profile cli --dry-run --json
 ./antigravity-cleaner --profile cli --apply
 
@@ -150,7 +151,7 @@ src/
 └── Cli/                      Linux x64 / arm64 standalone single-file CLI
 ```
 
-Every commit and release tag passes **791 automated tests** with `-p:TreatWarningsAsErrors=true`:
+All code changes compile under `-p:TreatWarningsAsErrors=true` and pass **791 automated native tests**:
 
 - **Windows (620 PASS)**: `--self-test` (162) · `Pressure` 10k-session stress suite (19) · `FaultSuite` crash/rollback/dual-client suite (165) · `WinIntegration` real Recycle Bin, NTFS junctions, Task Scheduler & bilingual 100%–150% DPI UI matrix (274)
 - **Linux (171 PASS)**: native `ext4` `--self-test` covering POSIX symlinks, `link(2)` hardlinks, `statx`, FreeDesktop Trash + `.trashinfo` + cross-device refusal, `/proc` classification & `systemd --user` parser
@@ -164,13 +165,13 @@ dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contai
 dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -o publish/linux-x64
 ```
 
-> **Platform scope**: Windows (`x64`) and Linux (`x64` / `arm64`) are natively tested and supported. Because `src/Core` is pure `net10.0`, macOS CLI PRs from Mac users are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Platform scope**: Windows (`x64`) and Linux (`x64` / `arm64`) are natively tested and supported. Because `src/Core` is pure `net10.0`, macOS CLI PRs from Mac users are welcome &mdash; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## Documentation & Community
 
-- [Official Website](https://confizhou666.github.io/antigravity-cleaner/) · [简体中文 README](README.zh-CN.md)
+- [Interactive Website](https://confizhou666.github.io/antigravity-cleaner/) · [简体中文 README](README.zh-CN.md)
 - [Quick Start & Recovery](docs/QUICKSTART.md) · [Safety Boundaries](docs/SAFETY.md)
 - [Build Guide](docs/BUILD.md) · [Test & Verification Runbook](docs/TEST_VERIFICATION_RUNBOOK.md)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)

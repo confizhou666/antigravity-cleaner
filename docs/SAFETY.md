@@ -1,18 +1,22 @@
-# 清理范围、保护与限制
+# Cleanup Scope, Safety Boundaries & Limitations
 
-| 情形 | 程序如何处理 |
+> Language: **English** · [简体中文](SAFETY.zh-CN.md)
+
+| Area | How Antigravity Cleaner Handles It |
 | --- | --- |
-| 主对话及其关联成员 | 不因文件名相似就认定可删，与仍在使用的会话存在引用时保护相关对象。主对话仍在时，仅在子会话已结束且连续闲置满设定天数（默认 7 天）时纳入清单；主对话已消失时，按整组最近活动时间计算，满设定天数且无工作成果/保护时自动纳入清单，未满天数但确认刚删过的分组可在弹窗中手动勾选提前清理。 |
-| 活动、闲置、置顶、星标及白名单 | 默认闲置期限为 7 天（可调），按有效活动证据判断。闲置不是唯一条件。运行中、状态不明、置顶、星标、归档、有工作成果或匹配保护名单的会话均受保护。 |
-| 桌面版与 AGY CLI 双端互防 | 共用同一套清理引擎按端隔离扫描与清理，并读取另一端在册活跃会话 ID 做单条防误伤（忽略跨端占位镜像行）；另一端存在无关 WAL 时不会整批冻结本端清理。 |
-| 缓存、旧目录及临时工作文件 | 仅处理识别出的类型。对旧版目录、Scratch 等先看清清单，里面可能有工作成果；高风险类别默认不选。 |
-| 未知身份、跨界链接、目录联接 | 身份、归属或边界不能验证时跳过或停止。不能以碰巧同名、重解析目标或未知目录替代原定目标。 |
-| 索引和执行中发生变化 | 开始前复核本轮范围；索引维护与文件操作分别核对。相关操作失败时不宣布全部成功，必要时保留标记和恢复入口。不能把剩余待清显示为零当作结果证明。 |
-| 自动巡检 | 同一项计划任务按周期静默检查桌面版与 AGY CLI（默认移入回收站），沿用全部保护条件，只清理到期子会话、满期无成果孤儿分支与允许的缓存/旧日志；不会继承未到期分组的手动确认，运行中客户端不强关，默认仅在真实异常或中断锁时限流提醒。默认不启用。 |
-| 中断后打开程序 | 查看「上次清理」了解已发生的操作。程序可做只读复核；切勿删除保护标记换取按钮可用。人工解除暂停并不还原已处理对象。 |
+| **Main chats & related subchats** | Never assumes a file is removable just because its name looks similar, and protects any object still referenced by an active chat. While the parent chat exists, only finished subchats idle for at least `IdleDays` (default 7 days) are eligible. When the parent chat is gone, eligibility is based on the whole group's latest activity; groups under `IdleDays` stay opt-in via the manual review dialog. |
+| **Activity, idle limits, pins & allowlist** | Default grace period is 7 days (configurable), evaluated from real activity evidence. Being idle alone is never enough: running, unknown-state, pinned, starred, archived, work-bearing, or `keep_ids.txt`-matched conversations are always protected. |
+| **Desktop & AGY CLI mutual protection** | One unified engine scans and cleans each profile in isolation while reading the peer client's active conversation IDs (ignoring cross-client placeholder mirror rows) so cleaning one client never harms the other. An unrelated WAL file on the peer client does not freeze the entire batch. |
+| **Caches, legacy folders & temporary scratch** | Only explicitly recognized cache types are cleaned (logins and cookies stay intact). Higher-risk optional categories (`legacy` folders, active/global `scratch`) are unchecked by default and excluded from automatic scheduled cleanup. |
+| **Unknown identity, symlinks, junctions & hardlinks** | Any target whose identity, ownership, or root boundary cannot be verified is skipped or stops the batch. Symlinks, NTFS junctions, and multi-hardlink files (`nlink > 1`) are blocked; on Linux, cross-device trash moves are refused rather than falling back to `rm -rf`. |
+| **Concurrent changes during cleanup** | Re-verifies batch scope before executing; file moves and index updates are checked separately. Partial failures never report full success and retain an interruption record + review flow when needed. A zero remaining counter is never treated as proof of deletion on its own. |
+| **Scheduled cleanup (Auto-Clean)** | Off by default. When enabled, one native task (`AntigravityAutoCleaner` or `systemd --user` timer) quietly checks Desktop and AGY CLI in Recycle Bin / Trash mode, applying every safety guard. It never inherits manual early-delete confirmations, never force-kills a running client, and only alerts on real errors or interruption locks. |
+| **Opening after an interrupted run** | Use **View last cleanup** to inspect what actually happened via read-only verification. Never manually delete protection markers to unlock buttons; acknowledging an interruption archives the record and rescans without resuming old deletions or restoring moved files. |
 
-回收站仍占空间；永久删除不可从回收站还原。对话索引备份不是聊天、附件、工作区或所有文件的备份。文件移动、数据库和辅助索引不是一个可整体回滚的跨组件事务。需要恢复时先停用巡检、退出有关客户端并备份现状，不要直接覆盖较新的索引。换回旧程序只回退代码。
+## Important Limitations
 
-「已选项目占用」是当前选中且可处理的量，不是实际释放的磁盘空间。显示零不等于未选项或保留数据被删除。部分回收的批次可能已移走一部分文件，但没有逐项成功凭证；这时不显示猜测性的成功粒子。
-
-本程序不适合作为备份工具或跨设备迁移工具。不应把清理器生成的日志、数据库、配置或保护名单附到公开问题报告里。
+- Items moved to the Recycle Bin / Trash still occupy disk space until you empty the bin; permanent deletion cannot be restored from the bin.
+- SQLite / Protobuf index backups cover summary metadata only — they are **not** backups of chat histories, uploads, or workspaces. File moves, SQLite updates, and auxiliary `.pb` updates are not a single cross-component atomic rollback transaction.
+- Before restoring files manually, disable scheduled cleanup, quit the relevant Antigravity client, and back up your current state. Do not overwrite a newer index with an older backup. Rolling back to an older version of Antigravity Cleaner only reverts the binary, not cleaned data.
+- "Selected" shows the estimated volume currently checked and eligible — not guaranteed freed space. Showing `0 B` does not mean unchecked or protected data was touched. Partial batches without per-item proof never play the success dissolve animation.
+- Antigravity Cleaner is not a backup or cross-machine migration tool. Never attach local `logs/`, `backups/`, databases, `state.json`, or `keep_ids.txt` to public issues.

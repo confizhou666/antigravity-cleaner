@@ -51,11 +51,37 @@
                 <Border Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top" Background="{DynamicResource TopSpecular}" IsHitTestVisible="False"/>
                 <Border Grid.ColumnSpan="3" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource HairlineSubtle}" IsHitTestVisible="False"/>
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="32,0,0,0">
-                    <Grid Width="16" Height="16" Margin="0,0,8,0">
-                        <Path Stroke="{DynamicResource Ink2}" Data="M4,0.5 H12 Q15.5,0.5 15.5,4 V12 Q15.5,15.5 12,15.5 H4 Q0.5,15.5 0.5,12 V4 Q0.5,0.5 4,0.5 Z"/>
-                        <Path Stroke="{DynamicResource Ink}" StrokeThickness="0.85" StrokeLineJoin="Round" Data="M8,3 L13,12 H3 Z"/>
-                        <Ellipse Width="2.5" Height="2.5" Fill="{DynamicResource Accent}" Margin="0,2,0,0"/>
-                    </Grid>
+                    <Viewbox Width="16" Height="16" Margin="0,0,8,0" Stretch="Uniform">
+                        <Canvas Width="256" Height="256">
+                            <Path Data="M 122.6,32.24 C 144.38,32.24 160.22,53.36 170.78,90.98 C 180.68,126.62 191.24,166.22 213.68,199.88 C 222.92,213.74 216.98,223.64 205.76,221 C 195.2,218.36 184.64,207.14 176.06,192.62 C 164.84,173.48 154.28,150.38 141.08,140.48 C 134.48,135.86 128.54,133.88 122.6,133.88 C 116.66,133.88 110.72,135.86 104.12,140.48 C 90.92,150.38 80.36,173.48 69.14,192.62 C 60.56,207.14 50,218.36 39.44,221 C 28.22,223.64 22.28,213.74 31.52,199.88 C 53.96,166.22 64.52,126.62 74.42,90.98 C 84.98,53.36 100.82,32.24 122.6,32.24 Z">
+                                <Path.Clip>
+                                    <CombinedGeometry GeometryCombineMode="Exclude">
+                                        <CombinedGeometry.Geometry1>
+                                            <RectangleGeometry Rect="0,0,256,256"/>
+                                        </CombinedGeometry.Geometry1>
+                                        <CombinedGeometry.Geometry2>
+                                            <GeometryGroup>
+                                                <RectangleGeometry Rect="192,170,64,86"/>
+                                                <RectangleGeometry Rect="176,195,20,61"/>
+                                            </GeometryGroup>
+                                        </CombinedGeometry.Geometry2>
+                                    </CombinedGeometry>
+                                </Path.Clip>
+                                <Path.Fill>
+                                    <LinearGradientBrush StartPoint="0.15,0.85" EndPoint="0.82,0.12">
+                                        <GradientStop Color="#78BEFF" Offset="0.0"/>
+                                        <GradientStop Color="#2F7DF6" Offset="0.34"/>
+                                        <GradientStop Color="#56BD7A" Offset="0.56"/>
+                                        <GradientStop Color="#DFAC4D" Offset="0.74"/>
+                                        <GradientStop Color="#E4625F" Offset="0.94"/>
+                                    </LinearGradientBrush>
+                                </Path.Fill>
+                            </Path>
+                            <Rectangle Canvas.Left="190" Canvas.Top="200" Width="22" Height="22" RadiusX="3.5" RadiusY="3.5" Fill="#58A4FF"/>
+                            <Rectangle Canvas.Left="212" Canvas.Top="170" Width="21" Height="21" RadiusX="3.5" RadiusY="3.5" Fill="#7CAEFF"/>
+                            <Rectangle Canvas.Left="220" Canvas.Top="204" Width="16" Height="16" RadiusX="3" RadiusY="3" Fill="#98CEFF"/>
+                        </Canvas>
+                    </Viewbox>
                     <TextBlock Text="Antigravity Cleaner"
                                FontSize="12.5" FontWeight="Medium"
                                Foreground="{DynamicResource Ink}"

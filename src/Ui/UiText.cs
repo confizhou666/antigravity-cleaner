@@ -50,7 +50,10 @@ public static class UiText
                         m => m.Groups[1].Value + (m.Groups[2].Value switch
                         { "categories" => "category", "entries" => "entry", "processes" => "process", var noun => noun[..^1] }));
         }
-        return string.Format(IsEnglish ? CultureInfo.GetCultureInfo("en-US") : CultureInfo.CurrentCulture, template, args);
+        string formatted = string.Format(IsEnglish ? CultureInfo.GetCultureInfo("en-US") : CultureInfo.CurrentCulture, template, args);
+        if (!IsEnglish && formatted.Contains("AGY CLI", StringComparison.Ordinal))
+            formatted = Regex.Replace(formatted, @"(?<=[\u4e00-\u9fff])(?=AGY CLI)|(?<=AGY CLI)(?=[\u4e00-\u9fff])", " ");
+        return formatted;
     }
 
     // Translate only engine-generated labels. Chat titles, file paths and audit logs are user data.

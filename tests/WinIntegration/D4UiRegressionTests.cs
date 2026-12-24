@@ -502,6 +502,63 @@ public partial class MainWindow
             }
         }
         Toggle();
+        if (!string.IsNullOrWhiteSpace(screensDir))
+        {
+            if (_engine != _desktopEngine) PumpUntilDone(SwitchProfileAsync(_desktopEngine));
+            var zhSample = new ScanResult { ActiveProtectedTotalBytes = 83500000, Hub = _lastScan!.Hub };
+            zhSample.ProtectedActiveUsers.Add(new ProtectedConvView
+            {
+                FullId = Guid.NewGuid().ToString(), ShortId = "12345678", Badge = "主对话", Title = "发版计划梳理",
+                Detail = "12345678", SizeBytes = zhSample.ActiveProtectedTotalBytes
+            });
+            zhSample.KeptReusedSubagents.Add(new ProtectedConvView
+            {
+                FullId = Guid.NewGuid().ToString(), ShortId = "87654321", Badge = "闲置 2 天", Title = "构建记录",
+                Detail = "上级 12345678", SizeBytes = 8192
+            });
+            foreach (var (cat, reason, bytes) in new[] {
+                (CleanupCategory.IdleSubagents, "代码变更复核 · 闲置 14 天", 18000000),
+                (CleanupCategory.DeletedTrees, "原对话已消失且闲置 9 天", 4600000),
+                (CleanupCategory.OrphansAndLocks, "崩溃日志", 930000) })
+            {
+                string? id = cat == CleanupCategory.OrphansAndLocks ? null : Guid.NewGuid().ToString();
+                if (id != null) zhSample.TargetConvIdsForDb.Add(id);
+                zhSample.Actions.Add(new CleanupAction { Category = cat, Reason = reason, SizeBytes = bytes, ConvId = id,
+                    TargetPath = id == null ? @"C:\sample\archive.log" : $@"C:\sample\{id}.db", FileCount = 1, Kind = ActionKind.File });
+            }
+            zhSample.MissingRoots.Add(new MissingRoot(Guid.NewGuid().ToString(), 2, "构建自检") { Bytes = 260000 });
+            _lastTaskStatus = new ScheduledTaskStatus { Installed = true, PointsToCurrentExe = true, State = "Ready", IntervalDays = 7, IdleDays = 7 };
+            foreach (bool dark in new[] { false, true })
+            {
+                if (_prefs.IsDarkTheme != dark) ThemeToggleBtn_Click(this, new RoutedEventArgs());
+                Ui.ThemeManager.ApplyTheme(dark);
+                SyncThemeToggleGlyph();
+                ApplyTaskStatusToUi(_lastTaskStatus, new SchedulerState(), true);
+                TabTopFiles.IsChecked = true;
+                _lastScan = zhSample;
+                ApplyScanToUi();
+                try
+                {
+                    Visual root = WindowRootBorder;
+                    while (VisualTreeHelper.GetParent(root) is Visual parent) root = parent;
+                    VisualTreeHelper.SetRootDpi(root, new DpiScale(1.5, 1.5));
+                }
+                catch { }
+                WindowRootBorder.Measure(new Size(1100, 720));
+                WindowRootBorder.Arrange(new Rect(0, 0, 1100, 720));
+                WindowRootBorder.UpdateLayout();
+                PumpEvents(70);
+                WindowRootBorder.Measure(new Size(1100, 720));
+                WindowRootBorder.Arrange(new Rect(0, 0, 1100, 720));
+                WindowRootBorder.UpdateLayout();
+                var bmp = new RenderTargetBitmap(1650, 1080, 144.0, 144.0, PixelFormats.Pbgra32);
+                bmp.Render(WindowRootBorder);
+                var enc = new PngBitmapEncoder();
+                enc.Frames.Add(BitmapFrame.Create(bmp));
+                using var fs = File.Create(Path.Combine(screensDir, $"zh-desktop-1100x720-{(dark ? "dark" : "light")}-150-home.png"));
+                enc.Save(fs);
+            }
+        }
     }
 
     internal void RunProfileSwitchTests(string root, string child, string? screensDir, WinIntegrationProgram.TestReport report)
@@ -545,7 +602,9 @@ public partial class MainWindow
             && DbErrorBanner.Visibility == Visibility.Collapsed, "D4-PROFILE-PEER", "另一端受限仅显示提示");
         foreach (bool dark in new[] { false, true })
         {
+            _prefs.IsDarkTheme = dark;
             Ui.ThemeManager.ApplyTheme(dark);
+            SyncThemeToggleGlyph();
             foreach (var (w, h) in new[] { (1100, 720), (940, 620) })
             {
                 string tag = $"cli-{w}x{h}-{(dark ? "dark" : "light")}";
@@ -593,7 +652,9 @@ public partial class MainWindow
         // Matrix: 2 sizes (1100x720, 940x620) x 2 themes (Light, Dark) x 3 DPI scales (100%, 125%, 150%)
         foreach (var isDark in new[] { false, true })
         {
+            _prefs.IsDarkTheme = isDark;
             Ui.ThemeManager.ApplyTheme(isDark);
+            SyncThemeToggleGlyph();
             string themeTag = isDark ? "dark" : "light";
 
             foreach (var (w, h) in new[] { (1100, 720), (940, 620) })
@@ -613,7 +674,9 @@ public partial class MainWindow
         // Focused 940x620 x Light/Dark x 100%/150% DPI state matrix across remaining error/interactive conditions
         foreach (var isDark in new[] { false, true })
         {
+            _prefs.IsDarkTheme = isDark;
             Ui.ThemeManager.ApplyTheme(isDark);
+            SyncThemeToggleGlyph();
             string themeTag = isDark ? "dark" : "light";
 
             foreach (var scale in new[] { 1.0, 1.5 })

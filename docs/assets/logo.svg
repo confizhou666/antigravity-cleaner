@@ -1,59 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Antigravity Cleaner Logo">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Antigravity Cleaner logo">
   <defs>
-    <linearGradient id="chassis" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#222328"/>
-      <stop offset="48%" stop-color="#131418"/>
-      <stop offset="100%" stop-color="#0A0A0C"/>
+    <linearGradient id="baseAzure" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#3B84F6"/>
+      <stop offset="56%" stop-color="#2E7DF6"/>
+      <stop offset="84%" stop-color="#509FFF"/>
+      <stop offset="100%" stop-color="#7CC0FF"/>
     </linearGradient>
-    <linearGradient id="bezel" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4A4D58"/>
-      <stop offset="50%" stop-color="#262830"/>
-      <stop offset="100%" stop-color="#18191E"/>
-    </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="56%" r="44%">
-      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#FF5A1F" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    <radialGradient id="greenBloom" gradientUnits="userSpaceOnUse" cx="80.36" cy="88.34" r="91.74">
+      <stop offset="0%" stop-color="#58BD79" stop-opacity="1"/>
+      <stop offset="34%" stop-color="#54B97B" stop-opacity="0.96"/>
+      <stop offset="68%" stop-color="#42AEA8" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#3692F0" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="orangeCore" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF8C5A"/>
-      <stop offset="55%" stop-color="#FF5D24"/>
-      <stop offset="100%" stop-color="#D9410E"/>
-    </linearGradient>
-    <linearGradient id="prismStroke" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#B8BBC6"/>
-    </linearGradient>
-    <linearGradient id="prismFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
-    </linearGradient>
-    <pattern id="microHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1.5"/>
-    </pattern>
+    <radialGradient id="amberApex" gradientUnits="userSpaceOnUse" cx="120.62" cy="46.1" r="61.05">
+      <stop offset="0%" stop-color="#DFAC4D" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#D89D50" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E0964A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coralShoulder" gradientUnits="userSpaceOnUse" cx="160.22" cy="79.1" r="77.88">
+      <stop offset="0%" stop-color="#E4625F" stop-opacity="1"/>
+      <stop offset="36%" stop-color="#DF6469" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#AC66A8" stop-opacity="0.53"/>
+      <stop offset="100%" stop-color="#4882F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leftTipGlow" gradientUnits="userSpaceOnUse" cx="36.8" cy="213.74" r="50.16">
+      <stop offset="0%" stop-color="#92D2FF" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#509FFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="archClip">
+      <path d="M 122.6 32.24 C 144.38 32.24, 160.22 53.36, 170.78 90.98 C 180.68 126.62, 191.24 166.22, 213.68 199.88 C 222.92 213.74, 216.98 223.64, 205.76 221 C 195.2 218.36, 184.64 207.14, 176.06 192.62 C 164.84 173.48, 154.28 150.38, 141.08 140.48 C 134.48 135.86, 128.54 133.88, 122.6 133.88 C 116.66 133.88, 110.72 135.86, 104.12 140.48 C 90.92 150.38, 80.36 173.48, 69.14 192.62 C 60.56 207.14, 50 218.36, 39.44 221 C 28.22 223.64, 22.28 213.74, 31.52 199.88 C 53.96 166.22, 64.52 126.62, 74.42 90.98 C 84.98 53.36, 100.82 32.24, 122.6 32.24 Z"/>
+    </clipPath>
+    <mask id="dissolveMask">
+      <rect width="256" height="256" fill="white"/>
+      <rect x="198" y="170" width="45" height="65" fill="black"/>
+      <rect x="189" y="189" width="9" height="46" fill="black"/>
+      <rect x="180" y="206" width="9" height="29" fill="black"/>
+      <rect x="189" y="177" width="9" height="7" fill="black"/>
+    </mask>
   </defs>
-
-  <!-- Machined anodized obsidian squircle chassis -->
-  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#chassis)" stroke="url(#bezel)" stroke-width="2.5"/>
-  <rect x="20" y="20" width="216" height="216" rx="45" fill="url(#microHatch)" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
-  <circle cx="128" cy="142" r="96" fill="url(#coreGlow)"/>
-
-  <!-- Precision datum rail (zero-gravity reference line) -->
-  <line x1="60" y1="194" x2="196" y2="194" stroke="#363842" stroke-width="2" stroke-linecap="round"/>
-  <rect x="60" y="191.5" width="38" height="5" rx="2.5" fill="url(#orangeCore)"/>
-
-  <!-- Floating zero-gravity delta prism -->
-  <path d="M128 54 L190 166 Q193 172 186 172 L70 172 Q63 172 66 166 Z"
-        fill="url(#prismFill)" stroke="url(#prismStroke)" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M97 152 L159 152" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Luminous Signal-Orange core -->
-  <circle cx="128" cy="134" r="16" fill="url(#orangeCore)"/>
-  <circle cx="123" cy="129" r="4.5" fill="#FFFFFF" fill-opacity="0.45"/>
-
-  <!-- Rising dissolved particles -->
-  <rect x="164" y="68" width="8" height="8" rx="1.8" fill="#FF7C4D" opacity="0.92"/>
-  <rect x="179" y="54" width="6" height="6" rx="1.4" fill="#FF6B35" opacity="0.72"/>
-  <rect x="155" y="48" width="5" height="5" rx="1.2" fill="#F2F2F2" opacity="0.60"/>
-  <rect x="190" y="74" width="4.5" height="4.5" rx="1" fill="#FF8C5A" opacity="0.48"/>
+  <g clip-path="url(#archClip)" mask="url(#dissolveMask)">
+    <rect width="256" height="256" fill="url(#baseAzure)"/>
+    <rect width="256" height="256" fill="url(#greenBloom)"/>
+    <rect width="256" height="256" fill="url(#amberApex)"/>
+    <rect width="256" height="256" fill="url(#coralShoulder)"/>
+    <rect width="256" height="256" fill="url(#leftTipGlow)"/>
+  </g>
+  <g>
+    <rect x="191" y="191" width="8.5" height="8.5" rx="1.53" fill="#3B89F8"/>
+    <rect x="182" y="208" width="8" height="8" rx="1.44" fill="#4B97FF"/>
+    <rect x="202" y="182" width="8" height="8" rx="1.44" fill="#4F94FC"/>
+    <rect x="203.5" y="199" width="8" height="8" rx="1.44" fill="#5BA3FF"/>
+    <rect x="193.5" y="209.5" width="7" height="7" rx="1.26" fill="#60A8FF"/>
+    <rect x="200" y="168" width="6.5" height="6.5" rx="1.17" fill="#6D8EF8"/>
+    <rect x="212" y="161.5" width="5.5" height="5.5" rx="0.99" fill="#7BA2FF"/>
+    <rect x="212.5" y="175.5" width="6" height="6" rx="1.08" fill="#6CA8FF"/>
+    <rect x="214.5" y="188.5" width="6" height="6" rx="1.08" fill="#74B8FF"/>
+    <rect x="208" y="211.5" width="5.5" height="5.5" rx="0.99" fill="#79BCFF"/>
+    <rect x="216.5" y="202.5" width="5" height="5" rx="0.9" fill="#85C4FF"/>
+    <rect x="225.5" y="192.5" width="5" height="5" rx="0.9" fill="#91CCFF"/>
+    <rect x="224" y="179.5" width="4.5" height="4.5" rx="0.81" fill="#93C6FF"/>
+    <rect x="223.5" y="167" width="4.5" height="4.5" rx="0.81" fill="#9CC4FF"/>
+    <rect x="218" y="213" width="4.5" height="4.5" rx="0.81" fill="#8CC8FF"/>
+    <rect x="221" y="154" width="4.5" height="4.5" rx="0.81" fill="#A8CEFF"/>
+  </g>
 </svg>

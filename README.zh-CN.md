@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner 图标">
+<a href="https://confizhou666.github.io/antigravity-cleaner/">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="Antigravity Cleaner 图标">
+</a>
 
 <h1>Antigravity Cleaner</h1>
 
@@ -10,19 +12,22 @@
 
 <p>
   <a href="https://github.com/confizhou666/antigravity-cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/confizhou666/antigravity-cleaner?style=flat-square&color=22C55E" alt="最新版本"></a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/releases"><img src="https://img.shields.io/github/downloads/confizhou666/antigravity-cleaner/total?style=flat-square&color=0EA5E9" alt="下载次数"></a>
-  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT"></a>
+  <a href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/confizhou666/antigravity-cleaner/ci.yml?branch=main&style=flat-square&label=CI%20%C2%B7%20791%20tests" alt="CI 状态"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0EA5E9?style=flat-square" alt="支持 Windows 与 Linux">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT 开源协议"></a>
 </p>
 
 <p>
   <a href="#30-秒上手"><b>30 秒试用（只读）</b></a> ·
   <a href="#安全吗"><b>安全吗？</b></a> ·
-  <a href="https://confizhou666.github.io/antigravity-cleaner/">官网</a> ·
+  <a href="#下载与命令行"><b>下载安装</b></a> ·
+  <a href="https://confizhou666.github.io/antigravity-cleaner/">交互官网</a> ·
   <a href="README.md">English</a>
 </p>
 
-<img src="docs/assets/hero-showcase-zh.png" width="860" alt="Antigravity Cleaner 主界面：按分类显示可回收空间，深浅两种主题">
+<a href="https://confizhou666.github.io/antigravity-cleaner/">
+  <img src="docs/assets/hero-showcase-zh.png" width="860" alt="Antigravity Cleaner 主界面：按分类显示可回收空间，深浅两种主题">
+</a>
 
 </div>
 
@@ -44,40 +49,40 @@
 ## 30 秒上手
 
 1. 从 [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) 下载 `AntigravityCleaner-<版本>-win-x64-standalone.zip`（免装 .NET）。
-2. 解压后双击 `AntigravityCleaner.exe`。**首次扫描只读**：不删文件、不装任何东西，只告诉你每一类各占多少空间。
-3. 想清理？先退出 Antigravity，点 **检查清单**，确认即可。文件全部进回收站。
+2. 解压到任意可写目录后双击 `AntigravityCleaner.exe`。**首次扫描只读**：不删文件、不装计划任务，只告诉你每一类各占多少空间（如果本机同时装了桌面版与 AGY CLI，可在顶栏一键切换）。
+3. 想清理？先正常退出 Antigravity，点 **检查清单** 确认即可。文件全部移入回收站。
 
-喜欢命令行？`AntigravityCleaner.exe --dry-run --json` 输出同样的只读预览。Linux 用法见[下载与快速上手](#下载与快速上手)。
+习惯命令行或使用 Linux？直接看 [下载与命令行](#下载与命令行)。
 
 > [!NOTE]
-> 程序暂未做代码签名，Windows SmartScreen 可能提示“Windows 已保护你的电脑”。点 **更多信息 &rarr; 仍要运行** 即可；也可以用 `SHA256SUMS.txt` 校验压缩包，或[从源码构建](#从源码构建)。
+> Windows 程序暂未做代码签名，SmartScreen 可能提示“Windows 已保护你的电脑”。点 **更多信息 &rarr; 仍要运行** 即可；也可以用 `SHA256SUMS.txt` 校验压缩包，或[从源码构建](#从源码构建)。
 
 ## 安全吗
 
 | 保证 | 具体含义 |
 | --- | --- |
 | **先只读** | 扫描和预览不修改任何东西。 |
-| **默认进回收站** | 清理的文件进入 Windows 回收站或 Linux 回收站，随时可恢复；改动 SQLite 索引前自动备份。 |
-| **绝不碰你的成果** | 运行中的客户端、置顶 / 星标 / 归档的对话、非空 `worktrees`、上传的附件、`scratch`、`brain/` 下的未知文件一律保护。 |
-| **7 天缓冲期** | 只有闲置满 7 天（可调）的已结束子代理和孤儿分支会被自动清理，更新的需要你手动确认。 |
-| **不走危险捷径** | 拒绝处理符号链接、联接点和多硬链接文件，绝不退化成 `rm -rf`。 |
-| **构建可核验** | 发布包由 GitHub Actions 从本仓库公开源码编译，附 `SHA256SUMS.txt`；每次发版自动跑 791 项测试。 |
+| **默认进回收站** | 清理的文件进入 Windows 回收站或 Linux FreeDesktop 回收站，随时可恢复；改动 SQLite 与 `.pb` 索引前自动备份。 |
+| **绝不碰你的成果** | 运行中的客户端、置顶 / 星标 / 归档的对话、非空 `worktrees`、上传的附件、`conversations_precompact`、`brain/` 下的未知文件一律保护。高风险的 `scratch` 与旧版目录默认不勾选（仅按需手动展开），自动巡检绝不触碰。 |
+| **7 天缓冲期** | 只有闲置满 7 天（可调）的已结束子代理和整组孤儿分支会被自动清理，更近删除的分组需要你手动确认。 |
+| **不走危险捷径** | 拒绝处理符号链接、NTFS 联接点和多硬链接文件（`nlink > 1`），Linux 跨挂载点拒删且绝不退化成 `rm -rf`。 |
+| **构建可核验** | 发布包由 GitHub Actions 从公开源码编译，附 `SHA256SUMS.txt`；每次发版自动跑通 791 项原生测试。 |
 
-详见：[安全边界](docs/SAFETY.md) · [如何恢复文件](docs/QUICKSTART.md)
+详见：[安全边界与限制](docs/SAFETY.zh-CN.md) · [快速入门与文件恢复](docs/QUICKSTART.zh-CN.md)
 
 ## 功能
 
 - **桌面版 + AGY CLI 一个工具搞定**：顶栏一键切换，清理一端绝不误伤另一端正在用的会话。
-- **Windows 和 Linux**：Windows x64 图形界面 + 命令行，Linux x64 / arm64 单文件命令行。
-- **中文 / English**：界面语言即点即切，无需重启。
-- **可选定时清理**：使用 Windows 计划任务或 `systemd --user` 定时器；没有托盘图标、没有后台进程，只在出错时提醒。
-- **深色 / 浅色主题**，自动遵循 Windows“减少动画”设置。
+- **Windows 和 Linux**：Windows x64 图形界面 + 命令行，Linux x64 / arm64 独立单文件命令行。
+- **中文 / English**：顶栏一键切换界面语言，无需重启、无需重扫。
+- **可选定时清理**：使用原生 Windows 计划任务或无 root 的 `systemd --user` 定时器；无托盘图标、无后台常驻进程，仅出错时限流提醒。
+- **深浅双色双墨界面**：核验清理成功的条目会在原位消散成无重力微粒（可在[官网交互区](https://confizhou666.github.io/antigravity-cleaner/#playground)直接点击体验），自动遵循 Windows“减少动画”设置。
 
 ---
 
-## 下载与快速上手
+## 下载与命令行
 
-所有官方发布包均由 GitHub Actions（`windows-latest` 与 `ubuntu-latest`）从公开源码自动编译验证，并附统一 `SHA256SUMS.txt` 发布于 [**GitHub Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest)。
+前往 [**GitHub Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) 获取最新压缩包与统一 `SHA256SUMS.txt`：
 
 | 平台与版本 | 发布包 | 环境要求 |
 | --- | --- | --- |
@@ -86,11 +91,7 @@
 | **Linux x64（单文件 CLI）** | `antigravity-cleaner-<版本>-linux-x64.tar.gz` | 无需安装 .NET（独立单文件） |
 | **Linux arm64（单文件 CLI）** | `antigravity-cleaner-<版本>-linux-arm64.tar.gz` | 无需安装 .NET（独立单文件） |
 
-### Windows（桌面界面 + 命令行）
-
-1. 解压到任意可写目录并双击 `AntigravityCleaner.exe`（首次启动仅执行只读扫描，不删文件、不建计划任务）。
-2. 若本机同时装了 AGY CLI，可在顶栏切换 **桌面版 / AGY CLI**。
-3. 正常退出目标客户端，核对分类后点 **检查清单** 确认回收。
+### Windows 命令行
 
 ```powershell
 # 桌面版 / AGY CLI 只读 JSON 预览
@@ -150,7 +151,7 @@ src/
 └── Cli/                      Linux x64 / arm64 独立单文件 CLI
 ```
 
-每次提交与发版标签均在 `-p:TreatWarningsAsErrors=true` 下自动跑通 **791 项双端测试**：
+所有代码改动均在 `-p:TreatWarningsAsErrors=true` 下自动跑通 **791 项双端原生测试**：
 
 - **Windows（620 项 PASS）**：`--self-test`（162）· `Pressure` 万级会话压测（19）· `FaultSuite` 故障注入与双端互防（165）· `WinIntegration` 真实回收站、NTFS 联接点、计划任务与中英双语 100%–150% DPI 布局回归（274）
 - **Linux（171 项 PASS）**：原生 `ext4` `--self-test`，覆盖 POSIX 符号链接、`link(2)` 硬链接、`statx`、FreeDesktop Trash 与跨设备拒删、`/proc` 进程分类与 `systemd --user` 单元解析
@@ -170,10 +171,10 @@ dotnet publish src/Cli/AntigravityCleaner.Cli.csproj -c Release -r linux-x64 --s
 
 ## 文档与社区
 
-- [独立官网](https://confizhou666.github.io/antigravity-cleaner/) · [English README](README.md)
-- [详细快速入门与恢复指南](docs/QUICKSTART.md) · [安全边界与限制](docs/SAFETY.md)
-- [源码构建指南](docs/BUILD.md) · [测试与验收手册](docs/TEST_VERIFICATION_RUNBOOK.md)
-- [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全披露政策](SECURITY.md)
+- [独立交互官网](https://confizhou666.github.io/antigravity-cleaner/) · [English README](README.md)
+- [详细快速入门与恢复指南](docs/QUICKSTART.zh-CN.md) · [安全边界与限制](docs/SAFETY.zh-CN.md)
+- [源码构建指南](docs/BUILD.zh-CN.md) · [测试与验收手册](docs/TEST_VERIFICATION_RUNBOOK.zh-CN.md)
+- [更新日志](CHANGELOG.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [安全披露政策](SECURITY.md)
 - [MIT 开源协议](LICENSE) · [第三方组件声明](THIRD_PARTY_NOTICES.md)
 
 <div align="center">

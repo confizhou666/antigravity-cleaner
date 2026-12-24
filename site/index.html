@@ -4,332 +4,490 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antigravity Cleaner — Safe Local Storage Cleanup for Antigravity &amp; AGY CLI</title>
-  <meta name="description" content="Safe, fast local storage cleaner for Google Antigravity Desktop and AGY CLI. Recycle Bin and FreeDesktop Trash by default, live EN/zh-CN Dual-Ink UI, zero resident daemon.">
+  <meta name="description" content="Free, open-source local storage cleaner for Google Antigravity Desktop and AGY CLI. Read-only first, Recycle Bin and FreeDesktop Trash by default, Windows GUI and Linux CLI.">
+  <link rel="canonical" href="https://confizhou666.github.io/antigravity-cleaner/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://confizhou666.github.io/antigravity-cleaner/">
+  <meta property="og:title" content="Antigravity Cleaner — Reclaim Disk Space from ~/.gemini Safely">
+  <meta property="og:description" content="Free &amp; open-source local storage cleaner for Google Antigravity Desktop and AGY CLI. Read-only first, Recycle Bin / FreeDesktop Trash by default, Windows GUI &amp; Linux CLI.">
+  <meta property="og:image" content="https://confizhou666.github.io/antigravity-cleaner/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Antigravity Cleaner — Safe Local Storage Cleanup for ~/.gemini">
+  <meta name="twitter:description" content="Recycle Bin / FreeDesktop Trash by default, Desktop + AGY CLI mutual protection, 791 native CI tests.">
+  <meta name="twitter:image" content="https://confizhou666.github.io/antigravity-cleaner/assets/social-preview.png">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <style>
     :root {
-      --bg-top: #131316;
-      --bg: #0D0D0F;
-      --bg-deep: #09090B;
-      --surface: #131317;
-      --surface-2: #18181D;
-      --rail: #08080A;
-      --ink: #F4F4F6;
-      --ink-2: #9A9AA4;
-      --ink-3: #686872;
-      --hairline: #232329;
-      --hairline-soft: #1B1B20;
-      --accent: #FF6B35;
-      --accent-hi: #FF7F4E;
-      --accent-lo: #E5521B;
-      --on-accent: #0B0B0D;
-      --accent-soft: rgba(255, 107, 53, 0.10);
-      --accent-border: rgba(255, 107, 53, 0.34);
+      /* Slate-Obsidian + Antigravity Sapphire System (Dark Default) */
+      --bg-top: #090C13;
+      --bg: #070A10;
+      --bg-deep: #05070C;
+      --surface: #101521;
+      --surface-solid: #101521;
+      --surface-2: #161D2E;
+      --rail: #090D16;
+      --ink: #F2F5FA;
+      --ink-2: #A8B5C9;
+      --ink-3: #909EB5;
+      --hairline: rgba(255, 255, 255, 0.085);
+      --hairline-strong: rgba(255, 255, 255, 0.16);
+      --hairline-soft: rgba(255, 255, 255, 0.055);
+
+      /* Primary CTA: Crisp Optical White on Obsidian */
+      --cta-bg: #F4F7FC;
+      --cta-bg-hover: #FFFFFF;
+      --cta-ink: #080B12;
+      --cta-shadow: 0 8px 28px rgba(88, 166, 255, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      /* Brand Accents harmonizing directly with the v3 Antigravity Logo */
+      --accent: #60A8FF;
+      --accent-strong: #2563EB;
+      --accent-soft: rgba(76, 155, 255, 0.12);
+      --accent-border: rgba(96, 168, 255, 0.32);
+
+      /* Semantic: Safe / Protected */
       --ok: #34D399;
-      --ok-soft: rgba(52, 211, 153, 0.08);
+      --ok-soft: rgba(52, 211, 153, 0.10);
       --ok-border: rgba(52, 211, 153, 0.28);
-      --hatch-a: #141418;
-      --hatch-b: #1F1F26;
+
+      /* Unified Slate-Obsidian + Antigravity Sapphire Interactive Workbench */
+      --app-bg: #0B0F18;
+      --app-bar: #0F1522;
+      --app-surface: #141B2B;
+      --app-border: rgba(148, 184, 255, 0.16);
+      --app-reclaim-1: #2563EB;
+      --app-reclaim-2: #1D4ED8;
+      --app-reclaim-3: #60A8FF;
+      --app-reclaim-ink: #FFFFFF;
+      --hatch-a: #121826;
+      --hatch-b: #1D263A;
+
       --specular: rgba(255, 255, 255, 0.09);
-      --shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+      --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.36);
     }
+
     html[data-theme="light"] {
-      --bg-top: #F8F7F4;
-      --bg: #F3F2EE;
-      --bg-deep: #ECEAE3;
-      --surface: #FAF9F6;
-      --surface-2: #F0EEE8;
-      --rail: #E6E3DC;
-      --ink: #111113;
-      --ink-2: #58585F;
-      --ink-3: #83838B;
-      --hairline: #D7D4CC;
-      --hairline-soft: #E3E0D8;
-      --accent: #FF5A1F;
-      --accent-hi: #FF6E3B;
-      --accent-lo: #DF4812;
-      --on-accent: #111113;
-      --accent-soft: rgba(255, 90, 31, 0.08);
-      --accent-border: rgba(255, 90, 31, 0.36);
-      --ok: #10B981;
-      --ok-soft: rgba(16, 185, 129, 0.09);
-      --ok-border: rgba(16, 185, 129, 0.30);
-      --hatch-a: #EBE9E3;
-      --hatch-b: #DFDCD4;
-      --specular: rgba(255, 255, 255, 0.85);
-      --shadow: 0 24px 64px rgba(17, 17, 19, 0.12);
+      --bg-top: #FAFBFE;
+      --bg: #F4F6FB;
+      --bg-deep: #EDF1F8;
+      --surface: #FFFFFF;
+      --surface-solid: #FFFFFF;
+      --surface-2: #F0F3F9;
+      --rail: #E8EDF5;
+      --ink: #0F141F;
+      --ink-2: #475468;
+      --ink-3: #5B677C;
+      --hairline: rgba(15, 20, 31, 0.09);
+      --hairline-strong: rgba(15, 20, 31, 0.16);
+      --hairline-soft: rgba(15, 20, 31, 0.055);
+
+      --cta-bg: #0F141F;
+      --cta-bg-hover: #1B2336;
+      --cta-ink: #FFFFFF;
+      --cta-shadow: 0 8px 24px rgba(15, 20, 31, 0.18);
+
+      --accent: #2563EB;
+      --accent-strong: #1D4ED8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.25);
+
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.08);
+      --ok-border: rgba(5, 150, 105, 0.24);
+
+      --app-bg: #FFFFFF;
+      --app-bar: #F4F6FB;
+      --app-surface: #FFFFFF;
+      --app-border: rgba(15, 20, 31, 0.11);
+      --app-reclaim-1: #2563EB;
+      --app-reclaim-2: #1D4ED8;
+      --app-reclaim-3: #3B82F6;
+      --app-reclaim-ink: #FFFFFF;
+      --hatch-a: #EDF1F8;
+      --hatch-b: #DFE6F2;
+
+      --specular: rgba(255, 255, 255, 0.92);
+      --shadow: 0 24px 64px rgba(15, 23, 42, 0.10);
+      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; background-color: var(--bg); }
     body {
-      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(900px 420px at 14% 0%, var(--accent-soft), transparent 65%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 32%, var(--bg-deep) 100%);
+      background-color: var(--bg);
+      background-image: radial-gradient(960px 440px at 16% -4%, rgba(64, 146, 255, 0.12), transparent 64%);
       min-height: 100vh;
       max-width: 100%;
-      line-height: 1.55;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html[data-theme="light"] body {
+      background-color: var(--bg);
+      background-image: radial-gradient(920px 400px at 16% -6%, rgba(59, 130, 246, 0.08), transparent 64%);
     }
     code, pre, .mono {
       font-family: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
     }
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
     .hero-grid > *, .ledger-grid > *, .dl-grid > *, .wb-metrics > * { min-width: 0; }
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+    /* Ambient Hero Zero-Gravity Canvas */
+    #ambientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.72;
+    }
+
+    /* Animated Logo Micro-Physics */
+    .logo-svg { display: block; overflow: visible; }
+    .logo-svg .px-b {
+      transition: transform 0.55s cubic-bezier(.22, 1, .36, 1), opacity 0.45s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .brand:hover .logo-svg .px-1, .logo-badge:hover .logo-svg .px-1 { transform: translate(3px, -4px); }
+    .brand:hover .logo-svg .px-2, .logo-badge:hover .logo-svg .px-2 { transform: translate(6px, -7px); }
+    .brand:hover .logo-svg .px-3, .logo-badge:hover .logo-svg .px-3 { transform: translate(8px, -10px); opacity: 0.78; }
 
     /* Top Nav */
     .nav {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky; top: 0; z-index: 50;
       border-bottom: 1px solid var(--hairline);
-      background: color-mix(in srgb, var(--bg-top) 86%, transparent);
-      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-top) 82%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .nav-inner {
-      height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.1px; }
-    .brand img { width: 26px; height: 26px; display: block; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.2px; }
     .brand .ver {
-      font-size: 11px; color: var(--ink-2); padding: 2px 7px; border-radius: 4px;
+      font-size: 11px; color: var(--ink-2); padding: 2px 7px; border-radius: 999px;
       border: 1px solid var(--hairline); background: var(--surface);
     }
-    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--ink-2); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13.5px; color: var(--ink-2); }
+    .nav-links a { position: relative; transition: color 0.16s ease; }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1);
+    }
     .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .ctrl-btn {
-      height: 32px; padding: 0 11px; border-radius: 5px;
+      height: 32px; padding: 0 11px; border-radius: 7px;
       border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2);
-      font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: color 0.14s, border-color 0.14s, background 0.14s;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: color 0.16s, border-color 0.16s, background 0.16s, transform 0.12s;
     }
-    .ctrl-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+    .ctrl-btn:hover { color: var(--ink); border-color: var(--hairline-strong); background: var(--surface-2); }
+    .ctrl-btn:active { transform: scale(0.97); }
     .btn-primary {
-      height: 36px; padding: 0 16px; border-radius: 5px; border: 1px solid var(--accent-hi);
-      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent-lo) 100%);
-      color: var(--on-accent); font-size: 13px; font-weight: 600; cursor: pointer;
+      height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent;
+      background: var(--cta-bg); color: var(--cta-ink);
+      font-size: 13px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34);
-      transition: filter 0.15s, transform 0.12s;
+      box-shadow: var(--cta-shadow);
+      transition: background 0.18s ease, transform 0.14s cubic-bezier(.22, 1, .36, 1), box-shadow 0.2s ease;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:hover { background: var(--cta-bg-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
     .btn-secondary {
-      height: 36px; padding: 0 16px; border-radius: 5px;
+      height: 36px; padding: 0 16px; border-radius: 8px;
       border: 1px solid var(--hairline); background: var(--surface); color: var(--ink);
       font-size: 13px; font-weight: 500; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.18s, background 0.18s, transform 0.14s;
     }
-    .btn-secondary:hover { border-color: var(--ink-3); background: var(--surface-2); }
+    .btn-secondary:hover { border-color: var(--hairline-strong); background: var(--surface-2); transform: translateY(-1px); }
+    .btn-secondary:active { transform: translateY(0); }
 
     /* Hero */
-    .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--hairline); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
+    .hero { padding: 68px 0 60px; border-bottom: 1px solid var(--hairline); position: relative; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 44px; align-items: center; }
+    .logo-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 5px 12px 5px 7px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      font-size: 11.5px; letter-spacing: 0.4px; color: var(--ink-2);
+      margin-bottom: 20px; box-shadow: inset 0 1px 0 var(--specular);
     }
-    .eyebrow .sq { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
+    .logo-badge .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .nw { white-space: nowrap; }
     h1 {
-      font-size: clamp(28px, 3.8vw, 46px); font-weight: 650; line-height: 1.14;
-      letter-spacing: -1.1px; margin-bottom: 18px; overflow-wrap: anywhere;
+      font-size: clamp(30px, 3.8vw, 46px); font-weight: 680; line-height: 1.13;
+      letter-spacing: -1.2px; margin-bottom: 18px; overflow-wrap: anywhere; text-wrap: balance;
     }
-    html[lang="zh-CN"] h1 { font-size: clamp(26px, 3.3vw, 42px); line-height: 1.22; letter-spacing: -0.5px; }
-    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 500px; margin-bottom: 24px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-    .hero-cta .btn-primary, .hero-cta .btn-secondary { height: 42px; padding: 0 20px; font-size: 13.5px; }
+    html[lang="zh-CN"] h1 { font-size: clamp(26px, 3.0vw, 40px); line-height: 1.26; letter-spacing: -0.5px; }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 500px; margin-bottom: 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 34px; }
+    .hero-cta .btn-primary, .hero-cta .btn-secondary { height: 44px; padding: 0 22px; font-size: 13.5px; }
     .telemetry {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--hairline); padding-top: 18px;
+      border-top: 1px solid var(--hairline); padding-top: 20px;
     }
     .tel-item { padding-right: 12px; }
-    .tel-item + .tel-item { border-left: 1px solid var(--hairline); padding-left: 16px; }
-    .tel-val { font-size: 24px; font-weight: 650; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+    .tel-item + .tel-item { border-left: 1px solid var(--hairline); padding-left: 18px; }
+    .tel-val { font-size: 25px; font-weight: 660; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
     .tel-val.accent { color: var(--accent); }
-    .tel-lbl { font-size: 11px; color: var(--ink-3); letter-spacing: 0.6px; text-transform: uppercase; margin-top: 3px; }
+    .tel-lbl { font-size: 11px; color: var(--ink-3); letter-spacing: 0.7px; text-transform: uppercase; margin-top: 3px; }
 
+    .hero-visual-wrap { position: relative; perspective: 1100px; }
     .hero-visual {
-      border-radius: 10px; overflow: hidden; border: 1px solid var(--hairline);
-      box-shadow: var(--shadow); background: #09090B;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow), 0 0 0 1px rgba(96, 168, 255, 0.08);
+      background: #080B12;
+      transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
     }
     .hero-visual img { display: block; width: 100%; height: auto; }
 
-    /* Sections */
-    .section { padding: 64px 0; border-bottom: 1px solid var(--hairline); }
-    .sec-kicker {
-      font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 8px;
-    }
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
-    h2 { font-size: clamp(24px, 2.8vw, 32px); font-weight: 650; letter-spacing: -0.8px; line-height: 1.15; }
-    .sec-desc { font-size: 14.5px; color: var(--ink-2); max-width: 560px; margin-top: 8px; }
+    /* Non-blocking Entrance Motion (never traps sections at opacity: 0!) */
+    @keyframes heroFadeUp { from { opacity: 0.01; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-grid { animation: heroFadeUp 0.55s cubic-bezier(.22, 1, .36, 1) both; }
+    .reveal { opacity: 1; transform: none; }
 
-    /* Interactive Dual-Ink Dissolve Playground */
+    /* Sections */
+    .section { padding: 76px 0; border-bottom: 1px solid var(--hairline); position: relative; }
+    .sec-kicker {
+      font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px; font-weight: 600;
+    }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+    h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 660; letter-spacing: -0.9px; line-height: 1.16; text-wrap: balance; }
+    .sec-desc { font-size: 14.5px; color: var(--ink-2); max-width: 580px; margin-top: 8px; }
+
+    /* Interactive App Workbench (Scoped Authentic Dual-Ink Window) */
     .workbench {
-      position: relative; border-radius: 8px; border: 1px solid var(--hairline);
-      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      position: relative; border-radius: 12px; border: 1px solid var(--app-border);
+      background: var(--app-bg);
       box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
       overflow: hidden;
     }
     .wb-bar {
-      min-height: 46px; padding: 8px 22px; border-bottom: 1px solid var(--hairline-soft);
+      min-height: 48px; padding: 8px 22px; border-bottom: 1px solid var(--hairline-soft);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      background: var(--surface);
+      background: var(--app-bar);
     }
     .wb-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .rail-switch {
-      display: inline-flex; padding: 2px; border-radius: 6px;
+      position: relative; display: inline-flex; padding: 3px; border-radius: 8px;
       background: var(--rail); border: 1px solid var(--hairline); gap: 2px;
     }
-    .rail-btn {
-      border: 1px solid transparent; background: transparent; color: var(--ink-2);
-      padding: 4px 11px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
-    }
-    .rail-btn.active {
-      background: var(--surface-2); color: var(--ink); border-color: var(--hairline);
+    .rail-thumb {
+      position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 5px;
+      background: var(--surface-2); border: 1px solid var(--hairline-strong);
       box-shadow: inset 0 1px 0 var(--specular);
+      transition: transform 0.26s cubic-bezier(.22, 1, .36, 1), width 0.26s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none; z-index: 0;
     }
-    .rail-btn .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: none; }
-    .rail-btn.active .dot { display: inline-block; }
-    .wb-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
-    .wb-status .ok-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    .rail-btn {
+      position: relative; z-index: 1;
+      border: 0; background: transparent; color: var(--ink-2);
+      padding: 5px 12px; border-radius: 5px; font-size: 12px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: color 0.18s;
+    }
+    .rail-btn.active { color: var(--ink); font-weight: 600; }
+    .rail-btn .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0.4); transition: opacity 0.2s, transform 0.2s; }
+    .rail-btn.active .dot { opacity: 1; transform: scale(1); }
+    .wb-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-2); }
+    .wb-status .ok-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 
-    .wb-body { padding: 20px 24px 22px; position: relative; }
-    .wb-metrics { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 16px; align-items: center; }
-    .wb-size { font-size: 34px; font-weight: 650; letter-spacing: -1.1px; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .wb-meta { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
-    .wb-keep-box { border-left: 1px solid var(--hairline); padding-left: 18px; }
-    .wb-keep-val { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .wb-body { padding: 22px 26px 24px; position: relative; }
+    .wb-metrics { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 18px; align-items: center; }
+    .wb-size { font-size: 36px; font-weight: 680; letter-spacing: -1.2px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .wb-meta { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+    .wb-keep-box { border-left: 1px solid var(--hairline); padding-left: 20px; }
+    .wb-keep-val { font-size: 20px; font-weight: 620; font-variant-numeric: tabular-nums; }
 
     .band-tray {
-      height: 46px; padding: 2px; border-radius: 3px;
+      height: 46px; padding: 3px; border-radius: 6px;
       background: var(--rail); border: 1px solid var(--hairline);
-      display: flex; gap: 2px; margin-bottom: 16px; overflow: hidden;
+      display: flex; gap: 3px; margin-bottom: 18px; overflow: hidden;
     }
     .band-orange {
       height: 100%; display: flex; gap: 2px;
-      transition: width 0.65s cubic-bezier(.35, 0, .15, 1), opacity 0.4s;
+      transition: width 0.58s cubic-bezier(.22, 1, .36, 1), opacity 0.35s ease;
       overflow: hidden;
     }
     .bo-seg {
-      height: 100%; border-radius: 2px; padding: 0 10px;
+      height: 100%; border-radius: 3px; padding: 0 10px;
       display: flex; flex-direction: column; justify-content: center;
-      color: var(--on-accent); font-size: 11px; font-weight: 600;
-      background: linear-gradient(180deg, var(--accent-hi), var(--accent-lo));
+      color: var(--app-reclaim-ink); font-size: 11.5px; font-weight: 650;
+      background-color: var(--app-reclaim-1);
       white-space: nowrap; overflow: hidden;
+      transition: width 0.45s cubic-bezier(.22, 1, .36, 1), opacity 0.3s ease;
     }
-    .bo-seg.s2 { filter: brightness(0.92); }
-    .bo-seg.s3 { filter: brightness(0.84); }
+    .bo-seg.s2 { background-color: var(--app-reclaim-2); }
+    .bo-seg.s3 { background-color: var(--app-reclaim-3); color: #071120; }
     .band-keep {
-      flex: 1; height: 100%; border-radius: 2px; border: 1px solid var(--hairline);
+      flex: 1; height: 100%; border-radius: 3px; border: 1px solid var(--hairline);
       background: repeating-linear-gradient(-45deg, var(--hatch-a), var(--hatch-a) 5px, var(--hatch-b) 5px, var(--hatch-b) 6.5px);
       padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
       font-size: 12px; font-weight: 600; color: var(--ink);
     }
 
-    .wb-stage { position: relative; min-height: 196px; }
+    .wb-stage { position: relative; min-height: 214px; }
     #particleCanvas {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 5;
+      pointer-events: none; z-index: 6;
     }
     .demo-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 10px; border-bottom: 1px solid var(--hairline-soft);
-      transition: opacity 0.22s ease-out;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 12px; border-bottom: 1px solid var(--hairline-soft); border-radius: 6px;
+      transition: opacity 0.28s ease-out, transform 0.32s ease-out, background 0.16s ease;
+      cursor: pointer; user-select: none;
     }
-    .demo-row.dissolved { opacity: 0; }
+    .demo-row:hover { background: rgba(96, 168, 255, 0.045); }
+    .demo-row.unchecked { opacity: 0.46; }
+    .demo-row.dissolving { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+    .dr-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .dr-chk {
+      width: 17px; height: 17px; margin-top: 2px; border-radius: 4px; flex-shrink: 0;
+      border: 1.5px solid var(--hairline-strong); background: transparent;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--app-reclaim-ink); font-size: 11px; font-weight: 700;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .demo-row:not(.unchecked) .dr-chk {
+      background-color: var(--accent-strong); border-color: var(--accent-strong); color: #FFFFFF;
+    }
     .dr-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .dr-tag {
-      font-size: 10.5px; padding: 1px 6px; border-radius: 3px;
+      font-size: 11.5px; padding: 1px 7px; border-radius: 4px;
       background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
     }
-    .dr-path { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
-    .dr-sz { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dr-path { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; word-break: break-all; }
+    .dr-sz { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .verified-banner {
-      display: none; padding: 18px 20px; border-radius: 6px;
+      display: none; padding: 18px 20px; border-radius: 8px;
       background: var(--ok-soft); border: 1px solid var(--ok-border);
       border-left: 3px solid var(--ok);
-      margin-top: 10px;
+      margin-top: 12px;
     }
-    .verified-banner.show { display: block; animation: fadeIn 0.35s ease-out; }
-    .vb-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .verified-banner.show { display: block; animation: fadeInUp 0.38s cubic-bezier(.22, 1, .36, 1); }
+    .vb-title { font-size: 14px; font-weight: 620; color: var(--ink); }
     .vb-sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .wb-foot {
-      padding: 12px 24px; border-top: 1px solid var(--hairline-soft); background: var(--bg-deep);
+      padding: 13px 24px; border-top: 1px solid var(--hairline-soft); background: var(--app-bar);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
     .wb-hint { font-size: 12px; color: var(--ink-2); }
     .wb-btns { display: flex; gap: 10px; }
+    .btn-clean-app {
+      height: 36px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--accent-border);
+      background-color: var(--accent-strong);
+      color: #FFFFFF; font-size: 13px; font-weight: 650; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+      transition: filter 0.16s, transform 0.12s, opacity 0.18s;
+    }
+    .btn-clean-app:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-clean-app:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Ruled Safety Ledger */
+    /* Safety Ledger */
     .ledger-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .ledger-col {
-      border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface);
-      padding: 22px 24px;
+      border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface);
+      padding: 24px 26px; box-shadow: inset 0 1px 0 var(--specular);
+      transition: border-color 0.2s ease, transform 0.22s ease;
     }
-    .ledger-col.clean { border-top: 2px solid var(--accent); }
-    .ledger-col.keep { border-top: 2px solid var(--ok); }
-    .ledger-col h3 { font-size: 15px; font-weight: 650; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .ledger-col:hover { border-color: var(--hairline-strong); transform: translateY(-2px); }
+    .ledger-col h3 { font-size: 15.5px; font-weight: 650; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ledger-badge {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 999px; font-weight: 600; letter-spacing: 0.4px;
+    }
+    .ledger-badge.clean { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .ledger-badge.keep { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
     .ledger-list { list-style: none; }
     .ledger-list li {
-      padding: 11px 0; border-top: 1px solid var(--hairline-soft);
+      padding: 12px 0; border-top: 1px solid var(--hairline-soft);
       font-size: 13.5px; color: var(--ink-2);
     }
-    .ledger-list li strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+    .ledger-list li strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 3px; }
 
     /* Download Matrix + CLI Box */
     .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
     .dl-card {
-      border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface);
-      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      transition: border-color 0.15s;
+      position: relative; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface);
+      padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: border-color 0.18s ease, transform 0.18s cubic-bezier(.22, 1, .36, 1), box-shadow 0.2s ease;
     }
-    .dl-card:hover { border-color: var(--accent); }
-    .dl-card.featured { border-color: var(--accent-border); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 55%); }
+    .dl-card:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: var(--shadow-sm), inset 0 1px 0 var(--specular); }
+    .dl-card.featured {
+      border-color: var(--accent-border);
+      background-color: var(--surface-2);
+    }
+    .dl-rec {
+      display: none; font-size: 11.5px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 1px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+    }
+    .dl-card.featured .dl-rec { display: inline-block; }
     .dl-name { font-size: 14.5px; font-weight: 650; }
-    .dl-sub { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
-    .dl-file { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; word-break: break-all; }
+    .dl-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+    .dl-file { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; word-break: break-all; }
 
     .cli-box {
-      border: 1px solid var(--hairline); border-radius: 6px; background: var(--bg-deep); overflow: hidden; max-width: 100%;
+      border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-solid);
+      overflow: hidden; max-width: 100%; box-shadow: var(--shadow-sm);
     }
     .cli-head {
-      padding: 8px 16px; border-bottom: 1px solid var(--hairline-soft); background: var(--surface);
+      padding: 9px 16px; border-bottom: 1px solid var(--hairline-soft); background: var(--surface-2);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .cli-tabs { display: flex; gap: 6px; }
     .cli-tab {
       border: 1px solid transparent; background: transparent; color: var(--ink-2);
-      padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit;
+      padding: 4px 11px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: color 0.16s, background 0.16s, border-color 0.16s;
     }
-    .cli-tab.active { color: var(--ink); border-color: var(--hairline); background: var(--surface-2); }
+    .cli-tab.active { color: var(--ink); border-color: var(--hairline-strong); background: var(--surface-solid); font-weight: 600; }
     .cli-pre {
-      padding: 16px 20px; font-size: 12.5px; line-height: 1.65; color: var(--ink);
+      padding: 18px 20px; font-size: 12.5px; line-height: 1.7; color: var(--ink);
       overflow-x: auto; white-space: pre;
     }
 
     /* Verification Strip */
-    .verify-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface); }
-    .v-cell { padding: 18px 20px; }
+    .verify-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface);
+      overflow: hidden; box-shadow: inset 0 1px 0 var(--specular);
+    }
+    .v-cell { padding: 22px 22px; transition: background 0.18s; }
+    .v-cell:hover { background: var(--accent-soft); }
     .v-cell + .v-cell { border-left: 1px solid var(--hairline); }
-    .v-num { font-size: 26px; font-weight: 650; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
-    .v-lbl { font-size: 12.5px; font-weight: 600; margin-top: 4px; }
-    .v-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 4px; }
+    .v-num { font-size: 28px; font-weight: 680; letter-spacing: -0.7px; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .v-lbl { font-size: 13px; font-weight: 620; margin-top: 5px; }
+    .v-sub { font-size: 12px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
 
-    footer { padding: 36px 0 48px; color: var(--ink-3); font-size: 12.5px; }
-    .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer { padding: 40px 0 54px; color: var(--ink-3); font-size: 12.5px; position: relative; z-index: 2; }
+    .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a { transition: color 0.15s; }
     .foot-links a:hover { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .logo-svg .px-b, .hero-visual, .band-orange, .bo-seg, .rail-thumb { transition: none !important; }
+      #ambientCanvas { display: none; }
+    }
 
     @media (max-width: 920px) {
       .hero-grid, .ledger-grid, .dl-grid { grid-template-columns: 1fr; }
@@ -341,8 +499,8 @@
     @media (max-width: 600px) {
       .container { padding: 0 16px; }
       .nav-actions .btn-primary, .brand .ver { display: none; }
-      .hero { padding: 28px 0 34px; }
-      .section { padding: 40px 0; }
+      .hero { padding: 34px 0 40px; }
+      .section { padding: 48px 0; }
       .wb-body, .wb-bar, .wb-foot { padding-left: 16px; padding-right: 16px; }
       .wb-metrics { grid-template-columns: 1fr; }
       .wb-keep-box { border-left: none; border-top: 1px solid var(--hairline); padding-left: 0; padding-top: 12px; }
@@ -356,10 +514,69 @@
   </style>
 </head>
 <body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Shared SVG gradients for animated interactive logo marks -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="agBase" x1="50%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stop-color="#3B84F6"/>
+        <stop offset="56%" stop-color="#2E7DF6"/>
+        <stop offset="84%" stop-color="#509FFF"/>
+        <stop offset="100%" stop-color="#7CC0FF"/>
+      </linearGradient>
+      <radialGradient id="agGreen" gradientUnits="userSpaceOnUse" cx="80.36" cy="88.34" r="91.74">
+        <stop offset="0%" stop-color="#58BD79" stop-opacity="1"/>
+        <stop offset="34%" stop-color="#54B97B" stop-opacity="0.96"/>
+        <stop offset="68%" stop-color="#42AEA8" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#3692F0" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="agAmber" gradientUnits="userSpaceOnUse" cx="120.62" cy="46.1" r="61.05">
+        <stop offset="0%" stop-color="#DFAC4D" stop-opacity="1"/>
+        <stop offset="42%" stop-color="#D89D50" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#E0964A" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="agCoral" gradientUnits="userSpaceOnUse" cx="160.22" cy="79.1" r="77.88">
+        <stop offset="0%" stop-color="#E4625F" stop-opacity="1"/>
+        <stop offset="36%" stop-color="#DF6469" stop-opacity="0.95"/>
+        <stop offset="70%" stop-color="#AC66A8" stop-opacity="0.53"/>
+        <stop offset="100%" stop-color="#4882F6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="agTip" gradientUnits="userSpaceOnUse" cx="36.8" cy="213.74" r="50.16">
+        <stop offset="0%" stop-color="#92D2FF" stop-opacity="0.76"/>
+        <stop offset="100%" stop-color="#509FFF" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="agArchClip">
+        <path d="M 122.6 32.24 C 144.38 32.24, 160.22 53.36, 170.78 90.98 C 180.68 126.62, 191.24 166.22, 213.68 199.88 C 222.92 213.74, 216.98 223.64, 205.76 221 C 195.2 218.36, 184.64 207.14, 176.06 192.62 C 164.84 173.48, 154.28 150.38, 141.08 140.48 C 134.48 135.86, 128.54 133.88, 122.6 133.88 C 116.66 133.88, 110.72 135.86, 104.12 140.48 C 90.92 150.38, 80.36 173.48, 69.14 192.62 C 60.56 207.14, 50 218.36, 39.44 221 C 28.22 223.64, 22.28 213.74, 31.52 199.88 C 53.96 166.22, 64.52 126.62, 74.42 90.98 C 84.98 53.36, 100.82 32.24, 122.6 32.24 Z"/>
+      </clipPath>
+      <mask id="agMask">
+        <rect width="256" height="256" fill="white"/>
+        <rect x="198" y="170" width="45" height="65" fill="black"/>
+        <rect x="189" y="189" width="9" height="46" fill="black"/>
+        <rect x="180" y="206" width="9" height="29" fill="black"/>
+        <rect x="189" y="177" width="9" height="7" fill="black"/>
+      </mask>
+    </defs>
+  </svg>
+
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#">
-        <img src="assets/logo.svg" alt="Logo">
+        <svg class="logo-svg" width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+          <g clip-path="url(#agArchClip)" mask="url(#agMask)">
+            <rect width="256" height="256" fill="url(#agBase)"/>
+            <rect width="256" height="256" fill="url(#agGreen)"/>
+            <rect width="256" height="256" fill="url(#agAmber)"/>
+            <rect width="256" height="256" fill="url(#agCoral)"/>
+            <rect width="256" height="256" fill="url(#agTip)"/>
+          </g>
+          <rect class="px-b px-1" x="191" y="191" width="11" height="11" rx="2" fill="#3B89F8"/>
+          <rect class="px-b px-1" x="182" y="208" width="10" height="10" rx="2" fill="#4B97FF"/>
+          <rect class="px-b px-2" x="204" y="182" width="10" height="10" rx="2" fill="#5BA3FF"/>
+          <rect class="px-b px-2" x="206" y="201" width="9" height="9" rx="1.8" fill="#6EB2FF"/>
+          <rect class="px-b px-3" x="215" y="168" width="8.5" height="8.5" rx="1.6" fill="#7BA6FF"/>
+          <rect class="px-b px-3" x="223" y="189" width="7.5" height="7.5" rx="1.5" fill="#92CCFF"/>
+        </svg>
         <span>Antigravity Cleaner</span>
         <span class="ver mono" id="navVer">v3.9.0</span>
       </a>
@@ -381,11 +598,14 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow mono"><span class="sq"></span><span data-i18n="eyebrow">GOOGLE ANTIGRAVITY DESKTOP · AGY CLI</span></div>
-          <h1 data-i18n="hero_title">Reclaim gigabytes from ~/.gemini without breaking SQLite.</h1>
-          <p class="hero-sub" data-i18n="hero_sub">Safe, fast local storage cleanup for Windows and Linux. Inspects real SQLite and protobuf indexes, moves removed items to Recycle Bin / FreeDesktop Trash by default, and runs with zero resident tray daemon.</p>
+          <div class="logo-badge mono">
+            <span class="pill-dot"></span>
+            <span data-i18n="eyebrow">GOOGLE ANTIGRAVITY DESKTOP · AGY CLI</span>
+          </div>
+          <h1 id="heroTitle" data-i18n="hero_title">Reclaim gigabytes from ~/.gemini without breaking SQLite.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Read-only on first run. Inspects real SQLite and protobuf indexes, moves removed items to Recycle Bin / FreeDesktop Trash by default, and runs with zero resident tray daemon.</p>
           <div class="hero-cta">
-            <a class="btn-primary" id="heroDlBtn" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest" data-i18n="cta_dl">Download Latest Release</a>
+            <a class="btn-primary" id="heroDlBtn" href="#download" data-i18n="cta_dl">Download Latest Release</a>
             <a class="btn-secondary" href="https://github.com/confizhou666/antigravity-cleaner" target="_blank" rel="noopener" data-i18n="cta_gh">View Source on GitHub</a>
           </div>
           <div class="telemetry">
@@ -403,26 +623,29 @@
             </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <img id="heroImg" src="assets/hero-showcase-en.png" alt="Antigravity Cleaner Dual-Ink Dark and Light UI">
+        <div class="hero-visual-wrap">
+          <div class="hero-visual" id="heroTilt">
+            <img id="heroImg" src="assets/hero-showcase-en.png" alt="Antigravity Cleaner dark and light interface showing reclaimable storage by category">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="playground">
+    <section class="section reveal" id="playground">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker mono" data-i18n="pg_kicker">LIVE INTERACTIVE PREVIEW</div>
-            <h2 data-i18n="pg_title">Switch Desktop / AGY CLI &amp; test in-place particle dissolve.</h2>
-            <p class="sec-desc" data-i18n="pg_desc">Click Clean below to experience how verified rows shatter in place while protected chats and worktrees stay untouched.</p>
+            <div class="sec-kicker mono" data-i18n="pg_kicker">LIVE INTERACTIVE WORKBENCH</div>
+            <h2 data-i18n="pg_title">Toggle categories, switch profiles, and test zero-gravity dissolve.</h2>
+            <p class="sec-desc" data-i18n="pg_desc">Check or uncheck items below, then click Clean to watch verified rows dissolve in place while protected chats and worktrees stay untouched.</p>
           </div>
         </div>
 
         <div class="workbench">
           <div class="wb-bar">
             <div class="wb-left">
-              <div class="rail-switch" role="tablist">
+              <div class="rail-switch" id="railSwitch" role="tablist">
+                <span class="rail-thumb" id="railThumb"></span>
                 <button class="rail-btn active" id="profDesktop" type="button"><span class="dot"></span><span data-i18n="prof_desktop">Desktop</span></button>
                 <button class="rail-btn" id="profCli" type="button"><span class="dot"></span><span>AGY CLI</span></button>
               </div>
@@ -447,9 +670,9 @@
 
             <div class="band-tray">
               <div class="band-orange" id="bandOrange" style="width:52%;">
-                <div class="bo-seg" style="width:58%;" id="seg1">Subagents</div>
-                <div class="bo-seg s2" style="width:26%;" id="seg2">Orphans</div>
-                <div class="bo-seg s3" style="width:16%;"></div>
+                <div class="bo-seg" id="seg0" style="width:60%;">Subagents</div>
+                <div class="bo-seg s2" id="seg1" style="width:28%;">Orphans</div>
+                <div class="bo-seg s3" id="seg2" style="width:12%;"></div>
               </div>
               <div class="band-keep">
                 <span data-i18n="band_keep">🔒 Keep · Protected</span>
@@ -471,14 +694,14 @@
             <span class="wb-hint" data-i18n="wb_foot">Default Recycle Bin / FreeDesktop Trash · Atomic SQLite + Protobuf sync</span>
             <div class="wb-btns">
               <button class="btn-secondary" id="resetDemoBtn" type="button" data-i18n="btn_reset">Reset Demo</button>
-              <button class="btn-primary" id="runDemoBtn" type="button" data-i18n="btn_clean">Review &amp; Clean · 3</button>
+              <button class="btn-clean-app" id="runDemoBtn" type="button" data-i18n="btn_clean">Review &amp; Clean · 3</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="safety">
+    <section class="section reveal" id="safety">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -487,8 +710,8 @@
           </div>
         </div>
         <div class="ledger-grid">
-          <div class="ledger-col clean">
-            <h3><span data-i18n="sf_clean_h">Reclaimable (Trash First)</span><span class="mono" style="font-size:11px;color:var(--accent);">DEFAULT 7D</span></h3>
+          <div class="ledger-col">
+            <h3><span data-i18n="sf_clean_h">Reclaimable (Trash First)</span><span class="ledger-badge clean mono">DEFAULT 7D</span></h3>
             <ul class="ledger-list">
               <li><strong data-i18n="sc1_t">Finished idle subagent chats</strong><span data-i18n="sc1_d">Completed subchats with zero work files and zero protection flags, idle ≥ 7 days (configurable).</span></li>
               <li><strong data-i18n="sc2_t">Due orphaned branches</strong><span data-i18n="sc2_d">Parent chat removed and whole group idle ≥ 7 days. Any protected sibling protects the entire group.</span></li>
@@ -496,8 +719,8 @@
               <li><strong data-i18n="sc4_t">AGY CLI logs &amp; system-only brain dirs</strong><span data-i18n="sc4_d">Expired <code>cli-*.log</code>, crash logs, and due orphaned <code>brain/&lt;uuid&gt;</code> folders containing only <code>.system_generated</code>.</span></li>
             </ul>
           </div>
-          <div class="ledger-col keep">
-            <h3><span data-i18n="sf_keep_h">Hard-Protected Automatically</span><span class="mono" style="font-size:11px;color:var(--ok);">NEVER TOUCHED</span></h3>
+          <div class="ledger-col">
+            <h3><span data-i18n="sf_keep_h">Hard-Protected Automatically</span><span class="ledger-badge keep mono">NEVER TOUCHED</span></h3>
             <ul class="ledger-list">
               <li><strong data-i18n="sk1_t">Running clients &amp; cross-client active IDs</strong><span data-i18n="sk1_d">Win32 Toolhelp / Linux <code>/proc</code> offline checks; Desktop and AGY CLI guard each other's active sessions.</span></li>
               <li><strong data-i18n="sk2_t">User work artifacts</strong><span data-i18n="sk2_d">Non-empty <code>worktrees</code>, <code>.user_uploaded</code>, <code>scratch</code> (opt-in only), unknown files in <code>brain/</code>, <code>conversations_precompact</code>.</span></li>
@@ -509,7 +732,7 @@
       </div>
     </section>
 
-    <section class="section" id="download">
+    <section class="section reveal" id="download">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -523,7 +746,7 @@
         <div class="dl-grid">
           <a class="dl-card featured" id="dlWinStandalone" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
             <div>
-              <div class="dl-name" data-i18n="dl_w1_t">Windows x64 · Standalone</div>
+              <div class="dl-name"><span data-i18n="dl_w1_t">Windows x64 · Standalone</span><span class="dl-rec mono" data-i18n="dl_rec">RECOMMENDED</span></div>
               <div class="dl-sub" data-i18n="dl_w1_d">Self-contained WPF GUI + CLI · No .NET install required</div>
               <div class="dl-file mono" id="fWinStandalone">AntigravityCleaner-3.9.0-win-x64-standalone.zip</div>
             </div>
@@ -539,7 +762,7 @@
           </a>
           <a class="dl-card" id="dlLinux64" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
             <div>
-              <div class="dl-name">Linux x64 · Single-File CLI</div>
+              <div class="dl-name"><span>Linux x64 · Single-File CLI</span><span class="dl-rec mono" data-i18n="dl_rec">RECOMMENDED</span></div>
               <div class="dl-sub" data-i18n="dl_l1_d">Self-contained binary · FreeDesktop Trash 1.0 + systemd --user</div>
               <div class="dl-file mono" id="fLinux64">antigravity-cleaner-3.9.0-linux-x64.tar.gz</div>
             </div>
@@ -568,11 +791,11 @@
       </div>
     </section>
 
-    <section class="section" id="verify">
+    <section class="section reveal" id="verify">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker mono" data-i18n="vr_kicker">VERIFIED ON EVERY COMMIT</div>
+            <div class="sec-kicker mono" data-i18n="vr_kicker">VERIFIED ON EVERY CODE CHANGE</div>
             <h2 data-i18n="vr_title">791 automated native tests, zero warnings allowed.</h2>
           </div>
           <a class="btn-secondary" href="https://github.com/confizhou666/antigravity-cleaner/actions/workflows/ci.yml" target="_blank" rel="noopener" data-i18n="vr_ci">Inspect Live CI Runs →</a>
@@ -609,7 +832,7 @@
       <div class="foot-links">
         <a href="https://github.com/confizhou666/antigravity-cleaner" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/confizhou666/antigravity-cleaner/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/confizhou666/antigravity-cleaner/blob/main/docs/SAFETY.md" target="_blank" rel="noopener">Safety</a>
+        <a id="footSafety" href="https://github.com/confizhou666/antigravity-cleaner/blob/main/docs/SAFETY.md" target="_blank" rel="noopener">Safety</a>
         <a href="https://github.com/confizhou666/antigravity-cleaner/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
         <a href="https://github.com/confizhou666/antigravity-cleaner/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
       </div>
@@ -622,16 +845,16 @@
         nav_demo: 'Interactive Demo', nav_safety: 'Safety Rules', nav_download: 'Download', nav_verify: '791 Tests', nav_get: 'Download',
         eyebrow: 'GOOGLE ANTIGRAVITY DESKTOP · AGY CLI',
         hero_title: 'Reclaim gigabytes from ~/.gemini without breaking SQLite.',
-        hero_sub: 'Safe, fast local storage cleanup for Windows and Linux. Inspects real SQLite and protobuf indexes, moves removed items to Recycle Bin / FreeDesktop Trash by default, and runs with zero resident tray daemon.',
+        hero_sub: 'Read-only on first run. Inspects real SQLite and protobuf indexes, moves removed items to Recycle Bin / FreeDesktop Trash by default, and runs with zero resident tray daemon.',
         cta_dl: 'Download Latest Release', cta_gh: 'View Source on GitHub',
         tel1_v: '7 days', tel1_l: 'IDLE DEFAULT', tel2_l: 'NATIVE CI TESTS', tel3_l: 'TRAY DAEMON',
-        pg_kicker: 'LIVE INTERACTIVE PREVIEW', pg_title: 'Switch Desktop / AGY CLI & test in-place particle dissolve.',
-        pg_desc: 'Click Clean below to experience how verified rows shatter in place while protected chats and worktrees stay untouched.',
+        pg_kicker: 'LIVE INTERACTIVE WORKBENCH', pg_title: 'Toggle categories, switch profiles, and test zero-gravity dissolve.',
+        pg_desc: 'Check or uncheck items below, then click Clean to watch verified rows dissolve in place while protected chats and worktrees stay untouched.',
         prof_desktop: 'Desktop', wb_ready: 'Antigravity closed · Ready', wb_cli_ready: 'AGY CLI closed · Ready',
         wb_tag: 'SYNTHETIC DEMO · NO FILES TOUCHED', wb_selected: 'Selected to reclaim', wb_protected: 'Protected · Hard fence',
         wb_keep_sub: 'Worktrees, uploads, pinned & cross-client IDs', band_keep: '🔒 Keep · Protected',
         wb_foot: 'Default Recycle Bin / FreeDesktop Trash · Atomic SQLite + Protobuf sync',
-        btn_reset: 'Reset Demo', btn_clean: 'Review & Clean · 3', btn_done: 'Verified · 0 remaining',
+        btn_reset: 'Reset Demo', btn_done: 'Verified · 0 remaining',
         sf_kicker: 'PRAGMATIC SAFETY BOUNDARIES', sf_title: 'Exact rules for what leaves and what never moves.',
         sf_clean_h: 'Reclaimable (Trash First)', sf_keep_h: 'Hard-Protected Automatically',
         sc1_t: 'Finished idle subagent chats', sc1_d: 'Completed subchats with zero work files and zero protection flags, idle ≥ 7 days (configurable).',
@@ -644,12 +867,13 @@
         sk4_t: 'Symlinks, NTFS junctions & hardlinks', sk4_d: 'Strict allowlisted subdirectories only; blocks reparse points and nlink > 1 via native handles and statx + O_NOFOLLOW.',
         dl_kicker: 'TRANSPARENT GITHUB ACTIONS RELEASES', dl_title: 'Download single-file binaries for Windows & Linux.',
         dl_desc: 'Compiled cleanly from public source with unified SHA256SUMS.txt. Zero telemetry, zero installer bloat.',
+        dl_rec: 'RECOMMENDED',
         dl_w1_t: 'Windows x64 · Standalone', dl_w1_d: 'Self-contained WPF GUI + CLI · No .NET install required',
         dl_w2_t: 'Windows x64 · Compact (~1.6 MB)', dl_w2_d: 'Requires .NET 10 Desktop Runtime (x64)',
         dl_l1_d: 'Self-contained binary · FreeDesktop Trash 1.0 + systemd --user',
         dl_l2_d: 'ARM64 servers & SBCs · Architecture-accurate O_NOFOLLOW',
         dl_btn: 'Download', btn_copy: 'Copy', btn_copied: 'Copied ✓',
-        vr_kicker: 'VERIFIED ON EVERY COMMIT', vr_title: '791 automated native tests, zero warnings allowed.', vr_ci: 'Inspect Live CI Runs →',
+        vr_kicker: 'VERIFIED ON EVERY CODE CHANGE', vr_title: '791 automated native tests, zero warnings allowed.', vr_ci: 'Inspect Live CI Runs →',
         v1_t: 'Core Security Self-Test', v1_d: 'Path fences, symlink/hardlink guards & SQLite rollback invariants.',
         v2_t: 'Fault & 10k Stress Suite', v2_d: '165 crash/rollback/dual-client faults + 19 10k-session pressure checks.',
         v3_t: 'Win11 Native & UI Matrix', v3_d: 'Real Recycle Bin, NTFS junctions, scheduler & bilingual 150% DPI checks.',
@@ -659,17 +883,17 @@
       zh: {
         nav_demo: '交互动效演示', nav_safety: '安全边界', nav_download: '下载安装', nav_verify: '791 项实测', nav_get: '立即下载',
         eyebrow: 'GOOGLE ANTIGRAVITY 桌面版 · AGY CLI',
-        hero_title: '安全回收 ~/.gemini 里的数 GB 僵尸体积，绝不破坏 SQLite 索引。',
-        hero_sub: '面向 Windows 与 Linux 的轻量安全本地清理工具。直接核验真实 SQLite 与 Protobuf 索引，默认移入系统回收站 / FreeDesktop Trash，零后台常驻托盘。',
+        hero_title: '安全清理 ~/.gemini 冗余空间，绝不破坏 SQLite 索引。',
+        hero_sub: '首次打开纯只读。直接核验真实 SQLite 与 Protobuf 索引，默认移入系统回收站 / FreeDesktop Trash，无后台常驻。',
         cta_dl: '下载最新正式版', cta_gh: '前往 GitHub 源码仓库',
         tel1_v: '7 天', tel1_l: '默认闲置规则', tel2_l: '双端云端实测', tel3_l: '后台常驻托盘',
-        pg_kicker: '在线交互体验', pg_title: '切换桌面版 / AGY CLI，亲自点一下原位粒子消散。',
-        pg_desc: '点击下方清理按钮，直观体验核实成功的条目原地碎裂消散，而受保护会话与工作区纹丝不动。',
+        pg_kicker: '在线交互体验台', pg_title: '勾选分类、切换双端，亲自点一下原位无重力消散。',
+        pg_desc: '点击下方条目自由勾选，再点清理按钮，体验核验成功的条目原地碎裂升空，而受保护会话与工作区纹丝不动。',
         prof_desktop: '桌面版', wb_ready: 'Antigravity 未运行 · 就绪', wb_cli_ready: 'AGY CLI 未运行 · 就绪',
         wb_tag: '模拟交互演示 · 不触碰本机文件', wb_selected: '已选待清理容量', wb_protected: '硬保护 · 绝不误删',
         wb_keep_sub: 'Worktrees、上传附件、置顶/星标与跨端活跃 ID', band_keep: '🔒 保留 · 受保护',
         wb_foot: '默认移入回收站 / FreeDesktop Trash · SQLite + Protobuf 单事务同步',
-        btn_reset: '重置演示', btn_clean: '检查并清理 · 3 项', btn_done: '已核验 · 剩余 0 项',
+        btn_reset: '重置演示', btn_done: '已核验 · 剩余 0 项',
         sf_kicker: '务实安全边界', sf_title: '清什么、保什么，每一条都有硬边界。',
         sf_clean_h: '纳入清理（默认进回收站）', sf_keep_h: '自动硬保护（绝不触碰）',
         sc1_t: '已结束的闲置子会话', sc1_d: '已完成、无工作文件且无保护标记的子会话，连续闲置满 7 天（可调）自动列入。',
@@ -682,12 +906,13 @@
         sk4_t: '符号链接、NTFS 联接点与多硬链接', sk4_d: '仅允许白名单子目录，使用 Win32 原生句柄与 Linux statx + O_NOFOLLOW 拦截链接逃逸。',
         dl_kicker: 'GitHub Actions 全透明编译发版', dl_title: '下载 Windows 与 Linux 单文件正式版。',
         dl_desc: '所有安装包均由公开源码自动构建并附带统一 SHA256SUMS.txt 核验，零遥测、零捆绑。',
+        dl_rec: '推荐版本',
         dl_w1_t: 'Windows x64 · 免装环境独立版', dl_w1_d: '自包含 WPF 图形界面 + CLI · 无需安装 .NET',
         dl_w2_t: 'Windows x64 · 精简版（约 1.6 MB）', dl_w2_d: '需本机已安装 x64 .NET 10 Desktop Runtime',
         dl_l1_d: '独立自包含单文件 · FreeDesktop Trash 1.0 + systemd --user',
         dl_l2_d: 'ARM64 服务器 / 开发板 · 分架构精确 O_NOFOLLOW 防护',
         dl_btn: '下载', btn_copy: '复制命令', btn_copied: '已复制 ✓',
-        vr_kicker: '每次提交全量自动化守门', vr_title: '791 项原生双端测试，零警告编译门禁。', vr_ci: '查看云端 CI 实时日志 →',
+        vr_kicker: '每次代码改动自动守门', vr_title: '791 项原生双端测试，零警告编译门禁。', vr_ci: '查看云端 CI 实时日志 →',
         v1_t: '核心安全自检', v1_d: '路径硬围栏、符号/硬链接防护与 SQLite 事务回滚不变式。',
         v2_t: '故障注入与万级压测', v2_d: '165 项异常/回滚/双端互防回归 + 19 项万级会话性能压力验证。',
         v3_t: 'Win11 原生与双语 UI 矩阵', v3_d: '真实回收站、NTFS 联接点、计划任务与 150% DPI 中英布局全检。',
@@ -698,21 +923,19 @@
 
     const DEMO_DATA = {
       desktop: {
-        size: '1.84 GB', keepSize: '612 MB', keepLabelEn: '14 chats · 612 MB', keepLabelZh: '14 个会话 · 612 MB',
-        orangePct: '52%', seg1En: 'Subagents', seg1Zh: '闲置子会话', seg2En: 'Orphans', seg2Zh: '孤儿分支',
+        keepMb: 612, keepSize: '612 MB', keepLabelEn: '14 chats · 612 MB', keepLabelZh: '14 个会话 · 612 MB',
         rows: [
-          { en: 'Codebase refactor audit · worker-04', zh: '代码库重构子会话 · worker-04', tagEn: 'IDLE 14D', tagZh: '闲置 14 天', path: '~/.gemini/antigravity/conversations · SQLite + brain', sz: '1.12 GB' },
-          { en: 'Orphaned branch · UI layout explorer', zh: '孤儿分支 · 原对话已删', tagEn: 'ORPHAN · 9D', tagZh: '孤儿 · 9 天', path: '~/.gemini/antigravity/conversations · SQLite + brain', sz: '512.0 MB' },
-          { en: 'Old updater installer & crash logs', zh: '旧版更新安装包与过期崩溃日志', tagEn: 'EXPIRED', tagZh: '已过期', path: 'AppData/Local/antigravity-updater', sz: '208.4 MB' }
+          { id: 0, mb: 1146.9, segEn: 'Subagents', segZh: '闲置子会话', en: 'Codebase refactor audit · worker-04', zh: '代码库重构子会话 · worker-04', tagEn: 'IDLE 14D', tagZh: '闲置 14 天', path: '~/.gemini/antigravity/conversations · SQLite + brain' },
+          { id: 1, mb: 512.0, segEn: 'Orphans', segZh: '孤儿分支', en: 'Orphaned branch · UI layout explorer', zh: '孤儿分支 · 原对话已删', tagEn: 'ORPHAN · 9D', tagZh: '孤儿 · 9 天', path: '~/.gemini/antigravity/conversations · SQLite + brain' },
+          { id: 2, mb: 208.4, segEn: 'Logs', segZh: '日志更新', en: 'Old updater installer & crash logs', zh: '旧版更新安装包与过期崩溃日志', tagEn: 'EXPIRED', tagZh: '已过期', path: 'AppData/Local/antigravity-updater' }
         ]
       },
       cli: {
-        size: '468 MB', keepSize: '214 MB', keepLabelEn: '6 chats · 214 MB', keepLabelZh: '6 个会话 · 214 MB',
-        orangePct: '44%', seg1En: 'CLI Subchats', seg1Zh: 'CLI 子会话', seg2En: 'Logs', seg2Zh: '旧日志',
+        keepMb: 214, keepSize: '214 MB', keepLabelEn: '6 chats · 214 MB', keepLabelZh: '6 个会话 · 214 MB',
         rows: [
-          { en: 'Automated test runner · agy-sub-09', zh: '自动化测试子会话 · agy-sub-09', tagEn: 'IDLE 12D', tagZh: '闲置 12 天', path: '~/.gemini/antigravity-cli/conversations · Jetbox PB', sz: '286.5 MB' },
-          { en: 'System-only orphaned brain/<uuid>', zh: '仅含系统文件的孤立 brain/<uuid>', tagEn: 'ORPHAN BRAIN', tagZh: '孤立脑区', path: '~/.gemini/antigravity-cli/brain · .system_generated only', sz: '118.2 MB' },
-          { en: 'Expired cli-*.log & crash dumps', zh: '过期 cli-*.log 与崩溃转储', tagEn: 'CLI LOGS', tagZh: 'CLI 日志', path: '~/.gemini/antigravity-cli/logs', sz: '63.3 MB' }
+          { id: 0, mb: 286.5, segEn: 'CLI Subchats', segZh: 'CLI 子会话', en: 'Automated test runner · agy-sub-09', zh: '自动化测试子会话 · agy-sub-09', tagEn: 'IDLE 12D', tagZh: '闲置 12 天', path: '~/.gemini/antigravity-cli/conversations · Jetbox PB' },
+          { id: 1, mb: 118.2, segEn: 'Orphan brain', segZh: '孤立脑区', en: 'System-only orphaned brain/<uuid>', zh: '仅含系统文件的孤立 brain/<uuid>', tagEn: 'ORPHAN BRAIN', tagZh: '孤立脑区', path: '~/.gemini/antigravity-cli/brain · .system_generated only' },
+          { id: 2, mb: 63.3, segEn: 'Logs', segZh: '旧日志', en: 'Expired cli-*.log & crash dumps', zh: '过期 cli-*.log 与崩溃转储', tagEn: 'CLI LOGS', tagZh: 'CLI 日志', path: '~/.gemini/antigravity-cli/logs' }
         ]
       }
     };
@@ -739,24 +962,82 @@ chmod +x ./antigravity-cleaner
 ./antigravity-cleaner --self-test`
     };
 
-    let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lang = localStorage.getItem('agc_lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+    let theme = localStorage.getItem('agc_theme') || 'dark';
     let profile = 'desktop';
+    let checked = [true, true, true];
     let cleaned = false;
-    let cliTab = 'win';
+    let isAnimating = false;
+    let cliTab = /linux/i.test(navigator.userAgent) ? 'linux' : 'win';
     let animId = null;
+    let displayedMb = 1867.3;
+    let countRaf = null;
+
+    function fmtMb(mb) {
+      if (mb <= 0.05) return '0 B';
+      if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
+      return mb.toFixed(1) + ' MB';
+    }
+
+    function animateSizeTo(targetMb) {
+      const el = document.getElementById('wbSize');
+      if (prefersReducedMotion) {
+        displayedMb = targetMb;
+        el.textContent = fmtMb(targetMb);
+        return;
+      }
+      if (countRaf) cancelAnimationFrame(countRaf);
+      const startMb = displayedMb;
+      const t0 = performance.now();
+      const dur = 420;
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        displayedMb = startMb + (targetMb - startMb) * ease;
+        el.textContent = fmtMb(displayedMb);
+        if (p < 1) countRaf = requestAnimationFrame(step);
+        else { displayedMb = targetMb; el.textContent = fmtMb(targetMb); }
+      }
+      countRaf = requestAnimationFrame(step);
+    }
+
+    function positionRailThumb() {
+      const activeBtn = document.getElementById(profile === 'desktop' ? 'profDesktop' : 'profCli');
+      const thumb = document.getElementById('railThumb');
+      if (!activeBtn || !thumb) return;
+      thumb.style.width = activeBtn.offsetWidth + 'px';
+      thumb.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+    }
+
+    function applyTheme(t) {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀' : '☾';
+      try { localStorage.setItem('agc_theme', theme); } catch {}
+    }
 
     function applyLang() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
       document.getElementById('heroImg').src = lang === 'zh' ? 'assets/hero-showcase-zh.png' : 'assets/hero-showcase-en.png';
+      document.getElementById('footSafety').href = lang === 'zh'
+        ? 'https://github.com/confizhou666/antigravity-cleaner/blob/main/docs/SAFETY.zh-CN.md'
+        : 'https://github.com/confizhou666/antigravity-cleaner/blob/main/docs/SAFETY.md';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
-      renderWorkbench();
+      const h1 = document.getElementById('heroTitle');
+      if (h1 && lang === 'zh') {
+        h1.innerHTML = '安全清理 <span class="nw">~/.gemini</span> <span class="nw">冗余空间，</span><br><span class="nw">绝不破坏</span> <span class="nw">SQLite 索引。</span>';
+      }
+      try { localStorage.setItem('agc_lang', lang); } catch {}
+      renderWorkbench(false);
+      requestAnimationFrame(positionRailThumb);
     }
 
-    function renderWorkbench() {
+    function renderWorkbench(animateCount = true) {
       const d = DEMO_DATA[profile];
       const t = I18N[lang];
       document.getElementById('profDesktop').classList.toggle('active', profile === 'desktop');
@@ -764,45 +1045,82 @@ chmod +x ./antigravity-cleaner
       document.getElementById('wbStatusText').textContent = profile === 'desktop' ? t.wb_ready : t.wb_cli_ready;
       document.getElementById('wbKeep').textContent = lang === 'zh' ? d.keepLabelZh : d.keepLabelEn;
       document.getElementById('bandKeepSize').textContent = d.keepSize;
-      document.getElementById('seg1').textContent = lang === 'zh' ? d.seg1Zh : d.seg1En;
-      document.getElementById('seg2').textContent = lang === 'zh' ? d.seg2Zh : d.seg2En;
 
-      const rowsEl = document.getElementById('demoRows');
-      rowsEl.innerHTML = d.rows.map(r => `
-        <div class="demo-row${cleaned ? ' dissolved' : ''}">
-          <div>
-            <div class="dr-title">${lang === 'zh' ? r.zh : r.en}<span class="dr-tag mono">${lang === 'zh' ? r.tagZh : r.tagEn}</span></div>
-            <div class="dr-path mono">${r.path}</div>
-          </div>
-          <div class="dr-sz mono">${r.sz}</div>
-        </div>
-      `).join('');
+      const selectedRows = d.rows.filter((_, idx) => checked[idx]);
+      const selMb = cleaned ? 0 : selectedRows.reduce((s, r) => s + r.mb, 0);
+      const totalMb = selMb + d.keepMb;
+      const orangePct = totalMb > 0 ? Math.min(72, (selMb / totalMb) * 100) : 0;
 
-      document.getElementById('wbSize').textContent = cleaned ? '0 B' : d.size;
+      if (animateCount) animateSizeTo(selMb);
+      else { displayedMb = selMb; document.getElementById('wbSize').textContent = fmtMb(selMb); }
+
       document.getElementById('wbSub').textContent = cleaned
         ? (lang === 'zh' ? '已安全移入回收站 · 范围内待清 0 项' : 'Moved safely to Recycle Bin · 0 remaining in scope')
-        : (lang === 'zh' ? '3 个分类 · 3 个已核验目标' : '3 categories · 3 verified targets');
-      document.getElementById('bandOrange').style.width = cleaned ? '0%' : d.orangePct;
-      document.getElementById('bandOrange').style.opacity = cleaned ? '0' : '1';
+        : (lang === 'zh'
+          ? `已选 ${selectedRows.length} 个分类 · 点击下方条目可自由勾选`
+          : `${selectedRows.length} categories selected · click any row to toggle`);
+
+      const bandOrange = document.getElementById('bandOrange');
+      bandOrange.style.width = selMb > 0 ? `${orangePct.toFixed(1)}%` : '0%';
+      bandOrange.style.opacity = selMb > 0 ? '1' : '0';
+
+      d.rows.forEach((r, idx) => {
+        const seg = document.getElementById(`seg${idx}`);
+        const w = (selMb > 0 && checked[idx]) ? (r.mb / selMb) * 100 : 0;
+        seg.style.width = `${w.toFixed(1)}%`;
+        seg.style.opacity = w > 0 ? '1' : '0';
+        seg.style.padding = w > 22 ? '0 8px' : '0';
+        seg.textContent = w > 22 ? (lang === 'zh' ? r.segZh : r.segEn) : '';
+      });
+
+      const rowsEl = document.getElementById('demoRows');
+      rowsEl.innerHTML = d.rows.map((r, idx) => {
+        const isOn = checked[idx];
+        const cls = cleaned && isOn ? 'demo-row dissolving' : (!isOn ? 'demo-row unchecked' : 'demo-row');
+        return `
+          <div class="${cls}" data-idx="${idx}" role="checkbox" aria-checked="${isOn}">
+            <div class="dr-left">
+              <span class="dr-chk">${isOn ? '✓' : ''}</span>
+              <div>
+                <div class="dr-title">${lang === 'zh' ? r.zh : r.en}<span class="dr-tag mono">${lang === 'zh' ? r.tagZh : r.tagEn}</span></div>
+                <div class="dr-path mono">${r.path}</div>
+              </div>
+            </div>
+            <div class="dr-sz mono">${fmtMb(r.mb)}</div>
+          </div>
+        `;
+      }).join('');
+
+      rowsEl.querySelectorAll('.demo-row').forEach(rowEl => {
+        rowEl.addEventListener('click', () => {
+          if (cleaned || isAnimating) return;
+          const idx = Number(rowEl.getAttribute('data-idx'));
+          checked[idx] = !checked[idx];
+          renderWorkbench(true);
+        });
+      });
 
       const vb = document.getElementById('verifiedBanner');
       vb.classList.toggle('show', cleaned);
       if (cleaned) {
+        const cleanedMb = d.rows.filter((_, i) => checked[i]).reduce((s, r) => s + r.mb, 0);
         document.getElementById('vbTitle').textContent = lang === 'zh'
-          ? `✓ 清理复核通过 · ${d.size} 已安全移入回收站`
-          : `✓ Cleanup verified · ${d.size} moved to Recycle Bin`;
+          ? `✓ 清理复核通过 · ${fmtMb(cleanedMb)} 已安全移入回收站`
+          : `✓ Cleanup verified · ${fmtMb(cleanedMb)} moved to Recycle Bin`;
         document.getElementById('vbSub').textContent = lang === 'zh'
-          ? 'SQLite + Protobuf 索引已单事务同步 · 目标残留 0/3 · 受保护会话与工作区零变动'
-          : 'SQLite + Protobuf synced in single transaction · Remaining targets 0/3 · Protected chats untouched';
+          ? `SQLite + Protobuf 索引已单事务同步 · 目标残留 0/${selectedRows.length} · 受保护会话与工作区零变动`
+          : `SQLite + Protobuf synced in single transaction · Remaining targets 0/${selectedRows.length} · Protected chats untouched`;
       }
 
       const runBtn = document.getElementById('runDemoBtn');
-      runBtn.disabled = cleaned;
-      runBtn.style.opacity = cleaned ? '0.55' : '1';
-      runBtn.textContent = cleaned ? t.btn_done : t.btn_clean;
+      runBtn.disabled = cleaned || isAnimating || selectedRows.length === 0;
+      runBtn.textContent = cleaned
+        ? t.btn_done
+        : (lang === 'zh' ? `检查并清理 · ${selectedRows.length} 项` : `Review & Clean · ${selectedRows.length}`);
     }
 
-    function launchParticles() {
+    function launchDissolveParticles(targetIndices) {
+      if (prefersReducedMotion) return;
       const stage = document.getElementById('wbStage');
       const canvas = document.getElementById('particleCanvas');
       const rect = stage.getBoundingClientRect();
@@ -812,28 +1130,36 @@ chmod +x ./antigravity-cleaner
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
 
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const inkHex = isLight ? '#111113' : '#F2F2F4';
-      const accentHex = isLight ? '#FF5A1F' : '#FF6B35';
+      const isLight = theme === 'light';
+      const palette = isLight
+        ? ['#1D4ED8', '#2563EB', '#3B82F6', '#60A5FA', '#93C5FD']
+        : ['#3B8AF6', '#60A8FF', '#8CC5FF', '#BAE0FF', '#E2E8F0'];
+
       const particles = [];
       const rowEls = stage.querySelectorAll('.demo-row');
 
-      rowEls.forEach((row, rIdx) => {
+      targetIndices.forEach((idx, order) => {
+        const row = rowEls[idx];
+        if (!row) return;
         const rr = row.getBoundingClientRect();
         const top = rr.top - rect.top;
-        const h = rr.height || 54;
+        const h = rr.height || 58;
         const w = rr.width || rect.width;
-        for (let i = 0; i < 82; i++) {
+        for (let i = 0; i < 92; i++) {
+          const xNorm = Math.random();
+          const x = 36 + xNorm * (w - 52);
+          const y = top + 10 + Math.random() * (h - 20);
           particles.push({
-            x: 12 + Math.random() * (w - 24),
-            y: top + 10 + Math.random() * (h - 18),
-            vx: (Math.random() - 0.35) * 1.3,
-            vy: -(0.7 + Math.random() * 2.1),
-            size: 2 + Math.random() * 2.8,
-            color: Math.random() < 0.52 ? accentHex : inkHex,
-            delay: rIdx * 5 + Math.random() * 6,
+            x, y,
+            vx: 0.35 + (Math.random() - 0.25) * 1.4,
+            vy: -(0.6 + Math.random() * 1.9),
+            ax: (Math.random() - 0.35) * 0.025,
+            ay: -(0.032 + Math.random() * 0.03),
+            size: 2.0 + Math.random() * 3.0,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            delay: order * 6 + xNorm * 9 + Math.random() * 3,
             life: 0,
-            maxLife: 34 + Math.random() * 22
+            maxLife: 38 + Math.random() * 26
           });
         }
       });
@@ -848,48 +1174,68 @@ chmod +x ./antigravity-cleaner
           p.life++;
           if (p.life >= p.maxLife) continue;
           alive = true;
+          p.vx += p.ax;
+          p.vy += p.ay;
           p.x += p.vx;
           p.y += p.vy;
-          p.vy -= 0.03;
-          const alpha = Math.max(0, 1 - p.life / p.maxLife);
-          ctx.globalAlpha = alpha * 0.92;
+          const ratio = p.life / p.maxLife;
+          const alpha = Math.pow(1 - ratio, 1.35) * 0.94;
+          const sz = p.size * (1 - ratio * 0.38);
+          ctx.globalAlpha = alpha;
           ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
+          ctx.fillRect(p.x, p.y, sz, sz);
         }
         ctx.globalAlpha = 1;
         frame++;
-        if (alive && frame < 110) {
-          animId = requestAnimationFrame(tick);
-        } else {
-          ctx.clearRect(0, 0, rect.width, rect.height);
-        }
+        if (alive && frame < 130) animId = requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, rect.width, rect.height);
       }
       animId = requestAnimationFrame(tick);
     }
 
     document.getElementById('runDemoBtn').addEventListener('click', () => {
-      if (cleaned) return;
-      launchParticles();
-      const rows = document.querySelectorAll('.demo-row');
-      rows.forEach((r, idx) => setTimeout(() => r.classList.add('dissolved'), idx * 80));
-      setTimeout(() => { cleaned = true; renderWorkbench(); }, 280);
+      if (cleaned || isAnimating) return;
+      const targets = checked.map((v, i) => v ? i : -1).filter(i => i >= 0);
+      if (!targets.length) return;
+      isAnimating = true;
+      document.getElementById('runDemoBtn').disabled = true;
+      launchDissolveParticles(targets);
+      const rowEls = document.querySelectorAll('.demo-row');
+      targets.forEach((idx, order) => {
+        setTimeout(() => rowEls[idx]?.classList.add('dissolving'), prefersReducedMotion ? 0 : order * 95);
+      });
+      setTimeout(() => {
+        cleaned = true;
+        isAnimating = false;
+        renderWorkbench(true);
+      }, prefersReducedMotion ? 20 : targets.length * 95 + 240);
     });
+
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       cleaned = false;
-      renderWorkbench();
+      isAnimating = false;
+      checked = [true, true, true];
+      renderWorkbench(true);
     });
-    document.getElementById('profDesktop').addEventListener('click', () => { profile = 'desktop'; cleaned = false; renderWorkbench(); });
-    document.getElementById('profCli').addEventListener('click', () => { profile = 'cli'; cleaned = false; renderWorkbench(); });
+
+    document.getElementById('profDesktop').addEventListener('click', () => {
+      profile = 'desktop'; cleaned = false; isAnimating = false; checked = [true, true, true];
+      renderWorkbench(true);
+      positionRailThumb();
+    });
+    document.getElementById('profCli').addEventListener('click', () => {
+      profile = 'cli'; cleaned = false; isAnimating = false; checked = [true, true, true];
+      renderWorkbench(true);
+      positionRailThumb();
+    });
+    window.addEventListener('resize', positionRailThumb);
 
     document.getElementById('langBtn').addEventListener('click', () => {
       lang = lang === 'en' ? 'zh' : 'en';
       applyLang();
     });
     document.getElementById('themeBtn').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀' : '☾';
+      applyTheme(theme === 'dark' ? 'light' : 'dark');
     });
 
     function renderCli() {
@@ -908,7 +1254,64 @@ chmod +x ./antigravity-cleaner
       } catch {}
     });
 
-    // Hydrate direct asset download URLs from latest GitHub Release (graceful fallback)
+    // OS-aware download card highlight
+    if (/linux/i.test(navigator.userAgent)) {
+      document.getElementById('dlWinStandalone').classList.remove('featured');
+      document.getElementById('dlLinux64').classList.add('featured');
+    }
+
+    // Subtle Hero 3D tilt on desktop pointer hover
+    const tiltEl = document.getElementById('heroTilt');
+    if (tiltEl && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      tiltEl.addEventListener('mousemove', e => {
+        const r = tiltEl.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        tiltEl.style.transform = `rotateX(${(-ny * 3.2).toFixed(2)}deg) rotateY(${(nx * 4.0).toFixed(2)}deg) translateY(-2px)`;
+      });
+      tiltEl.addEventListener('mouseleave', () => { tiltEl.style.transform = ''; });
+    }
+
+    // Atmospheric zero-gravity floating micro-pixels (sparse, ultra-calm)
+    if (!prefersReducedMotion) {
+      const ac = document.getElementById('ambientCanvas');
+      const actx = ac.getContext('2d');
+      let aw = 0, ah = 0;
+      function resizeAmbient() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        aw = window.innerWidth; ah = window.innerHeight;
+        ac.width = Math.floor(aw * dpr); ac.height = Math.floor(ah * dpr);
+        actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeAmbient();
+      window.addEventListener('resize', resizeAmbient);
+      const specks = Array.from({ length: 22 }, () => ({
+        x: Math.random() * aw,
+        y: Math.random() * ah,
+        vy: 0.16 + Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.08,
+        sz: 1.8 + Math.random() * 2.2,
+        a: 0.10 + Math.random() * 0.18
+      }));
+      function tickAmbient() {
+        actx.clearRect(0, 0, aw, ah);
+        const col = theme === 'light' ? '37, 99, 235' : '96, 168, 255';
+        for (const s of specks) {
+          s.y -= s.vy; s.x += s.vx;
+          if (s.y < -10) { s.y = ah + 10; s.x = Math.random() * aw; }
+          if (s.x < -10) s.x = aw + 10;
+          if (s.x > aw + 10) s.x = -10;
+          actx.fillStyle = `rgba(${col}, ${s.a})`;
+          actx.fillRect(s.x, s.y, s.sz, s.sz);
+        }
+        requestAnimationFrame(tickAmbient);
+      }
+      requestAnimationFrame(tickAmbient);
+    }
+
+    // All sections remain immediately visible (no opacity:0 scroll trap)
+
+    // Hydrate direct asset download URLs from latest GitHub Release
     fetch('https://api.github.com/repos/confizhou666/antigravity-cleaner/releases/latest')
       .then(r => r.ok ? r.json() : null)
       .then(rel => {
@@ -932,6 +1335,7 @@ chmod +x ./antigravity-cleaner
       })
       .catch(() => {});
 
+    applyTheme(theme);
     applyLang();
     renderCli();
   </script>
