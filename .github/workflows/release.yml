@@ -57,24 +57,25 @@ jobs:
           & .\stage-standalone\AntigravityCleaner.exe --version | Out-Host
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          $iscc = @(
-            'C:\Program Files (x86)\Inno Setup 7\ISCC.exe',
-            'C:\Program Files\Inno Setup 7\ISCC.exe',
-            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
-            'C:\Program Files\Inno Setup 6\ISCC.exe'
-          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
-          $needInno = $true
-          if ($iscc) {
-            $iv = (Get-Item $iscc).VersionInfo.FileVersionRaw
-            $zhIsl = Join-Path (Split-Path $iscc) 'Languages\ChineseSimplified.isl'
-            if ($iv -ge [version]'6.6.0.0' -and (Test-Path $zhIsl)) { $needInno = $false }
+          $innoDir = Join-Path (Resolve-Path .).Path 'stage-inno'
+          $innoExe = Join-Path $innoDir 'innosetup-7.1.1-x64.exe'
+          $innoCompiler = Join-Path $innoDir 'compiler\ISCC.exe'
+          New-Item -ItemType Directory -Path $innoDir -Force | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $innoExe
+          $innoHash = (Get-FileHash $innoExe -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($innoHash -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') {
+            throw "Unexpected Inno Setup 7.1.1 SHA-256: $innoHash"
           }
-          if ($needInno) {
-            choco upgrade innosetup -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $innoProc = Start-Process -FilePath $innoExe -ArgumentList @(
+            '/PORTABLE=1', '/CURRENTUSER', '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/NOICONS',
+            ('/DIR=' + (Join-Path $innoDir 'compiler'))
+          ) -PassThru -Wait
+          if ($innoProc.ExitCode -ne 0 -or -not (Test-Path $innoCompiler)) {
+            throw "Inno Setup 7.1.1 portable install failed (rc=$($innoProc.ExitCode))"
           }
 
           & .\src\Installer\build.ps1 `
+            -Compiler $innoCompiler `
             -AppExe (Resolve-Path .\stage-standalone\AntigravityCleaner.exe).Path `
             -OutDir (Resolve-Path .\dist).Path `
             -AlsoPortableZip
