@@ -48,8 +48,8 @@
 
 ## 30 秒上手
 
-1. 从 [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) 下载 `AntigravityCleaner-<版本>-win-x64-standalone.zip`（免装 .NET）。
-2. 解压到任意可写目录后双击 `AntigravityCleaner.exe`。**首次扫描只读**：不删文件、不装计划任务，只告诉你每一类各占多少空间（如果本机同时装了桌面版与 AGY CLI，可在顶栏一键切换）。
+1. 从 [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) 下载 **`AntigravityCleaner-<版本>-Setup.exe`**（推荐，一键安装到当前用户目录，免装 .NET），或下载便携版 **`AntigravityCleaner-<版本>-win-x64-standalone.zip`** 解压到任意可写目录。
+2. 打开 **Antigravity Cleaner**。**首次扫描只读**：不删文件、不装计划任务，只告诉你每一类各占多少空间（如果本机同时装了桌面版与 AGY CLI，可在顶栏一键切换）。
 3. 想清理？先正常退出 Antigravity，点 **检查清单** 确认即可。文件全部移入回收站。
 
 习惯命令行或使用 Linux？直接看 [下载与命令行](#下载与命令行)。
@@ -86,7 +86,8 @@
 
 | 平台与版本 | 发布包 | 环境要求 |
 | --- | --- | --- |
-| **Windows x64（免装环境独立版）** | `AntigravityCleaner-<版本>-win-x64-standalone.zip` | 无需安装 .NET（自包含界面 + CLI） |
+| **Windows x64（一键安装版，推荐）** | `AntigravityCleaner-<版本>-Setup.exe` | 无需安装 .NET（当前用户免管理员安装，约 60 MB） |
+| **Windows x64（免装环境便携版）** | `AntigravityCleaner-<版本>-win-x64-standalone.zip` | 无需安装 .NET（自包含界面 + CLI，约 61 MB） |
 | **Windows x64（精简版，约 1.6 MB）** | `AntigravityCleaner-<版本>-win-x64.zip` | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
 | **Linux x64（单文件 CLI）** | `antigravity-cleaner-<版本>-linux-x64.tar.gz` | 无需安装 .NET（独立单文件） |
 | **Linux arm64（单文件 CLI）** | `antigravity-cleaner-<版本>-linux-arm64.tar.gz` | 无需安装 .NET（独立单文件） |
@@ -94,16 +95,17 @@
 ### Windows 命令行
 
 ```powershell
-# 桌面版 / AGY CLI 只读 JSON 预览
-.\AntigravityCleaner.exe --dry-run --json
-.\AntigravityCleaner.exe --profile cli --dry-run --json
+# 桌面版 / AGY CLI 只读 JSON 预览（PowerShell 下加 | Out-Host 同步等待）
+.\AntigravityCleaner.exe --dry-run --json | Out-Host
+.\AntigravityCleaner.exe --profile cli --dry-run --json | Out-Host
 
 # 执行清理（默认移入系统回收站）
-.\AntigravityCleaner.exe --profile cli --apply
+.\AntigravityCleaner.exe --profile cli --apply | Out-Host
 
-# 只读审计与内置隔离自检
-.\AntigravityCleaner.exe --audit
-.\AntigravityCleaner.exe --self-test
+# 只读审计、中英帮助（--lang zh|en）与内置隔离自检
+.\AntigravityCleaner.exe --audit | Out-Host
+.\AntigravityCleaner.exe --help | Out-Host
+.\AntigravityCleaner.exe --self-test | Out-Host
 ```
 
 ### Linux（`x64` / `arm64` 单文件 CLI）
@@ -125,7 +127,7 @@ chmod +x ./antigravity-cleaner
 
 ```powershell
 # Windows
-Get-FileHash .\AntigravityCleaner-*-win-x64*.zip -Algorithm SHA256
+Get-FileHash .\AntigravityCleaner-*-Setup.exe, .\AntigravityCleaner-*-win-x64*.zip -Algorithm SHA256
 ```
 
 ```bash

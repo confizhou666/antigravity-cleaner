@@ -1,4 +1,4 @@
-# Antigravity Cleaner 3.9.0 Test & Verification Runbook
+# Antigravity Cleaner 1.0.0 Test & Verification Runbook
 
 > Language: **English** · [简体中文](TEST_VERIFICATION_RUNBOOK.zh-CN.md)
 

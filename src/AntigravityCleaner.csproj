@@ -11,9 +11,14 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <AssemblyName>AntigravityCleaner</AssemblyName>
     <RootNamespace>AntigravityCleaner</RootNamespace>
-    <Version>3.9.0</Version>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>Antigravity Cleaner</AssemblyTitle>
     <Product>Antigravity Cleaner</Product>
-    <Description>Antigravity (反重力) 原生安全垃圾清理工具</Description>
+    <Company>confizhou666</Company>
+    <Authors>confizhou666</Authors>
+    <Copyright>Copyright (c) 2026 confizhou666</Copyright>
+    <Description>Safe local storage cleaner for Google Antigravity Desktop and AGY CLI</Description>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

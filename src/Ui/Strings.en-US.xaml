@@ -554,4 +554,6 @@
     <sys:String x:Key="Str.Core.HubLimit">Secondary index too large</sys:String>
     <sys:String x:Key="Str.Core.HubId">Invalid secondary index ID</sys:String>
     <sys:String x:Key="Str.Core.HubField">Unknown secondary index field</sys:String>
+    <sys:String x:Key="Str.ReadOnlyDirTitle">App folder is read-only</sys:String>
+    <sys:String x:Key="Str.ReadOnlyDirHint">Settings, keep list and index backups can’t be saved here. Move the app to a writable folder first.</sys:String>
 </ResourceDictionary>

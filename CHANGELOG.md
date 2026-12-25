@@ -2,7 +2,16 @@
 
 > Language: **English** · [简体中文](CHANGELOG.zh-CN.md)
 
-## 3.9.0
+## 1.0.0
+
+First stable public release (consolidating and renumbering the pre-1.0 internal `3.6.2–3.9.0` series into a clean SemVer `1.0.0` baseline).
+
+- **Windows per-user Setup installer (`AntigravityCleaner-1.0.0-Setup.exe`)**: One-click Inno Setup installer with bundled .NET 10 runtime (~60 MB), automatic Windows UI language detection (`zh-CN` / `en-US`), writable-directory validation, `AppMutex` protection against interrupting active cleanups, crisp 256px v3 wizard artwork, Start Menu integration, and clean uninstall that preserves `keep_ids.txt`, settings, logs, and index backups while removing only its own scheduled task.
+- **Compressed standalone single-file portable build (~63 MB)**: Enabled single-file bundle compression (`EnableCompressionInSingleFile=true`), complete Windows PE file metadata (`Copyright`, `Company`, `Product`), bilingual root `README.md` + `docs/QUICKSTART*.md`, and accurate self-contained runtime disclosures in `THIRD_PARTY_NOTICES.md`.
+- **Bilingual CLI (`--lang en|zh`) & GUI version polish**: CLI `--help`, usage errors, confirmation prompts, and scan summaries now follow the OS language automatically (overridable via `--lang en|zh`). Added a subtle dynamic `v1.0.0` version indicator to the WPF title bar and a non-blocking startup warning if launched from a read-only folder.
+- **Refined brand & Slate-Sapphire landing site**: Shipped the silky v3 Antigravity spectrum dissolve logo (7-layer `app.ico` including `128×128`), Slate-Obsidian + Antigravity Sapphire interactive GitHub Pages site with one-click installer/portable download cards, and unified bilingual documentation.
+
+## 3.9.0 (pre-1.0)
 
 - **Dual-Ink surface craft & precision Desktop / AGY CLI rail switcher**: Kept the cardless Dual-Ink layout while replacing the old title-bar switch with a recessed rail, elevated thumb, 5px signal-orange active dot, and `Monitor` / `Terminal` vector icons. Upgraded the dark surface to an anodized obsidian aluminum sheen and the light surface to a warm architectural paper tone, refined the recessed proportional storage bar, added a 2px signal-orange left rail for recently removed groups, subtle row dividers, and a `Ctrl+F` search keycap.
 - **Open-source landing site & visual refresh**: Launched the interactive GitHub Pages website (featuring live `EN / 中文`, Dark / Light toggles, and an in-browser in-place particle dissolve playground), bespoke vector logo, studio dark + light showcase graphics, and bilingual documentation.

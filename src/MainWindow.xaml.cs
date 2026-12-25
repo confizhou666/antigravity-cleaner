@@ -109,6 +109,7 @@ public partial class MainWindow : Window
         ThemeManager.ApplyTheme(_prefs.IsDarkTheme);
 
         InitializeComponent();
+        AppVersionText.Text = "v" + CliRunner.AppVersion;
         if (cliEngineOverride == null && !Directory.Exists(_cliEngine.AgyDir))
             ProfileSwitch.Visibility = Visibility.Collapsed;
         else
@@ -206,6 +207,11 @@ public partial class MainWindow : Window
             StartObservation();
             _processPollTimer.Start();
             await Task.WhenAll(RefreshTaskStatusAsync(), RunScanAsync());
+            if (!_cleanupWindowClosed && !await Task.Run(() => _engine.IsSelfDirWritable())
+                && ToastBanner.Visibility != Visibility.Visible)
+            {
+                ShowToast(Get("ReadOnlyDirTitle"), Get("ReadOnlyDirHint"));
+            }
             if (!_cleanupWindowClosed && ProfileSwitch.Visibility == Visibility.Visible)
                 _cliPrewarmTask = PrewarmCliAsync();
         };

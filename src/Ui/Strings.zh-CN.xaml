@@ -554,4 +554,6 @@
     <sys:String x:Key="Str.Core.HubLimit">辅助索引过大</sys:String>
     <sys:String x:Key="Str.Core.HubId">辅助索引 ID 异常</sys:String>
     <sys:String x:Key="Str.Core.HubField">未知辅助索引字段</sys:String>
+    <sys:String x:Key="Str.ReadOnlyDirTitle">程序目录不可写</sys:String>
+    <sys:String x:Key="Str.ReadOnlyDirHint">设置、保护名单与索引备份无法保存在当前目录，请移至可写文件夹后再清理。</sys:String>
 </ResourceDictionary>

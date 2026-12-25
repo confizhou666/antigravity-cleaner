@@ -1,4 +1,4 @@
-# Antigravity Cleaner 3.9.0
+# Antigravity Cleaner 1.0.0
 
 > Language: **English** · [简体中文](QUICKSTART.zh-CN.md)
 
@@ -8,7 +8,9 @@ Safe local storage cleanup for **Google Antigravity Desktop** and **AGY CLI**. I
 
 ## 1. First Launch (Read-Only by Default)
 
-Unzip the release archive to any writable folder and launch `AntigravityCleaner.exe`. The first scan is **strictly read-only**: it deletes nothing and installs no scheduled task.
+Install via `AntigravityCleaner-1.0.0-Setup.exe` (recommended — installs per-user into `%LOCALAPPDATA%\Programs\Antigravity Cleaner`, no .NET install needed), or unzip the release archive to any writable folder (do not extract into `Program Files`) and launch `AntigravityCleaner.exe`. The first scan is **strictly read-only**: it deletes nothing and installs no scheduled task.
+
+- **Migrating from an older portable copy**: Copy your previous `keep_ids.txt` into the new folder to preserve manual keep rules; if Auto-Clean was enabled before, click **Auto-Clean → Use this copy** to update the task path.
 
 - **Desktop / AGY CLI switcher**: When both clients are detected locally, the title bar shows a `Desktop / AGY CLI` rail switcher. Manual cleanup always operates only on the active client profile.
 - **Selected size**: Shows the estimated volume currently checked for cleanup — not already freed disk space. Left-side checkboxes define the cleanup scope; right-side search and category filters only filter the display (hidden checked items remain in scope).
@@ -49,18 +51,21 @@ Click **Auto-Clean** in the UI to toggle the native Windows Scheduled Task (`Ant
 
 ## 5. CLI Quick Reference
 
+> In Windows PowerShell, pipe GUI-subsystem CLI commands to `| Out-Host` (or `| Out-String`) so PowerShell waits synchronously for completion and sets `$LASTEXITCODE`. Pass `--lang en` or `--lang zh` to override the automatic OS language detection.
+
 ```powershell
 # Read-only JSON preview (Desktop default, or AGY CLI)
-.\AntigravityCleaner.exe --dry-run --json
-.\AntigravityCleaner.exe --profile cli --dry-run --json
+.\AntigravityCleaner.exe --dry-run --json | Out-Host
+.\AntigravityCleaner.exe --profile cli --dry-run --json | Out-Host
 
 # Execute cleanup (Recycle Bin by default)
-.\AntigravityCleaner.exe --profile cli --apply
+.\AntigravityCleaner.exe --profile cli --apply | Out-Host
 
-# Read-only integrity audit, interruption check, or version
-.\AntigravityCleaner.exe --audit
-.\AntigravityCleaner.exe --inspect-interrupted
-.\AntigravityCleaner.exe --version
+# Read-only integrity audit, interruption check, help, or version
+.\AntigravityCleaner.exe --audit | Out-Host
+.\AntigravityCleaner.exe --inspect-interrupted | Out-Host
+.\AntigravityCleaner.exe --help --lang en | Out-Host
+.\AntigravityCleaner.exe --version | Out-Host
 ```
 
 ```bash

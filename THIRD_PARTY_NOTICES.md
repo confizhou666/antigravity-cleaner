@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Antigravity Cleaner 3.9.0 uses the following third-party components. The application relies on native Windows UI fonts (`Segoe UI Variable`, `Segoe UI`, `Microsoft YaHei UI`, `Cascadia Mono`, `Consolas`) and bundles no third-party font binaries. Antigravity Cleaner's own source code is licensed under the MIT License (see `LICENSE`).
+Antigravity Cleaner 1.0.0 uses the following third-party components. The application relies on native Windows UI fonts (`Segoe UI Variable`, `Segoe UI`, `Microsoft YaHei UI`, `Cascadia Mono`, `Consolas`) and bundles no third-party font binaries. Antigravity Cleaner's own source code is licensed under the MIT License (see `LICENSE`).
 
 ---
 
@@ -294,4 +294,4 @@ Copyright 2014-2024 SourceGear, LLC. Apache License, Version 2.0.
 
 The upstream SQLite engine is dedicated to the public domain; its separate SQLitePCLRaw packages are covered by the Apache-2.0 notice above. See https://www.sqlite.org/copyright.html .
 
-The .NET host uses the MIT license (Copyright (c) .NET Foundation and Contributors). The full MIT grant, conditions and warranty disclaimer reproduced in section 2 apply. See https://github.com/dotnet/runtime/blob/main/LICENSE.TXT . Microsoft.NET.ILLink.Tasks is a Microsoft MIT-licensed build-time dependency, not a standalone application component. Windows and the .NET Desktop Runtime are platform prerequisites, not bundled installers. Antigravity Cleaner's own source code is licensed separately under the MIT License (see `LICENSE`).
+The .NET runtime, WPF libraries, and .NET single-file host use the MIT license (Copyright (c) .NET Foundation and Contributors). The full MIT grant, conditions and warranty disclaimer reproduced in section 2 apply. See https://github.com/dotnet/runtime/blob/main/LICENSE.TXT and https://github.com/dotnet/wpf/blob/main/LICENSE.TXT . Compact Windows builds (`-win-x64.zip`) rely on a separately installed .NET Desktop Runtime; self-contained distributions (`-Setup.exe`, `-win-x64-standalone.zip`, and Linux single-file CLIs) bundle the MIT-licensed .NET Runtime (and WPF runtime on Windows) inside the single-file executable. Microsoft.NET.ILLink.Tasks is a Microsoft MIT-licensed build-time dependency, not a standalone application component. Antigravity Cleaner's own source code is licensed separately under the MIT License (see `LICENSE`).

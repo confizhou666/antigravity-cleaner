@@ -317,7 +317,7 @@
       display: flex; gap: 3px; margin-bottom: 18px; overflow: hidden;
     }
     .band-orange {
-      height: 100%; display: flex; gap: 2px;
+      height: 100%; display: flex; gap: 2px; min-width: 0; flex-shrink: 1;
       transition: width 0.58s cubic-bezier(.22, 1, .36, 1), opacity 0.35s ease;
       overflow: hidden;
     }
@@ -332,10 +332,10 @@
     .bo-seg.s2 { background-color: var(--app-reclaim-2); }
     .bo-seg.s3 { background-color: var(--app-reclaim-3); color: #071120; }
     .band-keep {
-      flex: 1; height: 100%; border-radius: 3px; border: 1px solid var(--hairline);
+      flex: 1 0 auto; min-width: 148px; height: 100%; border-radius: 3px; border: 1px solid var(--hairline);
       background: repeating-linear-gradient(-45deg, var(--hatch-a), var(--hatch-a) 5px, var(--hatch-b) 5px, var(--hatch-b) 6.5px);
-      padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; font-weight: 600; color: var(--ink);
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden;
     }
 
     .wb-stage { position: relative; min-height: 214px; }
@@ -368,7 +368,7 @@
       font-size: 11.5px; padding: 1px 7px; border-radius: 4px;
       background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
     }
-    .dr-path { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; word-break: break-all; }
+    .dr-path { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; overflow-wrap: anywhere; word-break: normal; }
     .dr-sz { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .verified-banner {
@@ -441,7 +441,8 @@
     .dl-card.featured .dl-rec { display: inline-block; }
     .dl-name { font-size: 14.5px; font-weight: 650; }
     .dl-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
-    .dl-file { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; word-break: break-all; }
+    .dl-file { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; overflow-wrap: anywhere; word-break: normal; }
+    .dl-sec-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .cli-box {
       border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-solid);
@@ -460,7 +461,7 @@
     .cli-tab.active { color: var(--ink); border-color: var(--hairline-strong); background: var(--surface-solid); font-weight: 600; }
     .cli-pre {
       padding: 18px 20px; font-size: 12.5px; line-height: 1.7; color: var(--ink);
-      overflow-x: auto; white-space: pre;
+      overflow-x: auto; white-space: pre; scrollbar-width: thin;
     }
 
     /* Verification Strip */
@@ -498,18 +499,27 @@
     }
     @media (max-width: 600px) {
       .container { padding: 0 16px; }
-      .nav-actions .btn-primary, .brand .ver { display: none; }
+      .nav-actions .btn-primary { display: none; }
+      .brand .ver { font-size: 11px; padding: 1px 6px; }
       .hero { padding: 34px 0 40px; }
       .section { padding: 48px 0; }
       .wb-body, .wb-bar, .wb-foot { padding-left: 16px; padding-right: 16px; }
       .wb-metrics { grid-template-columns: 1fr; }
       .wb-keep-box { border-left: none; border-top: 1px solid var(--hairline); padding-left: 0; padding-top: 12px; }
+      .band-keep { min-width: 84px; padding: 0 9px; font-size: 11.5px; justify-content: center; gap: 4px; }
+      .band-keep-lbl { display: none; }
+      .band-keep::before { content: "🔒"; font-size: 11px; }
       .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .tel-item + .tel-item { padding-left: 10px; }
       .tel-val { font-size: 20px; }
       .verify-grid { grid-template-columns: 1fr; }
       .v-cell + .v-cell { border-left: none; border-top: 1px solid var(--hairline); }
-      .dl-card { flex-direction: column; align-items: flex-start; }
+      .dl-sec-links { gap: 8px; }
+      .dl-sec-links .btn-secondary { height: 34px; padding: 0 10px; font-size: 11.5px; }
+      .dl-card { flex-direction: column; align-items: stretch; padding: 16px 16px; }
+      .dl-card .btn-primary, .dl-card .btn-secondary { width: 100%; justify-content: center; }
+      .dl-file { font-size: 11px; }
+      .cli-pre { font-size: 11.5px; padding: 14px 14px; }
     }
   </style>
 </head>
@@ -578,7 +588,7 @@
           <rect class="px-b px-3" x="223" y="189" width="7.5" height="7.5" rx="1.5" fill="#92CCFF"/>
         </svg>
         <span>Antigravity Cleaner</span>
-        <span class="ver mono" id="navVer">v3.9.0</span>
+        <span class="ver mono" id="navVer">v1.0.0</span>
       </a>
       <nav class="nav-links">
         <a href="#playground" data-i18n="nav_demo">Interactive Demo</a>
@@ -675,7 +685,7 @@
                 <div class="bo-seg s3" id="seg2" style="width:12%;"></div>
               </div>
               <div class="band-keep">
-                <span data-i18n="band_keep">🔒 Keep · Protected</span>
+                <span class="band-keep-lbl" data-i18n="band_keep">🔒 Keep · Protected</span>
                 <span class="mono" id="bandKeepSize">612 MB</span>
               </div>
             </div>
@@ -737,26 +747,29 @@
         <div class="sec-head">
           <div>
             <div class="sec-kicker mono" data-i18n="dl_kicker">TRANSPARENT GITHUB ACTIONS RELEASES</div>
-            <h2 data-i18n="dl_title">Download single-file binaries for Windows &amp; Linux.</h2>
-            <p class="sec-desc" data-i18n="dl_desc">Compiled cleanly from public source with unified SHA256SUMS.txt. Zero telemetry, zero installer bloat.</p>
+            <h2 data-i18n="dl_title">Download Windows installer, portable ZIP, or Linux CLI.</h2>
+            <p class="sec-desc" data-i18n="dl_desc">Compiled cleanly from public source with unified SHA256SUMS.txt. Zero telemetry, zero adware.</p>
           </div>
-          <a class="btn-secondary mono" id="sumsLink" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest" target="_blank" rel="noopener">SHA256SUMS.txt →</a>
+          <div class="dl-sec-links">
+            <a class="btn-secondary mono" id="dlWinCompact" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest" target="_blank" rel="noopener" data-i18n="dl_compact_link">Compact ZIP (~1.6 MB) →</a>
+            <a class="btn-secondary mono" id="sumsLink" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest" target="_blank" rel="noopener">SHA256SUMS.txt →</a>
+          </div>
         </div>
 
         <div class="dl-grid">
-          <a class="dl-card featured" id="dlWinStandalone" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
+          <a class="dl-card featured" id="dlWinSetup" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
             <div>
-              <div class="dl-name"><span data-i18n="dl_w1_t">Windows x64 · Standalone</span><span class="dl-rec mono" data-i18n="dl_rec">RECOMMENDED</span></div>
-              <div class="dl-sub" data-i18n="dl_w1_d">Self-contained WPF GUI + CLI · No .NET install required</div>
-              <div class="dl-file mono" id="fWinStandalone">AntigravityCleaner-3.9.0-win-x64-standalone.zip</div>
+              <div class="dl-name"><span data-i18n="dl_w0_t">Windows x64 · Installer</span><span class="dl-rec mono" data-i18n="dl_rec">RECOMMENDED</span></div>
+              <div class="dl-sub" data-i18n="dl_w0_d">Per-user Setup · Start Menu · No .NET install required</div>
+              <div class="dl-file mono" id="fWinSetup">AntigravityCleaner-1.0.0-Setup.exe</div>
             </div>
             <span class="btn-primary" data-i18n="dl_btn">Download</span>
           </a>
-          <a class="dl-card" id="dlWinCompact" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
+          <a class="dl-card" id="dlWinStandalone" href="https://github.com/confizhou666/antigravity-cleaner/releases/latest">
             <div>
-              <div class="dl-name" data-i18n="dl_w2_t">Windows x64 · Compact (~1.6 MB)</div>
-              <div class="dl-sub" data-i18n="dl_w2_d">Requires .NET 10 Desktop Runtime (x64)</div>
-              <div class="dl-file mono" id="fWinCompact">AntigravityCleaner-3.9.0-win-x64.zip</div>
+              <div class="dl-name" data-i18n="dl_w1_t">Windows x64 · Portable ZIP</div>
+              <div class="dl-sub" data-i18n="dl_w1_d">Self-contained WPF GUI + CLI · Unzip &amp; run, no .NET needed</div>
+              <div class="dl-file mono" id="fWinStandalone">AntigravityCleaner-1.0.0-win-x64-standalone.zip</div>
             </div>
             <span class="btn-secondary" data-i18n="dl_btn">Download</span>
           </a>
@@ -764,7 +777,7 @@
             <div>
               <div class="dl-name"><span>Linux x64 · Single-File CLI</span><span class="dl-rec mono" data-i18n="dl_rec">RECOMMENDED</span></div>
               <div class="dl-sub" data-i18n="dl_l1_d">Self-contained binary · FreeDesktop Trash 1.0 + systemd --user</div>
-              <div class="dl-file mono" id="fLinux64">antigravity-cleaner-3.9.0-linux-x64.tar.gz</div>
+              <div class="dl-file mono" id="fLinux64">antigravity-cleaner-1.0.0-linux-x64.tar.gz</div>
             </div>
             <span class="btn-secondary" data-i18n="dl_btn">Download</span>
           </a>
@@ -772,7 +785,7 @@
             <div>
               <div class="dl-name">Linux arm64 · Single-File CLI</div>
               <div class="dl-sub" data-i18n="dl_l2_d">ARM64 servers &amp; SBCs · Architecture-accurate O_NOFOLLOW</div>
-              <div class="dl-file mono" id="fLinuxArm">antigravity-cleaner-3.9.0-linux-arm64.tar.gz</div>
+              <div class="dl-file mono" id="fLinuxArm">antigravity-cleaner-1.0.0-linux-arm64.tar.gz</div>
             </div>
             <span class="btn-secondary" data-i18n="dl_btn">Download</span>
           </a>
@@ -865,11 +878,12 @@
         sk2_t: 'User work artifacts', sk2_d: 'Non-empty worktrees, .user_uploaded, scratch (opt-in only), unknown files in brain/, conversations_precompact.',
         sk3_t: 'Pinned, starred, archived & keep_ids.txt', sk3_d: 'Explicit protection metadata plus your local allowlist, visible with exact reasons in the Keep tab.',
         sk4_t: 'Symlinks, NTFS junctions & hardlinks', sk4_d: 'Strict allowlisted subdirectories only; blocks reparse points and nlink > 1 via native handles and statx + O_NOFOLLOW.',
-        dl_kicker: 'TRANSPARENT GITHUB ACTIONS RELEASES', dl_title: 'Download single-file binaries for Windows & Linux.',
-        dl_desc: 'Compiled cleanly from public source with unified SHA256SUMS.txt. Zero telemetry, zero installer bloat.',
+        dl_kicker: 'TRANSPARENT GITHUB ACTIONS RELEASES', dl_title: 'Download Windows installer, portable ZIP, or Linux CLI.',
+        dl_desc: 'Compiled cleanly from public source with unified SHA256SUMS.txt. Zero telemetry, zero adware.',
+        dl_compact_link: 'Compact ZIP (~1.6 MB) →',
         dl_rec: 'RECOMMENDED',
-        dl_w1_t: 'Windows x64 · Standalone', dl_w1_d: 'Self-contained WPF GUI + CLI · No .NET install required',
-        dl_w2_t: 'Windows x64 · Compact (~1.6 MB)', dl_w2_d: 'Requires .NET 10 Desktop Runtime (x64)',
+        dl_w0_t: 'Windows x64 · Installer', dl_w0_d: 'Per-user Setup · Start Menu · No .NET install required',
+        dl_w1_t: 'Windows x64 · Portable ZIP', dl_w1_d: 'Self-contained WPF GUI + CLI · Unzip & run, no .NET needed',
         dl_l1_d: 'Self-contained binary · FreeDesktop Trash 1.0 + systemd --user',
         dl_l2_d: 'ARM64 servers & SBCs · Architecture-accurate O_NOFOLLOW',
         dl_btn: 'Download', btn_copy: 'Copy', btn_copied: 'Copied ✓',
@@ -904,11 +918,12 @@
         sk2_t: '一切用户劳动成果', sk2_d: '非空 worktrees、.user_uploaded、scratch（仅手动按需）、brain/ 未知用户文件与 conversations_precompact。',
         sk3_t: '置顶、星标、归档与 keep_ids.txt 白名单', sk3_d: '完整识别保护元数据与手动保护规则，并在「保留」页逐条写明保护原因。',
         sk4_t: '符号链接、NTFS 联接点与多硬链接', sk4_d: '仅允许白名单子目录，使用 Win32 原生句柄与 Linux statx + O_NOFOLLOW 拦截链接逃逸。',
-        dl_kicker: 'GitHub Actions 全透明编译发版', dl_title: '下载 Windows 与 Linux 单文件正式版。',
+        dl_kicker: 'GitHub Actions 全透明编译发版', dl_title: '下载 Windows 安装版、便携版或 Linux 单文件。',
         dl_desc: '所有安装包均由公开源码自动构建并附带统一 SHA256SUMS.txt 核验，零遥测、零捆绑。',
+        dl_compact_link: '精简版 ZIP（~1.6 MB）→',
         dl_rec: '推荐版本',
-        dl_w1_t: 'Windows x64 · 免装环境独立版', dl_w1_d: '自包含 WPF 图形界面 + CLI · 无需安装 .NET',
-        dl_w2_t: 'Windows x64 · 精简版（约 1.6 MB）', dl_w2_d: '需本机已安装 x64 .NET 10 Desktop Runtime',
+        dl_w0_t: 'Windows x64 · 一键安装版', dl_w0_d: '当前用户免管理员安装 · 含开始菜单 · 免装 .NET',
+        dl_w1_t: 'Windows x64 · 免装便携版 ZIP', dl_w1_d: '自包含 WPF 图形界面 + CLI · 解压即用，免装 .NET',
         dl_l1_d: '独立自包含单文件 · FreeDesktop Trash 1.0 + systemd --user',
         dl_l2_d: 'ARM64 服务器 / 开发板 · 分架构精确 O_NOFOLLOW 防护',
         dl_btn: '下载', btn_copy: '复制命令', btn_copied: '已复制 ✓',
@@ -941,15 +956,15 @@
     };
 
     const CLI_SNIPPETS = {
-      win: `# Read-only JSON preview (Desktop or AGY CLI)
-.\\AntigravityCleaner.exe --dry-run --json
-.\\AntigravityCleaner.exe --profile cli --dry-run --json
+      win: `# Read-only JSON preview (Desktop or AGY CLI; pipe | Out-Host in PowerShell)
+.\\AntigravityCleaner.exe --dry-run --json | Out-Host
+.\\AntigravityCleaner.exe --profile cli --dry-run --json | Out-Host
 
 # Clean safely (moves to Windows Recycle Bin by default)
-.\\AntigravityCleaner.exe --profile cli --apply
+.\\AntigravityCleaner.exe --profile cli --apply | Out-Host
 
 # Register quiet weekly dual-client auto-clean (zero tray daemon)
-.\\AntigravityCleaner.exe --install-task --interval-days 7 --idle-days 7 --recycle-bin`,
+.\\AntigravityCleaner.exe --install-task --interval-days 7 --idle-days 7 --recycle-bin | Out-Host`,
       linux: `tar -xzf antigravity-cleaner-*-linux-x64.tar.gz
 chmod +x ./antigravity-cleaner
 
@@ -1083,7 +1098,7 @@ chmod +x ./antigravity-cleaner
               <span class="dr-chk">${isOn ? '✓' : ''}</span>
               <div>
                 <div class="dr-title">${lang === 'zh' ? r.zh : r.en}<span class="dr-tag mono">${lang === 'zh' ? r.tagZh : r.tagEn}</span></div>
-                <div class="dr-path mono">${r.path}</div>
+                <div class="dr-path mono">${r.path.replaceAll('/', '/<wbr>')}</div>
               </div>
             </div>
             <div class="dr-sz mono">${fmtMb(r.mb)}</div>
@@ -1256,7 +1271,7 @@ chmod +x ./antigravity-cleaner
 
     // OS-aware download card highlight
     if (/linux/i.test(navigator.userAgent)) {
-      document.getElementById('dlWinStandalone').classList.remove('featured');
+      document.getElementById('dlWinSetup').classList.remove('featured');
       document.getElementById('dlLinux64').classList.add('featured');
     }
 
@@ -1312,14 +1327,15 @@ chmod +x ./antigravity-cleaner
     // All sections remain immediately visible (no opacity:0 scroll trap)
 
     // Hydrate direct asset download URLs from latest GitHub Release
-    fetch('https://api.github.com/repos/confizhou666/antigravity-cleaner/releases/latest')
+    if (location.protocol !== 'file:') fetch('https://api.github.com/repos/confizhou666/antigravity-cleaner/releases/latest')
       .then(r => r.ok ? r.json() : null)
       .then(rel => {
         if (!rel || !rel.tag_name) return;
         document.getElementById('navVer').textContent = rel.tag_name;
         const map = {
+          '-Setup.exe': ['dlWinSetup', 'fWinSetup'],
           'win-x64-standalone.zip': ['dlWinStandalone', 'fWinStandalone'],
-          'win-x64.zip': ['dlWinCompact', 'fWinCompact'],
+          'win-x64.zip': ['dlWinCompact', null],
           'linux-x64.tar.gz': ['dlLinux64', 'fLinux64'],
           'linux-arm64.tar.gz': ['dlLinuxArm', 'fLinuxArm'],
           'SHA256SUMS.txt': ['sumsLink', null]

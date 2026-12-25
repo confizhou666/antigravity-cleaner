@@ -32,7 +32,7 @@ Ui/ThemeManager.cs Ui/UiPrefs.cs Ui/UiViewModels.cs Ui/WindowEffects.cs
 """.split()
 SOURCE = ["src/" + s for s in CODE] + [
     "tests/Pressure.cs", "tests/Pressure.csproj", "tools/package.py",
-    "docs/QUICKSTART.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore"]
+    "docs/QUICKSTART.md", "docs/QUICKSTART.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore"]
 BINARY = ["AntigravityCleaner.exe", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]
 GUID = re.compile(r"(?i)\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b")
 KNOWN = {"00000000-0000-0000-0000-000000000000", "1ac14e77-02e7-4e5d-b744-2eb1ae5198b7"}
@@ -91,7 +91,11 @@ def inputs():
         raise ValueError("Unexpected version")
     if entries["docs/QUICKSTART.md"].decode("utf-8-sig").splitlines()[0] != "# Antigravity Cleaner " + version:
         raise ValueError("Quick start version mismatch")
+    if entries["docs/QUICKSTART.zh-CN.md"].decode("utf-8-sig").splitlines()[0] != "# Antigravity Cleaner " + version:
+        raise ValueError("Chinese quick start version mismatch")
     notices = entries["THIRD_PARTY_NOTICES.md"].decode("utf-8-sig").replace("\r\n", "\n")
+    if "Antigravity Cleaner " + version not in notices:
+        raise ValueError("Third-party notices version mismatch")
     if not all(s in notices for s in ("Lucide Icons", "Cole Bemis", "SQLitePCLRaw",
                                       "Apache License", "Microsoft.Data.Sqlite", "MIT License")):
         raise ValueError("Incomplete third-party notices")

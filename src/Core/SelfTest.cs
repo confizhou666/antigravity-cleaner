@@ -238,7 +238,22 @@ internal static partial class SelfTest
                 Console.WriteLine("[SAFETY_FAIL] RemoveFromKeepList 校验失败！");
                 return 1;
             }
-            Console.WriteLine("[SAFETY_PASS] 白名单读写自检通过。");
+            string blockedSelfPath = Path.Combine(tmpRoot, "not-a-dir-sentinel.txt");
+            File.WriteAllText(blockedSelfPath, "file", Encoding.UTF8);
+            var blockedSelfEngine = new CleanerEngine(blockedSelfPath, tmpGemini, tmpAppDataAgy, tmpAppDataGemini, tmpUpdater);
+            if (!synEngine.IsSelfDirWritable() || blockedSelfEngine.IsSelfDirWritable())
+            {
+                Console.WriteLine("[SAFETY_FAIL] SelfDir 可写性探针校验失败！");
+                return 1;
+            }
+            string helpEn = CliRunner.BuildHelpText(true), helpZh = CliRunner.BuildHelpText(false);
+            if (!helpEn.Contains("Usage:", StringComparison.Ordinal) || !helpZh.Contains("用法:", StringComparison.Ordinal)
+                || !helpEn.Contains("--lang en|zh", StringComparison.Ordinal) || !helpZh.Contains("--lang en|zh", StringComparison.Ordinal))
+            {
+                Console.WriteLine("[SAFETY_FAIL] CLI 中英帮助文本校验失败！");
+                return 1;
+            }
+            Console.WriteLine("[SAFETY_PASS] 白名单读写、目录可写探针与 CLI 双语帮助自检通过。");
 
             // (e) Verify SQLite read-only connection + mmap released file handle cleanly
             File.Delete(corruptDb);

@@ -48,8 +48,8 @@ You *could* delete folders by hand &mdash; but Antigravity tracks your chats in 
 
 ## Try it in 30 seconds
 
-1. Download `AntigravityCleaner-<ver>-win-x64-standalone.zip` from [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest) &mdash; no .NET install needed.
-2. Unzip to any writable folder and run `AntigravityCleaner.exe`. **The first scan is read-only**: it deletes nothing and installs nothing, it just shows how much space each category takes (if both Desktop and AGY CLI are installed, switch profiles in the title bar).
+1. Download **`AntigravityCleaner-<ver>-Setup.exe`** (one-click per-user Windows installer, no .NET needed) or **`AntigravityCleaner-<ver>-win-x64-standalone.zip`** (portable, unzip to any writable folder) from [**Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest).
+2. Launch **Antigravity Cleaner**. **The first scan is read-only**: it deletes nothing and installs no scheduled task, it just shows how much space each category takes (if both Desktop and AGY CLI are installed, switch profiles in the title bar).
 3. Want to clean? Quit Antigravity, click **Review**, and confirm. Files move to the Recycle Bin.
 
 Prefer a terminal or Linux? Jump straight to [Download & CLI](#download--cli).
@@ -84,9 +84,10 @@ Details: [Safety boundaries](docs/SAFETY.md) · [Quick Start & how to restore fi
 
 Grab the latest archive + unified `SHA256SUMS.txt` from [**GitHub Releases**](https://github.com/confizhou666/antigravity-cleaner/releases/latest):
 
-| Platform | Release Archive | Runtime Needed |
+| Platform | Release Asset | Runtime Needed |
 | --- | --- | --- |
-| **Windows x64 (Standalone)** | `AntigravityCleaner-<ver>-win-x64-standalone.zip` | None (self-contained GUI + CLI) |
+| **Windows x64 (Installer, Recommended)** | `AntigravityCleaner-<ver>-Setup.exe` | None (per-user Start Menu installer, ~60 MB) |
+| **Windows x64 (Portable Standalone)** | `AntigravityCleaner-<ver>-win-x64-standalone.zip` | None (self-contained GUI + CLI, ~61 MB) |
 | **Windows x64 (Compact, ~1.6 MB)** | `AntigravityCleaner-<ver>-win-x64.zip` | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
 | **Linux x64 (Single-File CLI)** | `antigravity-cleaner-<ver>-linux-x64.tar.gz` | None (self-contained binary) |
 | **Linux arm64 (Single-File CLI)** | `antigravity-cleaner-<ver>-linux-arm64.tar.gz` | None (self-contained binary) |
@@ -94,16 +95,17 @@ Grab the latest archive + unified `SHA256SUMS.txt` from [**GitHub Releases**](ht
 ### Windows CLI
 
 ```powershell
-# Read-only JSON preview (Desktop or AGY CLI)
-.\AntigravityCleaner.exe --dry-run --json
-.\AntigravityCleaner.exe --profile cli --dry-run --json
+# Read-only JSON preview (Desktop or AGY CLI; pipe to Out-Host in PowerShell)
+.\AntigravityCleaner.exe --dry-run --json | Out-Host
+.\AntigravityCleaner.exe --profile cli --dry-run --json | Out-Host
 
 # Execute cleanup (Recycle Bin by default)
-.\AntigravityCleaner.exe --profile cli --apply
+.\AntigravityCleaner.exe --profile cli --apply | Out-Host
 
-# Read-only integrity audit & built-in isolated self-test
-.\AntigravityCleaner.exe --audit
-.\AntigravityCleaner.exe --self-test
+# Read-only integrity audit, bilingual help (--lang en|zh) & built-in self-test
+.\AntigravityCleaner.exe --audit | Out-Host
+.\AntigravityCleaner.exe --help --lang en | Out-Host
+.\AntigravityCleaner.exe --self-test | Out-Host
 ```
 
 ### Linux (`x64` / `arm64` CLI)
@@ -125,7 +127,7 @@ chmod +x ./antigravity-cleaner
 
 ```powershell
 # Windows
-Get-FileHash .\AntigravityCleaner-*-win-x64*.zip -Algorithm SHA256
+Get-FileHash .\AntigravityCleaner-*-Setup.exe, .\AntigravityCleaner-*-win-x64*.zip -Algorithm SHA256
 ```
 
 ```bash

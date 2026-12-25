@@ -400,6 +400,21 @@ public sealed partial class CleanerEngine
         finally { try { File.Delete(temp); } catch (IOException) { } }
     }
 
+    public bool IsSelfDirWritable()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(SelfDir) || !Directory.Exists(SelfDir)) return false;
+            string probe = Path.Combine(SelfDir, $".agc-probe-{Guid.NewGuid():N}.tmp");
+            using var fs = new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or ArgumentException or NotSupportedException)
+        {
+            return false;
+        }
+    }
+
     public bool AddToKeepList(string convId, string? comment = null)
     {
         if (string.IsNullOrWhiteSpace(convId)) return false;

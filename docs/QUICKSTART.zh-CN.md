@@ -1,4 +1,4 @@
-# Antigravity Cleaner 3.9.0
+# Antigravity Cleaner 1.0.0
 
 > 语言：[English](QUICKSTART.md) · **简体中文**
 
@@ -8,7 +8,9 @@
 
 ## 1. 打开后先看这里
 
-把程序放到单独、可写的目录，双击 `AntigravityCleaner.exe`。首次启动只会只读扫描，**不会**自动删除任何文件，也不会自动注册计划任务。
+推荐运行 `AntigravityCleaner-1.0.0-Setup.exe` 一键安装到当前用户目录（免装 .NET，卸载自动保留设置与白名单）；如使用便携压缩包，把程序解压到任意可写目录（不要放到 `Program Files` 等只读目录），双击 `AntigravityCleaner.exe`。首次启动只会只读扫描，**不会**自动删除任何文件，也不会自动注册计划任务。
+
+- **从旧便携版迁移**：把旧目录里的 `keep_ids.txt` 复制到新目录即可无缝继承保护名单；若曾开启过自动巡检，打开新版点 **自动巡检 → 切换至本程序** 即可更新任务路径。
 
 - **双端切换**：如果本机同时检测到 AGY CLI 数据目录，顶栏会出现「桌面版 / AGY CLI」切换按钮；切换后会重新扫描，手动清理只针对当前选中的一端。
 - **已选项目占用**：表示当前勾选的待处理预计容量，不是已经释放的空间。左侧勾选决定本次清理范围，右侧搜索只做界面筛选，隐藏的已选项目仍在本次清单内。
@@ -49,18 +51,21 @@
 
 ## 5. 命令行速查
 
+> 在 Windows PowerShell 中调用命令行模式时，建议末尾加上 `| Out-Host`（或 `| Out-String`），让 PowerShell 同步等待命令结束并正确拿到 `$LASTEXITCODE`；命令行输出默认跟随系统语言，也可用 `--lang zh` / `--lang en` 手动指定。
+
 ```powershell
 # 桌面版只读预览（JSON，默认桌面端）
-.\AntigravityCleaner.exe --dry-run --json
+.\AntigravityCleaner.exe --dry-run --json | Out-Host
 
 # AGY CLI 只读预览与清理
-.\AntigravityCleaner.exe --profile cli --dry-run --json
-.\AntigravityCleaner.exe --profile cli --apply
+.\AntigravityCleaner.exe --profile cli --dry-run --json | Out-Host
+.\AntigravityCleaner.exe --profile cli --apply | Out-Host
 
-# 只读审计 / 核对中断锁 / 查看版本
-.\AntigravityCleaner.exe --audit
-.\AntigravityCleaner.exe --inspect-interrupted
-.\AntigravityCleaner.exe --version
+# 只读审计 / 核对中断锁 / 查看帮助与版本
+.\AntigravityCleaner.exe --audit | Out-Host
+.\AntigravityCleaner.exe --inspect-interrupted | Out-Host
+.\AntigravityCleaner.exe --help | Out-Host
+.\AntigravityCleaner.exe --version | Out-Host
 ```
 
 ```bash

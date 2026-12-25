@@ -45,19 +45,40 @@ jobs:
           & .\out\fault\FaultSuite.exe | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & .\out\winint\WinIntegration.exe --only d1,d2,d4 --real-recycle-bin --strict-known-defects | Out-Host; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Package Windows framework-dependent, standalone, and source archives
+      - name: Package Windows installer, standalone, compact, and source archives
         run: |
           $ver = "${{ steps.meta.outputs.version }}"
           python -B tools/package.py --out-dir dist
           Remove-Item "dist/AntigravityCleaner-$ver-SHA256.txt" -Force
 
-          dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o stage-standalone
+          dotnet publish src/AntigravityCleaner.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true `
+            -p:TreatWarningsAsErrors=true -p:UseSharedCompilation=false -o stage-standalone
           & .\stage-standalone\AntigravityCleaner.exe --version | Out-Host
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item docs/QUICKSTART.md stage-standalone/README.md -Force
-          Copy-Item LICENSE stage-standalone/LICENSE -Force
-          Copy-Item THIRD_PARTY_NOTICES.md stage-standalone/THIRD_PARTY_NOTICES.md -Force
-          Compress-Archive -Path stage-standalone/AntigravityCleaner.exe, stage-standalone/README.md, stage-standalone/LICENSE, stage-standalone/THIRD_PARTY_NOTICES.md -DestinationPath "dist/AntigravityCleaner-$ver-win-x64-standalone.zip" -CompressionLevel Optimal
+
+          $iscc = @(
+            'C:\Program Files (x86)\Inno Setup 7\ISCC.exe',
+            'C:\Program Files\Inno Setup 7\ISCC.exe',
+            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+            'C:\Program Files\Inno Setup 6\ISCC.exe'
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          $needInno = $true
+          if ($iscc) {
+            $iv = (Get-Item $iscc).VersionInfo.FileVersionRaw
+            $zhIsl = Join-Path (Split-Path $iscc) 'Languages\ChineseSimplified.isl'
+            if ($iv -ge [version]'6.6.0.0' -and (Test-Path $zhIsl)) { $needInno = $false }
+          }
+          if ($needInno) {
+            choco upgrade innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+          & .\src\Installer\build.ps1 `
+            -AppExe (Resolve-Path .\stage-standalone\AntigravityCleaner.exe).Path `
+            -OutDir (Resolve-Path .\dist).Path `
+            -AlsoPortableZip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - uses: actions/upload-artifact@v4
         with:
@@ -124,7 +145,7 @@ jobs:
       - name: Generate unified SHA256SUMS.txt
         working-directory: all-assets
         run: |
-          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          sha256sum *.exe *.zip *.tar.gz > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Create GitHub Release
@@ -133,6 +154,7 @@ jobs:
         with:
           generate_release_notes: true
           files: |
+            all-assets/*.exe
             all-assets/*.zip
             all-assets/*.tar.gz
             all-assets/SHA256SUMS.txt

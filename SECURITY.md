@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| `3.9.x` | Yes |
-| `3.8.x` | Security fixes only |
+| `1.0.x` | Yes |
+| `3.8.x–3.9.x` (pre-1.0) | Superseded by `1.0.0` |
 | `< 3.8.0` | No |
 
 ## Scope
