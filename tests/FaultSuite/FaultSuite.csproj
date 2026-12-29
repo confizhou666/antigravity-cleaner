@@ -14,6 +14,6 @@
     <ApplicationDefinition Include="../../src/App.xaml" Link="App.xaml" />
     <Page Include="../../src/MainWindow.xaml" Link="MainWindow.xaml" />
     <Page Include="../../src/Ui/*.xaml" Link="Ui/%(Filename)%(Extension)" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>
 </Project>
