@@ -25,7 +25,7 @@
     <Page Include="$(EngineSource)/MainWindow.xaml" Link="MainWindow.xaml" />
     <Page Include="$(EngineSource)/Ui/*.xaml" Link="Ui/%(Filename)%(Extension)" />
     <Resource Include="$(EngineSource)/Ui/Fonts/*.otf" Link="Ui/Fonts/%(Filename)%(Extension)" Condition="Exists('$(EngineSource)/Ui/Fonts')" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>
 
   <UsingTask TaskName="ComputeEngineSourceSha256"
